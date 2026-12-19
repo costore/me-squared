@@ -1,0 +1,6 @@
+{
+ "reach_mm":1.127, "inset_mm":0.086, "fold_mm":0.157,
+ "subsurface":0.354, "roughness":0.136, "coat":0.414, "dispersion":0.288,
+ "colors":[[0.262,0.188,0.159],[0.243,0.0817,0.0662]],
+ "samples":106
+}

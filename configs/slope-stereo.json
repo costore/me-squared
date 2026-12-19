@@ -1,0 +1,9 @@
+{
+  "seed":259633, "percent":93, "probe_samples":51, "samples":134,
+  "tangent_angle":0.061, "tests":[[0.71,0.49,-0.43],[-0.33,0.69,0.58]],
+  "photo_band":[0.586,4.19], "validation_block":4,
+  "robust":0.028, "ridge":0.39, "bend":0.073, "membrane":0.046,
+  "cg_steps":110,"irls":3,"limit_mm":0.026,"min_confidence":0.126,
+  "amplitudes":[0.62,0.971,1.34,1.57],
+  "attenuation":0.19,"loss_gain":0.0014
+}

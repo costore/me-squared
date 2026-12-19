@@ -1,0 +1,11 @@
+{
+  "trials":[
+     ["linear",0.52,1.071,0.0],["linear",0.87,1.073,0.0],["linear",1.58,1.062,0.0],
+     ["signed",0.74,1.053,0.14],["signed",1.31,1.077,0.27],
+     ["signed",1.92,1.067,0.38],["signed",0.41,1.118,0.18],
+     ["signed",0.23,1.169,0.34]
+  ],
+  "probe_samples":97,"seed":413653,
+  "min_length":0.003,"minimum_radius":0.38,"maximum_radius":2.2,
+  "cap_mm":0.066, "saturation":0.35
+}

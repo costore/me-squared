@@ -1,0 +1,5 @@
+{
+ "peak": [0.68, 2.67], "floor": [0.25, 1.43], "texture": 0.31, "highlight_weight": 1.12,
+ "lamp_gain": 1.23, "iris_max_gain": 1.61, "tint_amount": 0.69, "samples": 78,
+ "weights": [0.39, 0.96, 0.41, 0.24]
+}

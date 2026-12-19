@@ -1,0 +1,28 @@
+{
+ "samples":158,
+ "probe_samples":61,
+ "zoom":2,
+ "seed":719531,
+ "tikhonov":0.026,
+ "measurement_stride":9,
+ "mask_radii_mm":[0.349,0.425,0.736],
+ "columns":["mask","gain in linear red","gain in linear green","gain in linear blue","scatter gain","roughness gain","max coefficient"],
+ "controls":[
+    [0,0.465,0.0,0.0,0,0,1.65],
+    [0,0.0,-0.379,-0.475,0,0,1.04],
+    [0,0.117,-0.11,-0.174,0.455,0,1.235],
+    [0,0.0,0.0,0.0,0,-0.32,1.03],
+    [1,0.336,0.105,0.059,0,0,1.15],
+    [1,0.0,-0.188,-0.235,0,0,1.0],
+    [1,0.0,0.0,0.0,0.434,0,1.12],
+    [2,0.233,0.0,0.0,0,0,1.0],
+    [2,0.0,-0.246,-0.28,0,0,1.33],
+    [2,0.0,0.0,0.0,0.347,-0.11,1.18]
+ ],
+ "gain_limits":[0.398,1.84],
+ "max_depth_mm":7.1,
+ "min_effect":0.013,
+ "rgb_tolerance":0.073,
+ "max_color_degradation":0.081,
+ "min_trust":0.212
+}

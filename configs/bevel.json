@@ -1,0 +1,6 @@
+{
+  "width_limits_mm": [0.275, 0.694],
+  "slope": 0.57, "polish": 0.245, "metallization": 0.76,
+  "insert": [0.302, 0.269, 0.252], "paint": [0.019, 0.0083, 0.0118],
+  "max_shift_px": 0.865, "samples": 70
+}

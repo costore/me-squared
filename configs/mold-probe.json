@@ -1,0 +1,13 @@
+{
+  "seeds":[59381,8522],
+  "rows":[
+    {"micro":0.63,"pore":0.78,"rough":1.022},
+    {"micro":0.833,"pore":0.94,"rough":1.0},
+    {"micro":0.987,"pore":0.53,"rough":0.969},
+    {"micro":0.931,"pore":1.09,"rough":1.029},
+    {"micro":0.961,"pore":0.83,"rough":0.995}
+  ],
+  "samples":122, "probe_samples":75,"resolution":118,
+  "strength_guard":1.025,"color_guard":1.041,
+  "acceptance":{"patch":1.023,"macro":1.01,"identity":0.014}
+}

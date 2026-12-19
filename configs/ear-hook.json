@@ -1,0 +1,11 @@
+{
+  "samples": 130,
+  "gap_mm": 0.051,
+  "step_mm": 0.11,
+  "displacement_mm": 0.97,
+  "passes": 7,
+  "sectors": 32,
+  "smoothing": 51.6,
+  "max_retained_gap_mm": 0.115,
+  "max_projection_motion_px": 0.32
+}

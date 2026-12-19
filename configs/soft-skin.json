@@ -1,0 +1,11 @@
+{
+  "block":23, "stride":4, "radius":12.2, "surround":[8.2,43.0], "minimum":23500,
+  "bound":[0.103,0.105,0.112,0.106,0.274,0.217,0.195,0.28],
+  "ridge":0.000107, "chroma_ridge":0.000152,"prior_strength":0.000294,
+  "relighting":0.174,"clip":0.079, "intrinsic":[0.145,0.26], "epsilon":0.009,
+  "reliability":[0.0125,0.051],"min_confidence":0.36,"colour_lean":0.14,
+  "gain":[0.36,0.59,0.83,1.0], "samples":264,
+  "guard":{"fit":0.999,"held":0.9997,"detail":1.007,"studio":1.013,"dino":1.011,
+           "skin":1.006,"aligned":0.0053,"periocular":1.025,"forehead":1.032,
+           "regional":1.033,"seam":0.005,"chroma":1.012}
+}

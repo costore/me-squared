@@ -1,0 +1,14 @@
+A. Haro, B. Guenter and I. Essa (2001)
+Real-time, Photo-realistic, Physically Based Rendering of Fine Scale Human Skin Structure
+Proceedings of the 12th Eurographics Workshop on Rendering, London, June 2001
+https://diglib.eg.org/items/1bfc433a-8dc1-4c05-b14b-7251363cfd25
+
+The authors' normal map data page
+http://www.antonioharo.com/skin/skin-data.html
+The authors permit use of these normal maps in one's own work with citation of their paper.
+This is an attribution condition specific to these data.
+
+The derived detail uses estimated scalar heights integrated from the four normal maps.
+We transformed these into overlapping, oriented samples in physical surface coordinates.
+The cheek, nose and forehead microstructure is a statistical prior. It is not a scan of the subject.
+No skin colour or subject identity was taken from these samples.

@@ -1,0 +1,11 @@
+{
+ "seed":840247,"samples":174,"units":[0.158,0.154,0.16,0.162,0.35,0.224,0.34,0.41],
+ "probe":[0.45,0.54,0.33,-0.22,0.55,0.54,-0.37,-0.38],
+ "channels":["albedo R","albedo G","albedo B","roughness","specular and film","scatter","relief","micro pores"],
+ "axes":[13.2,7.96],"block":9,"training_budget":12967,
+ "weights":[0.97,0.78,0.61,0.87,0.68,1.2],
+ "solver":{"limit":[0.91,0.94,0.94,0.79,0.82,0.67,0.88,0.91],
+           "smooth":0.000044,"clip":0.022,"ridge":0.000038,"steps":119},
+ "gain":[0.57,0.83,1.0],"guard":{"fit":0.998,"held":0.997,"core":1.037,"delta":0.006,
+       "lips":1.013,"dino":1.014,"identity":0.008,"saturation":0.007}
+}

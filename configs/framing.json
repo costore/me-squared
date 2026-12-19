@@ -1,0 +1,14 @@
+{
+  "crown_margin":0.041,
+  "preferred_margin":0.055,
+  "chin_limit":0.953,
+  "preferred_chin":0.905,
+  "edge_margin":0.013,
+  "min_depth_mm":64.0,
+  "neck_below_mm":-92,
+  "radius":[0.715,1.246,0.015],
+  "elevations":[1.8,1.1,0.55,0.0,-0.65,-1.25,-1.95,-2.7],
+  "heights":[0.012,0.049,0.0005],
+  "focal_mm":[72,148],
+  "nominal_lens_mm":103.0
+}

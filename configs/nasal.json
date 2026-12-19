@@ -1,0 +1,11 @@
+{
+  "bending_mm4": 8.1,
+  "fair_limit_mm": 0.69,
+  "ridge_fraction": 0.84,
+  "ridge_limit_px": 6.2,
+  "fold_support_px": 24.1,
+  "dome_mm": 0.72,
+  "width_fraction": 0.62,
+  "depth_limit_mm": 1.24,
+  "samples": 64
+}

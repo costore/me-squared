@@ -1,0 +1,15 @@
+{
+  "samples":88,
+  "bands":[0.734,0.746,0.722,0.369,0.169],
+  "limits":[0.218,0.151],
+  "camera_gain":0.31,
+  "brightness":0.878,
+  "tint":1.082,
+  "gain":1.04,
+  "historical":["search","clear_search","polished","advanced","fidelity","aperture","tissue"],
+  "zones":{"skin":0.82,"cheek_left":1.03,"cheek_right":1.03,"forehead":0.56,
+           "beard":0.97,"lips":1.23,"nose":0.854,"periocular":0.932},
+  "spot_gain":[0.18,0.64,0.92,0.87],
+  "contact_width_px":5.65,
+  "holdout_fraction":0.142857
+}

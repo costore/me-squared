@@ -1,0 +1,11 @@
+{
+  "angles": 163,
+  "training_passes": 4,
+  "finite_mm": 0.33,
+  "step_mm": 1.31,
+  "limit_mm": 2.56,
+  "ridge": 1.4,
+  "curvature": 3.6,
+  "samples": 130,
+  "guard": {"ratio": 0.81, "held": 0.82, "aligned": 0.014, "patch": 1.04, "mae_px": 3.55}
+}

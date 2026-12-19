@@ -1,0 +1,257 @@
+{
+  "seed": 6918263,
+  "fit": 2920,
+  "test": 4096,
+  "retained": 9,
+  "iterations": 67,
+  "tile_px": 48,
+  "pad_px": 9,
+  "radiance_blur_px": 2.83,
+  "knee": 0.046,
+  "chroma": 0.018,
+  "ridge": [
+    6.6e-05,
+    3e-05,
+    3.3e-05,
+    3.1e-05,
+    0.000274
+  ],
+  "bounds": [
+    [
+      0.49,
+      1.53
+    ],
+    [
+      0.316,
+      2.33
+    ],
+    [
+      0.46,
+      1.77
+    ],
+    [
+      0.53,
+      1.97
+    ],
+    [
+      0.67,
+      1.87
+    ]
+  ],
+  "views": [
+    {
+      "look": 0,
+      "luminance": 0.003,
+      "toe": 0.031,
+      "contrast": 1.021,
+      "tint": [
+        0.991,
+        1.0,
+        1.019
+      ],
+      "side": 0.051,
+      "iris_gain": 1.13,
+      "lens": 83.0,
+      "panel": 0,
+      "key_side": -1,
+      "panel_watt": [
+        1.18,
+        1.64
+      ]
+    },
+    {
+      "look": 1,
+      "luminance": 0.008,
+      "toe": 0.019,
+      "contrast": 1.0,
+      "tint": [
+        0.997,
+        1.0,
+        1.026
+      ],
+      "side": 0.024,
+      "iris_gain": 1.27,
+      "lens": 66.0,
+      "panel": 1,
+      "key_side": -1,
+      "panel_watt": [
+        0.68,
+        1.07
+      ]
+    },
+    {
+      "look": 0,
+      "luminance": 0.016,
+      "toe": 0.015,
+      "contrast": 0.989,
+      "tint": [
+        0.985,
+        1.0,
+        1.051
+      ],
+      "side": -0.084,
+      "iris_gain": 1.31,
+      "lens": 76.0,
+      "panel": 3,
+      "key_side": 1,
+      "panel_watt": [
+        0.58,
+        0.94
+      ]
+    },
+    {
+      "look": 1,
+      "luminance": -0.013,
+      "toe": 0.041,
+      "contrast": 1.05,
+      "tint": [
+        0.99,
+        1.0,
+        1.024
+      ],
+      "side": 0.123,
+      "iris_gain": 1.52,
+      "lens": 85.0,
+      "panel": 1,
+      "key_side": -1,
+      "panel_watt": [
+        1.21,
+        1.79
+      ]
+    },
+    {
+      "look": 2,
+      "luminance": -0.015,
+      "toe": 0.034,
+      "contrast": 0.996,
+      "tint": [
+        1.0,
+        1.0,
+        1.016
+      ],
+      "side": 0.078,
+      "iris_gain": 1.11,
+      "lens": 72.0,
+      "panel": 0,
+      "key_side": -1,
+      "panel_watt": [
+        0.83,
+        1.23
+      ]
+    },
+    {
+      "look": 1,
+      "luminance": 0.0,
+      "toe": 0.021,
+      "contrast": 1.0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "side": 0.0,
+      "iris_gain": 1.68,
+      "lens": 71.0,
+      "panel": 2,
+      "key_side": -1,
+      "panel_watt": [
+        0.96,
+        1.67
+      ]
+    },
+    {
+      "look": 3,
+      "luminance": 0.005,
+      "toe": 0.047,
+      "contrast": 1.026,
+      "tint": [
+        0.993,
+        1.0,
+        1.015
+      ],
+      "side": 0.051,
+      "iris_gain": 1.012,
+      "lens": 70.0,
+      "panel": 1,
+      "key_side": -1,
+      "panel_watt": [
+        0.721,
+        0.98
+      ]
+    },
+    {
+      "look": 4,
+      "luminance": -0.004,
+      "toe": 0.029,
+      "contrast": 1.045,
+      "tint": [
+        0.997,
+        1.0,
+        1.018
+      ],
+      "side": 0.087,
+      "iris_gain": 1.0,
+      "lens": 86.0,
+      "panel": 0,
+      "key_side": -1,
+      "panel_watt": [
+        0.47,
+        0.88
+      ]
+    },
+    {
+      "look": 3,
+      "luminance": -0.018,
+      "toe": 0.032,
+      "contrast": 1.011,
+      "tint": [
+        0.994,
+        1.0,
+        1.024
+      ],
+      "side": -0.084,
+      "iris_gain": 1.21,
+      "lens": 82.0,
+      "panel": 3,
+      "key_side": 1,
+      "panel_watt": [
+        0.79,
+        1.125
+      ]
+    },
+    {
+      "look": 4,
+      "luminance": 0.0,
+      "toe": 0.062,
+      "contrast": 0.992,
+      "tint": [
+        0.985,
+        1.0,
+        1.034
+      ],
+      "side": 0.018,
+      "iris_gain": 1.36,
+      "lens": 64.0,
+      "panel": 2,
+      "key_side": -1,
+      "panel_watt": [
+        0.95,
+        1.46
+      ]
+    }
+  ],
+  "weights": {
+    "head": 0.11,
+    "forehead": 0.14,
+    "cheek_left": 0.099,
+    "cheek_right": 0.099,
+    "eyes": 0.089,
+    "periocular": 0.114,
+    "nose": 0.085,
+    "lips": 0.073,
+    "beard": 0.074,
+    "glasses": 0.027,
+    "hair": 0.037,
+    "brows": 0.053
+  }
+}

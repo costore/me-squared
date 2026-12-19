@@ -1,0 +1,14 @@
+{
+  "samples": 155,
+  "seed": 690316,
+  "depth_mm":0.0161,
+  "collar_mm":0.00415,
+  "stretch":1.31,
+  "darken":[0.235,0.219,0.17],
+  "blush":[0.023,-0.042,-0.053],
+  "min_resolved_fraction":0.25,
+  "rgb_tolerance":0.55,
+  "color_tolerance":0.23,
+  "feature_tolerance":0.0037,
+  "max_overlaps":8
+}

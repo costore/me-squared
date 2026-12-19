@@ -1,0 +1,26 @@
+{
+  "relief": {
+    "samples": 48,
+    "limit_mm": 0.045,
+    "photo_gain": 0.826,
+    "tissue": {
+      "normal": 0.571,
+      "micro": 0.881,
+      "relief": 0.949
+    }
+  },
+  "lateral": {
+    "rate": 0.823,
+    "limit": 0.193,
+    "separate": 5.37,
+    "samples": 48
+  },
+  "connect": {
+    "wide": 104.0,
+    "fine": 6.42,
+    "rate": 0.935,
+    "falloff": 0.132,
+    "limit": 0.275,
+    "samples": 48
+  }
+}

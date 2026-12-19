@@ -1,0 +1,92 @@
+{
+  "url": "https://download.pytorch.org/models/raft_small_C_T_V2-01064c6d.pth",
+  "sha256": "01064c6dba73b0fc9fc8edf772248560a00a3acfd62ac6677e9eeebad9680e27",
+  "model": "Raft_Small_Weights.C_T_V2",
+  "source": "https://docs.pytorch.org/vision/2.0/models/generated/torchvision.models.optical_flow.raft_small.html",
+  "rounds": 18,
+  "test_shift": [
+    3.25,
+    -2.75
+  ],
+  "limit_px": 11.3,
+  "robust_px": 1.85,
+  "consistency_px": 1.32,
+  "variants": [
+    [
+      0.772,
+      0.0
+    ],
+    [
+      1.0,
+      0.58
+    ],
+    [
+      1.16,
+      0.0
+    ],
+    [
+      1.462,
+      0.62
+    ]
+  ],
+  "patches": {
+    "left_eye": [
+      33,
+      133,
+      160,
+      153
+    ],
+    "right_eye": [
+      362,
+      263,
+      385,
+      373
+    ],
+    "nose": [
+      4,
+      2,
+      98,
+      327
+    ],
+    "lips": [
+      61,
+      291,
+      13,
+      17
+    ],
+    "chin": [
+      152,
+      18,
+      175
+    ]
+  },
+  "sizes": {
+    "left_eye": [
+      1.09,
+      0.9
+    ],
+    "right_eye": [
+      1.09,
+      0.9
+    ],
+    "nose": [
+      1.04,
+      1.03
+    ],
+    "lips": [
+      1.34,
+      0.97
+    ],
+    "chin": [
+      1.32,
+      1.02
+    ]
+  },
+  "large": {
+    "url": "https://download.pytorch.org/models/raft_large_C_T_V2-1bb1363a.pth",
+    "model": "Raft_Large_Weights.C_T_V2",
+    "sha256": "1bb1363a43b40f8dea96c530217a7e8b1804ffc77506058db2ec0afa428ad4f6",
+    "rounds": 18,
+    "source": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.optical_flow.raft_large.html"
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "blur_px":0.813,"screen_gain":0.893,
+ "ridge":0.026, "profile_spacing":12.2, "min_slope":0.43,"max_slope":1.39,
+ "drop":0.263,"minimum_tracked":0.665,"bound":1.37,"seed":734610,"samples":151,
+ "dose":[null,[0.46,0.68],[0.8,0.87],[1.0,1.0],[1.12,1.25],[1.23,1.58]],
+ "limits":{"fit":0.992,"held":0.999,"side":1.075,"patch":1.073,"head":1.024,"dino":1.017,"identity":0.0046,"color":0.06},
+ "repeat_seed":558392,"repeat_samples":137
+}

@@ -1,0 +1,60 @@
+{
+  "sha256": "03480b292b1d38c1346265417b6568dce7b17e884250d81568e1263be2efb960",
+  "address": "https://drive.usercontent.google.com/download?id=1dAIH7VFnlxWIXn3NXl_L5O76m8g70jTr&export=download&confirm=t",
+  "source": "https://raw.githubusercontent.com/costrice/split/b2b559831bb65e54b820fd1d6dd7c0b3a99e8b65/",
+  "files": {
+    "models/blurpool.py": "2dbb95d83b7a661e9fb78a9f63220a1180d4ac7571b02c3614446a66aeaed4d1",
+    "models/intrinsic_networks.py": "7ef182f61ef751cc6c80a6622bc2c688d0e23bdaf44c0b863de38c75b29184a3",
+    "LICENSE": "c085579c0f1a665ba55c925415810ecb93fdfc9589da2ed49bbe35f83ee715f7",
+    "README.md": "9cdc744e5a79b8edab03e79550131239cfa2522f3662d51fdc77e14ee15c624f"
+  },
+  "layers": {
+    "intrinsic_decom_f_AN.pth": "caaa771310be6964d7cf01ca41d30cfefafad69c14719e320d51bbf0055d486a",
+    "intrinsic_decom_f_DS.pth": "30a867e93900fbd0d77b176695eb5a9dc412486948567b44b0f12c2939048e35"
+  },
+  "pretrained_license": "Non-commercial use only. Research comparison, not a dependency of the default asset pipeline.",
+  "sizes": [
+    512,
+    640,
+    768
+  ],
+  "device": "auto",
+  "shape": {
+    "differential": 0.88,
+    "direct": 0.215,
+    "limit_mm": 1.33
+  },
+  "material": {
+    "limit": 0.334,
+    "chroma": 0.128,
+    "gain": 0.815,
+    "spec": 0.049,
+    "rough": 0.056,
+    "samples": 36,
+    "tissue": {
+      "normal": 0.696,
+      "micro": 0.728,
+      "roughness": 1.01,
+      "subsurface": 1.155,
+      "specular": 1.064
+    }
+  },
+  "calibration": {
+    "max_rounds": 7,
+    "patience": 3,
+    "min_improvement": 0.00136,
+    "time_minutes": 21.0,
+    "samples": 32,
+    "bands": [
+      0.72,
+      0.95,
+      0.78,
+      0.46
+    ],
+    "gain": 0.86,
+    "exposure_gain": 0.66,
+    "decay": 0.907,
+    "tone_limit": 0.255,
+    "chroma_limit": 0.119
+  }
+}

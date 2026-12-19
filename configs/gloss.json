@@ -1,0 +1,14 @@
+{
+ "seed":152874,"samples":112,
+ "units":[0.48,0.188,0.44,0.57],
+ "test":[0.612,1.128,0.733,0.61],
+ "names":["specular and oil film","roughness","tangent relief","pore amplitude"],
+ "bounds":[0.139,-382.0,0.136,138.0],
+ "validity":[0.96,0.39],
+ "block":17,"lattice":26.5,"ridge":0.000033,
+ "smooth":0.000047,"limit":[1.0,0.97,1.0,0.95],"clip":0.031,
+ "site_count":17600,"feature_weight":[0.32,0.43,0.25,0.98,0.72,1.32],
+ "illumination_confidence":[0.0028,0.032],"steps":115,"gains":[0.5,0.76,1.0],
+ "exposure_loss":[0.036,0.0135,0.0041],
+ "guard":{"skin":1.006,"periocular":1.012,"forehead":1.032,"dino":1.018,"shared":0.008}
+}

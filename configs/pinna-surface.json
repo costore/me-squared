@@ -1,0 +1,15 @@
+{
+  "grid_per_mm": 8,
+  "axis_deg": [-12, 0, 16, 32],
+  "held_deg": [8, 25],
+  "feature_mm": 5.4,
+  "strength": 0.94,
+  "cap_mm": 1.85,
+  "bending_mm4": 0.121,
+  "smoothing_mm2": 0.157,
+  "consensus_mm": 0.39,
+  "fine_mm": [0.36, 1.61],
+  "high_peak_mm": 0.046,
+  "samples": 130,
+  "guard": {"slope": 0.968, "dino": 1.038, "identity_delta": 0.012, "skin_delta": 0.089}
+}

@@ -1,0 +1,4 @@
+{
+  "reference_versions":["round_08","clear_06","p28_transition","p62_furrows","p75_spatial","p94_stroma","p105_material","p111_nape","p122_labial"],
+  "review_gates":{"max_identity_drop":0.025,"max_increase_landmark_px":0.75,"max_increase_rgb_delta":0.65,"max_dino_ratio":1.08}
+}

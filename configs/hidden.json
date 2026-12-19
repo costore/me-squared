@@ -1,0 +1,8 @@
+{
+  "min_response": 0.096,
+  "max_response": 0.174,
+  "new_limit": 650,
+  "gauge_mm": 0.0279,
+  "seed": 16178,
+  "samples": 63
+}

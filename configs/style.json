@@ -1,0 +1,140 @@
+{
+  "densities": {
+    "brows": {
+      "upper": 1.39,
+      "regularization": 0.12,
+      "robust": 0.156,
+      "iterations": 115,
+      "new_prior": 0.225,
+      "scales": [
+        [
+          7,
+          1.12
+        ],
+        [
+          4,
+          0.7
+        ],
+        [
+          2,
+          0.51
+        ]
+      ],
+      "appearance": 0.73,
+      "reject": 0.235,
+      "limit_mm": 0.0478,
+      "brow_per_side": 1280,
+      "brow_radius_mm": 0.034
+    },
+    "beard": {
+      "upper": 1.43,
+      "regularization": 0.125,
+      "robust": 0.156,
+      "iterations": 115,
+      "new_prior": 0.18,
+      "scales": [
+        [
+          7,
+          1.12
+        ],
+        [
+          4,
+          0.7
+        ],
+        [
+          2,
+          0.51
+        ]
+      ],
+      "appearance": 0.85,
+      "reject": 0.235,
+      "limit_mm": 0.062,
+      "whiskers": [
+        2100,
+        476,
+        1554
+      ],
+      "length_px": [
+        10.35,
+        10.9,
+        13.5
+      ],
+      "whisker_radius_mm": 0.0362
+    },
+    "scalp": {
+      "upper": 1.29,
+      "regularization": 0.53,
+      "robust": 0.156,
+      "iterations": 115,
+      "new_prior": 0.18,
+      "scales": [
+        [
+          9,
+          0.87
+        ],
+        [
+          6,
+          0.67
+        ],
+        [
+          3,
+          0.41
+        ]
+      ],
+      "appearance": 0.73,
+      "reject": 0.285,
+      "limit_mm": 0.058,
+      "axis_gain": 0.66
+    },
+    "samples": 40,
+    "fibre": {
+      "brows_brightness": 0.86,
+      "beard_brightness": 0.92,
+      "scalp_brightness": 0.614
+    },
+    "specular": {
+      "scalp": 0.218,
+      "brows": 0.385,
+      "beard": 0.439,
+      "lashes": 0.31
+    }
+  },
+  "coverage": {
+    "samples": 40,
+    "gain": 0.64,
+    "radius_floor": 0.856,
+    "beard_mix": 0.59,
+    "brows_mix": 0.107,
+    "beard_missing": 0.54,
+    "brows_missing": 0.094,
+    "fibre": {
+      "brows_brightness": 0.814,
+      "beard_brightness": 0.85,
+      "scalp_brightness": 0.59,
+      "beard_radius": 1.038
+    },
+    "specular": {
+      "beard": 0.49,
+      "brows": 0.33,
+      "scalp": 0.149
+    }
+  },
+  "pigment": {
+    "jaw": 0.9,
+    "lip": 0.688,
+    "corners": 0.739,
+    "moustache": 0.71,
+    "orbit": 0.31,
+    "crease": 0.321,
+    "chroma": 0.73,
+    "value": 0.862,
+    "samples": 40,
+    "tissue": {
+      "roughness": 0.98,
+      "specular": 1.058,
+      "subsurface": 1.204,
+      "normal": 0.681,
+      "micro": 0.785
+    }
+  }
+}

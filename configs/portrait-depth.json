@@ -1,0 +1,18 @@
+{
+  "modes":{
+    "pronasale":[0,3,19,15],"bridge":[0,18,10,21],
+    "ala_R":[-14,3,12,11],"ala_L":[14,3,12,11],
+    "zygoma_R":[-38,8,28,24],"zygoma_L":[38,8,28,24],
+    "buccal_R":[-40,-24,25,35],"buccal_L":[40,-24,25,35],
+    "masseter_R":[-55,-6,20,43],"masseter_L":[55,-6,20,43],
+    "mentum":[0,-60,35,24],
+    "frontal_R":[-20,74,36,34],"frontal_L":[20,74,36,34]
+  },
+  "safety_mm":2.36,"amplitude_mm":1.59,"response_min":0.135,"agreement_min":0.315,
+  "local_error":1.04,"global_error":0.92,"observed_fraction":0.52,
+  "cut":{"normal":0.082,"depth":1.74},"ridge":0.31,"limit_mm":1.18,
+  "max_motion_mm":1.22,"max_angle":8.7,"held_level":2,"minimum_step_mm":0.114,
+  "relative_cutoff":0.988,"sensor_limit":1.048,"single_model_cap":1.115,
+  "fit_max_error":1.055,"luma_tolerance":1.045,
+  "resolution":64,"probe_spp":33,"samples":156,"minimum_support":1820
+}

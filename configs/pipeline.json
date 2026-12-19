@@ -1,0 +1,139 @@
+{
+  "seed": 395,
+  "device": "auto",
+  "analysis": {
+    "min_confidence": 0.45,
+    "max_faces": 4,
+    "min_face_width": 100,
+    "max_views": 8
+  },
+  "fit": {
+    "focal_over_long_edge": 0.93,
+    "sigma_log_focal": 0.24,
+    "pca_modes": 100,
+    "pca_weight_px": 6.5,
+    "stiffness": 1.0,
+    "photo_expression": 1.0
+  },
+  "textures": {
+    "size": 4096,
+    "displacement_mm": 0.32,
+    "detail_strength": 0.75,
+    "pore_strength": 1.0
+  },
+  "sculpt": {
+    "levels": 4,
+    "animation_levels": 1
+  },
+  "feedback": {
+    "max_rounds": 9,
+    "time_minutes": 180,
+    "patience": 2,
+    "min_improvement": 0.003,
+    "height": 1707,
+    "samples": 12
+  },
+  "render": {
+    "long_edge": 4096,
+    "samples": 64,
+    "adaptive": 0.018,
+    "portrait_lens_mm": 85,
+    "video_size": 1080,
+    "frames": 192,
+    "fps": 24,
+    "video_samples": 32,
+    "threads": 24,
+    "orbit": {
+      "aspect": 1.7777777777777777,
+      "crf": 15,
+      "radius_m": 0.723,
+      "f_stop": 15.0,
+      "elevation_deg": 2.5,
+      "target_m": [
+        0.0,
+        -0.011,
+        0.0215
+      ],
+      "focus_offset_m": 0.077,
+      "adaptive": 0.022
+    }
+  },
+  "groom": {
+    "scalp": 108000,
+    "brow_per_side": 1620,
+    "beard": 10800,
+    "vellus": 27000,
+    "lash_upper": 157,
+    "lash_lower": 74,
+    "buzz_mm": 2.75
+  },
+  "depth": {
+    "enabled": true,
+    "short_edges": [
+      518,
+      756,
+      952
+    ],
+    "max_update_mm": 1.85,
+    "weight": 0.32,
+    "minimum_correlation": 0.62
+  },
+  "glb": {
+    "samples": {
+      "scalp": 3,
+      "brows": 6,
+      "beard": 4,
+      "lashes": 6,
+      "vellus": 2
+    },
+    "profile_sides": 3,
+    "radius_factor": 1.16
+  },
+  "iid": {
+    "enabled": true,
+    "resolutions": [
+      768,
+      896,
+      704
+    ],
+    "steps": 4,
+    "device": "auto",
+    "cpu_only_arches": [
+      "gfx1151"
+    ]
+  },
+  "normals": {
+    "enabled": true,
+    "resolutions": [
+      768,
+      896,
+      704
+    ],
+    "steps": 4,
+    "max_mm": 1.36,
+    "differential_gain": 0.73,
+    "direct_gain": 0.26,
+    "max_diff_deg": 26.0,
+    "minimum_correlation": 0.5,
+    "device": "auto",
+    "cpu_only_arches": [
+      "gfx1151"
+    ]
+  },
+  "appearance": {
+    "enabled": true,
+    "steps": 4,
+    "device": "auto",
+    "cpu_only_arches": [
+      "gfx1151"
+    ],
+    "resolutions": [
+      768,
+      672,
+      832
+    ],
+    "block_px": 39,
+    "minimum_rank": 0.3,
+    "maximum_error_ratio": 0.9
+  }
+}

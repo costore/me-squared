@@ -1,0 +1,15 @@
+{
+  "source":"http://www.antonioharo.com/skin/haro-normalmaps.zip",
+  "details":"http://www.antonioharo.com/skin/skin-data.html",
+  "archive_sha256":"88e4a3f08a43f26550ddfe6576601173cd439be01b3ca49de65618f82b5f252b",
+  "patches":[
+   {"name":"cheek-left.bmp","sha256":"c500b9a098e79a545be47935fbe94b0064b35a7d79e6fa3f2f966ff4deeb3ec7","pitch":0.044,"gain":0.67},
+   {"name":"forehead-middle.bmp","sha256":"3879fb1405ad5bb3ea519a9bafc458eee6d581f5ebb4e2de222d523fa686f54d","pitch":0.041,"gain":0.76},
+   {"name":"forehead-edge.bmp","sha256":"bd85a518b9050e326f3b309153c28f20cb2a87b9ad08b99c63c86659a89291fb","pitch":0.040,"gain":0.64},
+   {"name":"nose-left.bmp","sha256":"f4f40cf0aba1ae33d812179abd4ea638f92d429323b6bf7e4866a6a47c5eb26f","pitch":0.045,"gain":0.83}
+  ],
+  "highpass_mm":0.121, "lowpass_mm":0.024,
+  "patch_step_mm":1.83,"rotation_std":0.361,"frequency_variation":0.093,
+  "seed":7732306,"amplitude_sigma":0.185,"structure_weights":0.67,
+  "base_gain":1.18,"samples":120,"control_samples":68,"scale_probe":112
+}

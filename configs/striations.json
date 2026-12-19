@@ -1,0 +1,7 @@
+{
+  "samples": 112,
+  "limit_mm": 0.0182,
+  "soft_clip": 0.051,
+  "replace": 0.69,
+  "procedural_reduction": 0.56
+}

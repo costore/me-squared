@@ -1,0 +1,6 @@
+{
+  "samples":98, "sigma_px":22.6, "taper_px":21.1, "peak_mm":0.472,
+  "robust":1.22, "stiffness":1.11, "gain":0.867, "limit_px":3.09,
+  "heldout_block":7,"period":6, "min_width_px":46,"contact_min_mm":0.006,
+  "contact_max_mm":0.145
+}

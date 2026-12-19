@@ -1,0 +1,11 @@
+{
+ "samples":148,"max_log":0.092,"photo_floor":0.235,
+ "bandwidth_px":1.36,"measure_px":5.11,"damping":0.061,
+ "held_tile":27,"goal_fraction":0.347,
+ "boost":1.156,"max_suppression":0.351,
+ "gain":[0.55,0.89,1.24,1.52],
+ "minimum_gain":0.023, "max_coarse_growth":0.042,
+ "min_crease_retention":0.94, "min_texture":0.842,
+ "max_identity_drop":0.0135,"max_registered_drop":0.0085,
+ "perceptual_guard":1.024,"skin_delta_guard":0.095
+}

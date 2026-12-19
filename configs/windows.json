@@ -1,0 +1,6 @@
+{
+    "samples":92,"alpha":0.716,"scales":[[1,1.0],[2,0.617],[4,0.443]],
+    "robust":0.133,"iterations":118,"regularization":0.112,"upper":1.73,
+    "brows":{"color_share":0.44,"limit_mm":0.055,"min_width":0.51,"max_width":1.47,"specular":0.423},
+    "beard":{"color_share":0.73,"limit_mm":0.06,"min_width":0.37,"max_width":1.49,"specular":0.844}
+}

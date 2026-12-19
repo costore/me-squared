@@ -1,0 +1,10 @@
+{
+ "seed":1663978,"code_count":32,"min_fibres":120,"samples":178,
+ "probe_samples":49,"probe_white":0.667,"guard_px":10.9,"min_area":0.10,
+ "optical_spread_px":0.53,"minimum_gain":0.004,"read_noise":0.0027,
+ "brightness_votes":[0.0041,0.032],"ordinary_cap":0.053,"pale_cap":0.937,
+ "ridge":0.031,"sparsity":0.0012,"max_iterations":175,"huber":0.081,
+ "regularizer_band_px":4.8,"highpass_weight":0.79,"detail_weight":1.15,
+ "max_test_error":0.16,"max_color_change":0.17,"max_bias":0.003,
+ "rgb_tolerance":0.43,"color_tolerance":0.235,"feature_tolerance":0.0035
+}

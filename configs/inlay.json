@@ -1,0 +1,6 @@
+{
+ "profile": [0.945, 0.107, 0.317], "polish": 0.317,
+ "slope": 0.534, "metallization": 0.749,
+ "insert": [0.255,0.222,0.204], "paint":[0.0161,0.0058,0.0091],
+ "width_floor_mm": 0.046, "samples": 64
+}

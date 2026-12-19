@@ -1,0 +1,8 @@
+{
+  "seeds": [39371, 47519, 70931],
+  "samples": 47,
+  "gap_mm": 0.070,
+  "max_reprojection_px": 0.32,
+  "max_identity_drop": 0.017,
+  "minimum_pairs": 13
+}

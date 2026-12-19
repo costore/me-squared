@@ -1,0 +1,7 @@
+{
+ "guard": {"fit":0.985,"held":0.99,"excess":0.972,"inner":1.059,"edge":0.976,
+     "L":1.029,"R":1.029,"dino":1.015,"regional":1.038,"identity":0.009,"colour":0.135},
+ "probe": {"seed":290161,"samples":29,"padding":24},
+ "light": {"seed":379481,"samples":221,"steps":[{},{"lashes":false},{"waves":false},{"wets":false},{"body":0.7},
+             {"scatter":0.51},{"reflection":0.43},{"surface":1.21}]}
+}

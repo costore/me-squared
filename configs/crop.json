@@ -1,0 +1,5 @@
+{
+  "seed": 51926, "axis_gain": 0.87, "front_count": 4700, "density_per_mm2": 1.43,
+  "radius_mm": 0.0308, "buzz_mm": 2.45, "samples": 60, "specular": 0.241,
+  "brightness": 0.52, "frontal_taper": 0.17, "shear_x": -0.048
+}

@@ -1,0 +1,4 @@
+{
+ "front_mm":0.716, "back_mm":1.84, "power":3.37, "gauge":0.986,
+ "reflectance":[0.022,0.0072,0.0098], "roughness":0.115,"metallic":0.746,"coat":0.086,"samples":106
+}

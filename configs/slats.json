@@ -1,0 +1,15 @@
+{
+  "radius": 0.684,
+  "sizes": [[0.036,0.138],[0.046,0.245],[0.071,0.173]],
+  "roll_deg": [-30,-15,0,17,39],
+  "count": 5,
+  "min_support": 7,
+  "nominal_radiance": 2.52,
+  "probe_samples": 33,
+  "fit_tolerance": 0.00015,
+  "regularization": 0.033,
+  "upper": 2.6,
+  "warmth": 0.31,
+  "sclera_mix": 0.46,
+  "samples": 84
+}

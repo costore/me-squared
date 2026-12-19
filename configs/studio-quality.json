@@ -1,0 +1,7 @@
+{
+  "probes":9,"minimum":6, "edge":0.039,"search":0.027,
+  "excess":0.112,"cluster":0.0078,"area":0.0165,
+  "peak":[0.443,0.891],"black":0.112,"size":0.045,
+  "median":0.83,"tail":0.08,"score":0.62,
+  "limits":[0.084,0.071,0.031],"agreement":0.014
+}

@@ -1,0 +1,10 @@
+{
+  "models":{
+    "multi-task":{"sha256":"cf993e33ac7d6acac642c59b1512bdf97cd576975e93fe5c9697f3425023b6c1","fields":["depth","normal","foreground"]},
+    "depth":{"sha256":"71635a3273b16698f59caadb653ef643124553c887cc46386636d438b4ac43e9","fields":["depth"]},
+    "normal":{"sha256":"759cdfe092befb0ef3358caa346b581e03d454906c57c21d657022db99e461d3","fields":["normal"]}
+  },
+  "scales":[0,1.70,1.37],
+  "mirror":[false,true],
+  "threads":6
+}

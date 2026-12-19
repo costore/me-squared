@@ -1,0 +1,19 @@
+{
+  "name": "marigold-normals-v1-1",
+  "url": "https://huggingface.co/prs-eth/marigold-normals-v1-1/resolve/09cfdd258cb281fa006cf1afcd2284376d16687d/",
+  "files": {
+    "README.md": "4727cc0fc1eea82fbc31fa3f4ec4362b3fe099cbb615b0e7db58914023f613fa",
+    "model_index.json": "2a9df1f02d91e9b8da08dea89768368dadb647d52f07e207f1f6fce88507877e",
+    "scheduler/scheduler_config.json": "506414f187b3d1e96d8b3e121bca0e35158ece49b76b34d22dd756ca6332bd76",
+    "text_encoder/config.json": "6b34b0bf6cff02e2afe88145740ef5e0316caf7add8307c8ec0b021a7923cc42",
+    "text_encoder/model.fp16.safetensors": "bc1827c465450322616f06dea41596eac7d493f4e95904dcb51f0fc745c4e13f",
+    "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+    "tokenizer/special_tokens_map.json": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+    "tokenizer/tokenizer_config.json": "516314ccab66918d7cb647480ac27abd3520d14e1e5825aac99f50c851c16071",
+    "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+    "unet/config.json": "33797898bbc3da990e861614bb8d132cd950f3fcfabcf2f95feb722a52598e8a",
+    "unet/diffusion_pytorch_model.fp16.safetensors": "e90ff52ea6b56275a633cab0138ef8448fb5cffc9c1f283fb13520233b46d947",
+    "vae/config.json": "52dbd493c4a9bd8d46867790f61f0bc4bc441d509ada5e07ce6c1c81c3c89da5",
+    "vae/diffusion_pytorch_model.fp16.safetensors": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a"
+  }
+}

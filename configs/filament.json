@@ -1,0 +1,18 @@
+{
+  "seed": 261219,
+  "samples": 96,
+  "brows": {
+    "count": 152, "min_score": 0.092, "size_px": [9,23], "limit_mm": 7.1,
+    "radius_mm": 0.041, "arch": 1.32, "pigment": [0.58,0.521,0.47], "low": 0.087,
+    "high": 0.50, "specular": 0.46, "brightness": 0.86, "roughness": 0.379, "scatter": 0.23,
+    "thinning": 0.38, "coverage_floor": 0.76, "thin_cap": 0.086, "split": 0.105,
+    "wander_mm": 0.48, "slope": 0.19
+  },
+  "beard": {
+    "count": 133, "min_score": 0.052, "size_px": [6.8,13.9], "limit_mm": 5.47,
+    "radius_mm": 0.051, "arch": 1.26, "pigment": [0.81,0.726,0.608], "low": 0.30,
+    "high": 0.984, "specular": 0.885, "brightness": 1.36, "roughness": 0.319, "scatter": 0.39,
+    "thinning": 0.78, "coverage_floor": 0.48, "thin_cap": 0.19, "split": 0.136,
+    "wander_mm": 0.25, "slope": 0.164
+  }
+}

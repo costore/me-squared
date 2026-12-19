@@ -1,0 +1,12 @@
+{
+  "seed": 2650147, "samples": 168, "probe_samples": 58, "percent": 112,
+  "shapes":["RIBBONS","THICK"],
+  "groups":["beard","brows","scalp"],
+  "variants":[
+    {},
+    {"roughness":0.213,"reflection":0.997,"random":0.39,"secondary":0.793,"transmission":0.873,"offset_deg":3.05},
+    {"roughness":0.514,"reflection":0.864,"random":0.215,"secondary":0.78,"transmission":0.68,"offset_deg":1.26},
+    {"roughness":0.297,"reflection":0.54,"random":0.267,"secondary":0.55,"transmission":0.56,"offset_deg":4.71,"aspect":0.80},
+    {"roughness":0.31,"reflection":0.98,"random":0.16,"secondary":0.99,"transmission":0.965,"offset_deg":0.94,"aspect":0.955}
+  ]
+}

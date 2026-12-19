@@ -1,0 +1,21 @@
+{
+  "seed": 668732,
+  "samples": 76,
+  "chin_lag_px": 19,
+  "chin_gain": 0.91,
+  "direction_gain": 0.78,
+  "gauge": {
+    "upper": 1.89, "regularization": 0.086,
+    "robust": 0.144, "iterations": 107, "new_prior": 0.23,
+    "scales": [[6, 0.68], [3, 1.05], [1, 0.39]],
+    "appearance": 0.50, "reject": 0.29, "limit_mm": 0.062,
+    "whiskers": [2350, 586, 1948],
+    "length_px": [8.51, 8.3, 16.4],
+    "whisker_radius_mm": 0.0404
+  },
+  "shaft": {
+    "threshold": 0.107, "reflectance": [0.43,0.356,0.265],
+    "roughness": 0.376, "specular": 0.675, "brightness": 1.084,
+    "taper": 0.175, "random_roughness": 0.29
+  }
+}

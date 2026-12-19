@@ -1,0 +1,17 @@
+{
+  "repository": "facebook/dinov2-small",
+  "license": "Apache-2.0",
+  "url":"https://huggingface.co/facebook/dinov2-small/resolve/ed25f3a31f01632728cabb09d1542f84ab7b0056/",
+  "hashes": {
+    "config.json": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "preprocessor_config.json": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+    "model.safetensors": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "sizes":[308,490],
+  "blocks":[4,8,12],
+  "gain":[0.24,0.38,0.38],
+  "stride":14,
+  "padding":0.034,
+  "bundle":3,
+  "area_weights":{"skin":0.13,"forehead":0.07,"beard":0.13,"eyes":0.13,"periocular":0.10,"brows":0.11,"nose":0.12,"lips":0.11,"hair":0.10}
+}

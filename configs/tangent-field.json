@@ -1,0 +1,10 @@
+{
+ "seed":83711,"samples":168,"probe_samples":57,"zoom":2,
+ "normal_step":0.129,"probe_transfer":0.63,"small":0.271,"large":1.94,
+ "color_limit":0.118,"transition":0.085,"limit":0.236,"max_slope":0.31,
+ "ridge":0.094,"membrane":0.017,"bend":0.007,"limit_mm":0.033,"robust":0.054,"irls":3,"cg_steps":104,
+ "patches":{"forehead":{"anchor":168,"offset":[-8,-264],"extent":[366,141]}},
+ "raking_sources":[[-0.312,-0.355,0.17],[0.312,-0.355,0.17]],
+ "focus":[0.0,-0.076,0.07],"light_power":3.6,"diameter":0.147,
+ "transfer":[[0.27,0.92],[0.46,1.11],[0.68,1.41],[0.89,1.63]]
+}

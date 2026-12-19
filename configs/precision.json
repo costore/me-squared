@@ -1,0 +1,59 @@
+{
+  "aperture": {
+    "smooth_width": 5.33,
+    "height_gain": 0.8,
+    "width_gain": 0.53,
+    "axis_gain": 0.89,
+    "max_px": 4.75,
+    "max_degrees": 2.25
+  },
+  "contour": {
+    "stiffness": 0.043,
+    "smoothing": 0.203,
+    "rigidity": 0.232,
+    "max_mm": 1.23,
+    "gain": 0.69,
+    "medium_scale": 5.3,
+    "wide_scale": 33.0,
+    "max_log_change": 0.453,
+    "broad_weight": 0.59,
+    "steps": 7,
+    "relax": 0.436,
+    "max_fair_mm": 0.532
+  },
+  "appearance": {
+    "soften": 0.72,
+    "lip_desaturate": 0.274,
+    "samples": 36,
+    "tissue": {
+      "subsurface": 1.187,
+      "roughness": 1.003,
+      "specular": 1.127,
+      "micro": 0.804,
+      "normal": 0.668,
+      "relief": 0.861
+    },
+    "pores": {
+      "strength": 0.655,
+      "distance_um": 31.0
+    }
+  },
+  "calibration": {
+    "max_rounds": 10,
+    "patience": 3,
+    "min_improvement": 0.00136,
+    "time_minutes": 28.0,
+    "samples": 32,
+    "bands": [
+      0.72,
+      0.95,
+      0.78,
+      0.46
+    ],
+    "gain": 0.86,
+    "exposure_gain": 0.66,
+    "decay": 0.907,
+    "tone_limit": 0.298,
+    "chroma_limit": 0.134
+  }
+}

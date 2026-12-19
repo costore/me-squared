@@ -1,0 +1,13 @@
+{
+  "samples": 76,
+  "seed": 203293,
+  "min_ratio": 0.372,
+  "gain": 0.84,
+  "redistribute": 1.31,
+  "max_radius_mm": 0.062,
+  "brightness": 1.18,
+  "reflectance": [0.62,0.54,0.421],
+  "taper_boost": 0.078,
+  "highlight": 0.45,
+  "specular": 0.75
+}

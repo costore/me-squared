@@ -1,0 +1,29 @@
+{
+  "seed":795383,
+  "samples":146,
+  "probe_samples":52,
+  "controls":[
+    {"radius":-0.386,"exponent":1.0},
+    {"radius":0.45,"exponent":-0.85},
+    {"radius":-0.47,"exponent":-0.68},
+    {"tint":0.056},
+    {"light":0.82,"radius":0.13},
+    {"fade":0.65},
+    {"straight":0.88,"trim":0.26},
+    {"trim":-0.39,"tint":0.023}
+  ],
+  "spacing":21.37,
+  "regularizer":0.011,
+  "laplace":0.021,
+  "iterations":148,
+  "training_tile":10,
+  "clamp":0.094,
+  "power":[0.93,2.38,5.72],
+  "max_cost_ratio":1.021,
+  "min_gain":0.005,
+  "min_guide_count":210,
+  "brightness_votes":[0.0045,0.027],
+  "rgb_tolerance":0.55,
+  "color_tolerance":0.235,
+  "feature_tolerance":0.0038
+}

@@ -1,0 +1,5 @@
+# Installed in .tools/iid only for the separate PyTorch interpreter.
+diffusers==0.38.0
+accelerate==1.13.0
+importlib_metadata==8.7.1
+zipp==3.23.0

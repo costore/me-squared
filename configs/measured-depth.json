@@ -1,0 +1,9 @@
+{
+  "probe_height_mm":0.117, "periods":[42.7,73.1], "resolution":81, "probe_spp":42,
+  "radius":1.98, "ridge":0.000212,
+  "solver":{"stiff":0.0364, "rigid":0.083, "curve":0.084, "gain":0.808,
+            "cut":0.051, "limit_mm":0.391, "iterations":4},
+  "held_block":17, "samples":110,
+  "regions":{"forehead":0.47,"skin":0.62,"nose":0.82,"lips":1.69,"cheek_left":0.87,
+             "cheek_right":0.89,"periocular":1.01,"beard":0.46}
+}

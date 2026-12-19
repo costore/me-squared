@@ -1,0 +1,11 @@
+{
+  "smooth_mm4":143.0,
+  "strain_mm2":1.32,
+  "peak_mm":0.91,
+  "rim_guard_px":13.8,
+  "frame_decay_px":19.0,
+  "weight_floor":0.007,
+  "strength":0.933,
+  "min_lens_mm":1.43,
+  "samples":86
+}

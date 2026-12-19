@@ -1,0 +1,5 @@
+{
+ "pixels_mm":3, "samples":103, "seed":429510, "breakup_mm":1.793,
+ "spread_mm":2.44, "reach_mm":12.1, "fade":0.46, "opacity":0.96,
+ "clip_tips":0.137, "growth":0.351
+}

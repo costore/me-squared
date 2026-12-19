@@ -1,0 +1,24 @@
+{
+  "seed":17523,"zoom":3,"probe_samples":69,"samples":144,
+  "patches":{
+     "forehead":{"anchor":168,"offset":[-31,-258],"extent":[185,112]},
+     "cheek_right":{"anchor":1,"offset":[244,103],"extent":[103,92]},
+     "nose":{"anchor":1,"offset":[0,-16],"extent":[89,57]}
+  },
+  "ablate":[
+     {"name":"micro_off","micro":0.0},
+     {"name":"pore_off","pore":0.0},
+     {"name":"sculpt_off","bake":0.0},
+     {"name":"bump_off","tangent":0.0,"pore":0.0,"bake":0.0},
+     {"name":"unpigmented","pigment":0.0}
+  ],
+  "trials":[
+     {"name":"distal","micro":0.641,"pore":1.08},
+     {"name":"latent","micro":0.82,"pore":0.762,"grain":1.27,"frequency":1.26},
+     {"name":"balanced","micro":1.16,"pore":1.27,"frequency":1.23,"grain":0.77},
+     {"name":"grain","micro":0.756,"pore":1.18,"grain":0.67,"frequency":0.81}
+  ],
+  "mid_guard":0.0045,
+  "local_guard":1.022,
+  "min_gain":0.008
+}

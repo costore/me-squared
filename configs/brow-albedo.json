@@ -1,0 +1,121 @@
+{
+  "calibration": {
+    "seed": 134065,
+    "code_count": 64,
+    "min_fibres": 120,
+    "samples": 178,
+    "probe_samples": 74,
+    "probe_white": 0.556,
+    "guard_px": 10.9,
+    "min_area": 0.1,
+    "optical_spread_px": 0.53,
+    "minimum_gain": 0.004,
+    "read_noise": 0.0016,
+    "brightness_votes": [
+      0.011,
+      0.053
+    ],
+    "ordinary_cap": 0.072,
+    "pale_cap": 0.519,
+    "ridge": 0.028,
+    "sparsity": 0.0012,
+    "max_iterations": 175,
+    "huber": 0.081,
+    "regularizer_band_px": 4.8,
+    "highpass_weight": 0.89,
+    "detail_weight": 1.75,
+    "max_test_error": 0.16,
+    "max_color_change": 0.17,
+    "max_bias": 0.003,
+    "rgb_tolerance": 0.43,
+    "color_tolerance": 0.235,
+    "feature_tolerance": 0.0035
+  },
+  "seed": 134978,
+  "samples": 127,
+  "confirm_samples": 254,
+  "quality": [
+    0.872,
+    0.593,
+    0.0062
+  ],
+  "limits": {
+    "fit": 0.997,
+    "held": 0.998,
+    "bright": 1.012,
+    "low": 1.019,
+    "raw": 1.007,
+    "line": 1.006,
+    "bias": 0.0024,
+    "power": 1.054,
+    "dino": 1.016,
+    "brows": 1.019,
+    "color": 0.22,
+    "shared": 0.0075
+  },
+  "columns": [
+    "base increment",
+    "darkening",
+    "pale increment factor",
+    "projected mean increase",
+    "cap"
+  ],
+  "variants": [
+    [
+      0.004,
+      0.85,
+      0.0,
+      0.0015,
+      0.083
+    ],
+    [
+      0.009,
+      0.81,
+      0.15,
+      0.0023,
+      0.149
+    ],
+    [
+      0.015,
+      0.64,
+      0.45,
+      0.0046,
+      0.226
+    ],
+    [
+      0.019,
+      0.47,
+      0.59,
+      0.008,
+      0.36
+    ],
+    [
+      0.018,
+      0.76,
+      0.84,
+      0.016,
+      0.46
+    ],
+    [
+      0.014,
+      0.81,
+      0.99,
+      0.035,
+      0.564
+    ],
+    [
+      0.011,
+      0.91,
+      0.96,
+      0.012,
+      0.515
+    ],
+    [
+      0.005,
+      0.89,
+      0.92,
+      0.0041,
+      0.478
+    ]
+  ]
+}

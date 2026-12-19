@@ -1,0 +1,9 @@
+{
+  "percent":100,
+  "samples":37,
+  "seed":15726923,
+  "uv_edge_texel_limit":14.3,
+  "min_supported_texels":50000,
+  "max_control_error":0.021,
+  "max_trip_error":0.435
+}

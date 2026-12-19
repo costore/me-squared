@@ -1,0 +1,11 @@
+{
+ "max_delta_e":0.153,
+ "min_matched_gain":0.0049,
+ "max_detail_ratio":1.006,
+ "max_profile_ratio":1.032,
+ "power_bounds":[0.79,1.16],
+ "minimum_recovery":0.16,
+ "max_shared_drop":0.0084,
+ "minimum_visible":0.49,
+ "max_dino_ratio":1.021
+}

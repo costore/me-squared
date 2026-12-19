@@ -1,0 +1,16 @@
+{
+   "seed":184250,"probe_samples":46,"percent":68,"samples":241,
+   "positions":[0.18,0.385,0.602,0.83],"flanks":[-0.843,0.112,0.844],
+   "number_per_interval":6, "convergence":[1.28,2.72],
+   "sources":[[0.013,2.9],[0.009,1.65],[0.019,4.73],[0.025,7.6]],
+   "angles":[0,2],"maxima":[17,15],"correlation":0.938,
+   "training_sites":21797,"detail_block":11,
+   "occlusion_mix":0.83,"skirt":0.49,"max_spots":8,
+   "iterations":173,"line_weights":[1.6,1.22],
+   "regularization":0.000039,"ridge_light":0.00021,
+   "lower":0.34,"upper":2.34,"control_cap":1.01,"spectrum":0.122,
+   "contrasts":[0.094,0.184,0.31,0.412,0.61,0.91],
+   "gains":[0.58,0.81,1.0],
+   "guards":{"dino":1.022,"eye":1.058,"color":0.095,"identity":0.0073,
+            "decrease":0.965,"other_band":0.68,"single":1.021,"broad":1.041}
+}

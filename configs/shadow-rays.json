@@ -1,0 +1,7 @@
+{
+  "range_x": [-110,111,3], "range_y": [9,87,3],
+  "distance_m": 0.82, "separation_deg": 7.05,
+  "pooled": 6, "per_band": 3, "angles_limit": 14,
+  "diameters_m":[0.038,0.092], "min_match": 0.116,
+  "held_out_period": 5
+}

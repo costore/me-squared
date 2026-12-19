@@ -1,0 +1,8 @@
+{
+   "solver":{"contrasts":[0.0,0.012,0.028,0.043,0.058,0.074,0.083],
+             "gains":[0.48,0.68,0.89,1.0],"ridge_light":0.000037,"regularization":0.000014},
+   "seed":417529,"samples":86,
+   "factors":[0.28,0.52,0.72,0.91,1.0,1.14],
+   "planes":[0.58,0.63,0.74],
+   "control_resolution_percent":100
+}

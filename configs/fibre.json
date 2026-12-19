@@ -1,0 +1,10 @@
+{
+  "lid": {
+    "upper_length": 1.01,
+    "lower_length": 1.04,
+    "samples": 64,
+    "grid_per_mm": 32.0,
+    "max_eye_delta": 0.65,
+    "seed": 451959
+  }
+}

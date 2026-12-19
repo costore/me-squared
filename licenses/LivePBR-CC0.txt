@@ -1,0 +1,7 @@
+Fair Natural Pore Human Epidermis Skin (fair-natural-pore-human-skin)
+License: CC0-1.0 Universal Public Domain (https://creativecommons.org/publicdomain/zero/1.0/)
+Free for commercial & personal use, no attribution required.
+Physical Size: 0.12m x 0.12m
+Resolution: 2K (2048x2048)
+Bit Depth: 8-bit PNG (BaseColor/NormalGL/Roughness/Metallic/AO/Opacity) + 16-bit PNG Height (Full 16-bit GL/DX Normal & 4K available live in LivePBR WebGPU Studio)
+Powered by LivePBR (https://livepbr.com)

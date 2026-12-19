@@ -1,0 +1,21 @@
+{
+  "loss":{
+    "robust":0.116,"grid":[0.0,0.93,2.87],"weight":[1.0,0.87,0.69],
+    "penalty":[1.0,1.0,0.87,0.87,2.26,2.26,1.28]
+  },
+  "brows":{
+    "color_share":0.33,"limits":[2.08,3.47,1.14,0.29],"drag":0.0017,
+    "pressure":0.00319,"iterations":63,"segments":33,"gain":0.829,
+    "limit_mm":0.057,"samples":109
+  },
+  "beard":{
+    "color_share":0.39,"limits":[1.93,2.76,0.94,0.277],"drag":0.0024,
+    "pressure":0.0038,"iterations":62,"segments":23,"gain":0.78,
+    "limit_mm":0.058,"samples":109
+  },
+  "scalp":{
+    "color_share":0.55,"limits":[1.83,2.11,0.73,0.277],"drag":0.0061,
+    "pressure":0.00451,"iterations":59,"segments":23,"gain":0.802,
+    "limit_mm":0.058,"samples":109
+  }
+}

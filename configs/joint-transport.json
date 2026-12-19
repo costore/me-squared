@@ -1,0 +1,16 @@
+{
+  "range_x":[-86,87,3], "range_y":[39,85,3], "distance_m":[0.416,0.785,1.345],
+  "emitter_count":19, "diameter_at_m":0.062, "separation":3.98,
+  "energy":15.5, "ambient":0.73, "angles":[], "radius":0.82,
+  "resolution_pct":79,"probe_samples":34,"denoise_probes":true,"samples":112,
+  "budget":18024, "test_block":17,
+  "profiles":[0.027,0.084,0.172,0.39,0.76,1.47],
+  "scales":[1.14,3.43,13.81],"ridge":0.000059,"chroma":0.0000034,
+  "range":0.242,"gamma_penalty":0.00083,"gamma_bounds":[0.596,0.802],
+  "max_input":1.934,"iterations":216,
+  "channel_weight":[2.33,0.97,1.04,0.17,0.31],
+  "max_broad_ratio":1.066,"max_new_glare":0.00141,"contrast_priority":0.184,
+  "spacing_px":21.3, "probe_seed":194732, "material_probes":42, "skin_ridge":0.00004,"skin_slope":0.000067,
+  "limit":[0.661,0.662,0.669,0.764,0.655,0.628,0.61,0.69],
+  "calibration":{"power":0.0049,"chroma":0.313,"tone":0.034,"local":1.28}
+}

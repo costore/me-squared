@@ -1,0 +1,11 @@
+{
+  "pitch_deg": [-27, -21, -17, -12, -8, -4, 0, 4, 8, 11, 14, 19, 22, 27, 32],
+  "yaw_steps": 240,
+  "strength_limits": [0.134, 2.55],
+  "target_strength": 1.37,
+  "contrast_floor": 2.8,
+  "roughness": 0.043,
+  "limit": 32.0,
+  "sclera_gain": 1.33,
+  "samples": 68
+}

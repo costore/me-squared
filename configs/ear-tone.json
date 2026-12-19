@@ -1,0 +1,14 @@
+{
+  "scale_y_mm": 10.2,
+  "scale_z_mm": 10.0,
+  "knots_y": [3.0,15.0,25.0,34.5],
+  "knots_z": [-7.0,5.0,14.0],
+  "held_block": 5,
+  "sample_cap": 0.162,
+  "log_colour_limit": 0.23,
+  "gain": 0.78,
+  "vessel_seed": 126,
+  "tint": [0.007,-0.034,-0.018],
+  "samples": 130,
+  "guard": {"gain": 0.966, "side": 1.043, "aligned": 0.013, "dino": 1.037}
+}

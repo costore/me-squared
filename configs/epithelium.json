@@ -1,0 +1,11 @@
+{
+  "choices":[null,[0.063,0.033,0.130,0.537],[0.044,0.024,0.126,0.722],
+             [0.054,0.047,0.136,0.987],[0.057,0.062,0.167,1.266],
+             [0.077,0.064,0.166,0.88],[0.063,0.078,0.157,1.627],
+             [0.047,0.057,0.163,1.998],[0.036,0.029,0.143,0.876]],
+  "columns":["onset fraction","fold curvature","attachment span","visible thickness ramp mm"],
+  "samples":211,"percent":151,"seed":570772,
+  "confirm_samples":278,"exposure_guard":{"cost":0.995,"error":0.00142,"seam":0.977,
+                                         "individual":1.045,"gradient":1.018,
+                                         "eyes":1.036,"dino":1.017,"shared":0.009}
+}

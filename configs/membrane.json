@@ -1,0 +1,11 @@
+{
+   "capture":{"percent":92,"probe_samples":66,"samples":146,"seed":1643293},
+   "spacing":[8.75,4.27],
+   "holdout":7,
+   "active":21138,
+   "hold_highlights":0.92,
+   "pressure":[0.41,0.72,0.93,1.074],
+   "solver":{"clip":0.049,"ridge":0.000026,"smooth":0.000032,"steps":137,
+       "limit":[0.94,0.95,0.96,0.74,0.69,0.46,0.56,0.64]},
+   "tone_bound":0.85,"tint_bound":0.71
+}

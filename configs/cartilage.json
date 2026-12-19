@@ -1,0 +1,24 @@
+{
+  "scan": {
+    "name": "Ear",
+    "artist": "Artec Group Inc. (Artec 3D)",
+    "web": "https://www.artec3d.com/3d-models/ear",
+    "license": "CC BY 3.0 Unported in archive. CC BY 4.0 on distribution page.",
+    "archive": "https://prod-cdn.artec3d.com/content-hub-3dmodels/ear_obj.zip?VersionId=mCOZqtBT85vCVgF1g56N5W3v1BE4Dunw",
+    "sha256": "20899d7eb74b93f216fc473856e1e3786d960e67733ef466802ffdf845883894",
+    "orientation": [[-0.91771677,-0.37325517,-0.13592835],[-0.36545453,0.92743963,-0.07936452],[-0.15568856,0.02315852,0.98753469]],
+    "roll_deg": -28.0,
+    "scale": [0.98,0.78,0.84],
+    "lateral_shear": [0.047,0.225],
+    "offset_mm": [-5.83,18.35,0.448]
+  },
+  "axis_deg": 32.0,
+  "grid_per_mm": 8,
+  "feature_mm": 5.2,
+  "align_shift_mm": [-2.48,0.83],
+  "bending_mm4": 1.3,
+  "smoothing_mm2": 0.66,
+  "depth_mm": 3.1,
+  "strength": 1.25,
+  "samples": 64
+}

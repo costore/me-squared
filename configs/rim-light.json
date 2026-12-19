@@ -1,0 +1,18 @@
+{
+  "seed": 37416,
+  "angles":[[-78,78,2.0],[42,81,1.0]],
+  "origin":[0.0,-0.072,0.021],
+  "distance_m":0.82,
+  "band_indices":[0,2],
+  "frame_separation_degrees":2.65,
+  "retained":6,
+  "blur_samples":[1.74,3.56],
+  "illumination_diameter_m":[0.018,0.046,0.078],
+  "spread_deg":[18.0,10.0,25.0],
+  "narrow":[[0.017,4.75,0.0],[0.025,6.5,0.006],[0.011,3.15,-0.009]],
+  "principal":0.41,
+  "samples":216,"use_light_tree":false,"probe_samples":32,"percent":71,
+  "fit_pressure":[0.048,0.086,0.129,0.21,0.35,0.54,0.87], "cap_keys":5,
+  "training_sites":27419, "detail_block":13, "guard":1.052,
+  "incoming_gain":[0.512,0.708,0.857,1.0], "iterations":173
+}

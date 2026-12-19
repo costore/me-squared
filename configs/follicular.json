@@ -1,0 +1,9 @@
+{
+ "seed":184921,"meter_samples":102,"samples":275,"units":[0.22,0.21,0.23,0.193],
+ "local_light_mix":0.91, "max_width_scale":1.34,"gauge_limit":0.0749,
+ "channels":["red","green","blue","surface roughness","film","scatter","tangent normal","micro"],
+ "tile":39,"pad":5,"support_sigma":4.83,"cast_radius":11.92,
+ "solver":{"limits":[0.154,0.19,0.24,0.113],"ridge":0.000147,"smooth":0.00012,"knee":0.026,"iterate":61},
+ "gates":{"color":0.022,"dino":1.012,"beard":1.021,"aligned":0.006,"held":0.991,"fit":0.983,
+    "texture":1.047,"shade":1.035,"detail":1.04}
+}

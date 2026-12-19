@@ -1,0 +1,22 @@
+{
+ "seed": 90934, "probe_samples": 49, "control_samples": 107,
+ "validation_samples":83, "spacing":29.0, "iterations":162, "regularizer":0.005,
+ "clamp":0.087, "laplace":0.023,"tolerance_mm":0.014, "tile":11,
+ "minimum":250, "capacity":41862, "trust": 0.996, "cut_mm":0.062,
+ "controls":[
+    {"trim":0.43,"scale":-0.12,"jitter":0.055,"outer":true},
+    {"trim":0.23,"scale":-0.42,"jitter":0.12,"outer":true},
+    {"scale":-0.34,"taper":0.28,"spread":0.28},
+    {"trim":-0.23,"scale":-0.10},
+    {"trim":0.19,"taper":0.095,"jitter":0.06},
+    {"tilt":0.225},
+    {"tilt":-0.225},
+    {"pearl":0.075,"spread":0.18},
+    {"pearl":0.185,"outer":true},
+    {"jitter":0.22,"spread":0.32,"taper":0.16},
+    {"scale":0.18,"spread":0.37},
+    {"trim":-0.08,"taper":0.51,"scale":-0.16,"jitter":0.08}
+ ],
+ "blends":[0.72,1.0,1.19,1.41],
+ "safety":{"detector":0.023,"dino":1.026,"hair":1.048,"delta_e":0.28}
+}

@@ -1,0 +1,12 @@
+{
+  "environments": {
+    "photo_studio_loft_hall_2k.exr": "e93d503b18f35292e3257e9d657c98f4449e024fa98e44b74668478c46e8f4ce",
+    "studio_small_09_2k.exr": "a185f739a608da113dbe22d82c0cba7edefa03d27882c2c6beac370c0bd374b7"
+  },
+  "pitch_deg": [-22, -12, -6, 0, 8, 14, 21],
+  "yaw_steps": 180,
+  "max_luminance": 24,
+  "radiance_range": [0.215, 0.451],
+  "roughness": 0.049,
+  "samples": 64
+}

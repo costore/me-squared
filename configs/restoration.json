@@ -1,0 +1,326 @@
+{
+  "dermis": {
+    "neural_mix": 0.85,
+    "visible_detail": 0.81,
+    "oil_gain": 0.062,
+    "lip_mix": 0.74,
+    "chromatic_gain": 0.87,
+    "tissue": {
+      "roughness": 0.995,
+      "subsurface": 1.05,
+      "specular": 0.975,
+      "normal": 0.87,
+      "micro": 0.82
+    }
+  },
+  "optimization": {
+    "max_rounds": 10,
+    "patience": 3,
+    "time_minutes": 35,
+    "min_improvement": 0.00155,
+    "quality": 24,
+    "suppress_artifacts": true,
+    "source_gain": 0.53,
+    "uv_gain": 0.82,
+    "tone_range": 0.425,
+    "tint_range": 0.159,
+    "tissue": {
+      "normal": 0.71,
+      "micro": 0.71,
+      "relief": 0.86,
+      "roughness": 0.979,
+      "subsurface": 1.08,
+      "specular": 0.99
+    },
+    "pores": {
+      "strength": 0.58,
+      "distance_um": 36.0
+    },
+    "groom": {
+      "scalp_radius": 1.0,
+      "brows_radius": 0.718
+    }
+  },
+  "relief": {
+    "stiffness": 0.052,
+    "smoothing": 0.158,
+    "rigidity": 0.245,
+    "max_mm": 1.82,
+    "gain": 0.82,
+    "medium_scale": 4.5,
+    "wide_scale": 27.0,
+    "max_log_change": 0.52,
+    "broad_weight": 0.48
+  },
+  "guides": {
+    "brow_per_side": 892,
+    "brow_radius_mm": 0.043,
+    "axis_gain": 0.91,
+    "whiskers": [
+      2450,
+      462,
+      1360
+    ],
+    "whisker_radius_mm": 0.0347,
+    "length_px": [
+      9.4,
+      8.7,
+      13.9
+    ],
+    "fibre": {
+      "scalp_radius": 0.94,
+      "scalp_length": 0.843,
+      "brows_radius": 0.936,
+      "brows_length": 1.0,
+      "brows_brightness": 0.83,
+      "beard_length": 1.0,
+      "beard_radius": 0.971,
+      "beard_brightness": 0.82
+    },
+    "specular": {
+      "scalp": 0.34,
+      "brows": 0.396,
+      "beard": 0.42
+    }
+  },
+  "trim": {
+    "geometry": {
+      "brow_per_side": 781,
+      "axis_gain": 0.79,
+      "whiskers": [
+        1680,
+        283,
+        822
+      ],
+      "length_px": [
+        9.8,
+        8.25,
+        12.7
+      ],
+      "whisker_radius_mm": 0.0347
+    },
+    "fibre": {
+      "scalp_radius": 1.0,
+      "scalp_length": 0.927,
+      "brows_radius": 0.91,
+      "brows_brightness": 0.878,
+      "beard_length": 0.985,
+      "beard_radius": 0.79,
+      "beard_brightness": 0.96
+    },
+    "specular": {
+      "scalp": 0.226,
+      "brows": 0.34,
+      "beard": 0.55
+    }
+  },
+  "cast": {
+    "sizes_m": [
+      0.057,
+      0.119
+    ],
+    "probe_energy": 7.0,
+    "samples": 19,
+    "size_percent": 59,
+    "chroma_weight": 0.41,
+    "region_gain": 3.0,
+    "bandpass_gain": 4.4,
+    "regularization": 0.00026
+  },
+  "isolation": {
+    "fibre": {
+      "scalp_radius": 1.049,
+      "scalp_length": 0.913,
+      "brows_radius": 0.78,
+      "brows_length": 0.963,
+      "brows_brightness": 0.721,
+      "beard_length": 1.03,
+      "beard_radius": 0.74,
+      "beard_brightness": 0.803
+    },
+    "specular": {
+      "scalp": 0.249,
+      "brows": 0.391,
+      "beard": 0.47
+    }
+  },
+  "optics": {
+    "cards": [
+      {
+        "location": [
+          -0.297,
+          -0.625,
+          0.128
+        ],
+        "size": [
+          0.198,
+          0.105
+        ],
+        "panes": [
+          4,
+          2
+        ],
+        "mullion": 0.11,
+        "color": [
+          0.872,
+          0.943,
+          1.0
+        ],
+        "radiance": 5.85
+      },
+      {
+        "location": [
+          0.155,
+          -0.636,
+          0.073
+        ],
+        "size": [
+          0.108,
+          0.073
+        ],
+        "panes": [
+          3,
+          1
+        ],
+        "mullion": 0.14,
+        "color": [
+          0.729,
+          0.875,
+          0.812
+        ],
+        "radiance": 3.27
+      },
+      {
+        "location": [
+          0.54,
+          -0.42,
+          0.21
+        ],
+        "size": [
+          0.273,
+          0.224
+        ],
+        "panes": [
+          2,
+          2
+        ],
+        "mullion": 0.12,
+        "color": [
+          1.0,
+          0.875,
+          0.816
+        ],
+        "radiance": 1.35
+      }
+    ],
+    "cornea_roughness": 0.018,
+    "wetness": 0.26,
+    "sclera_gloss": 0.34,
+    "iris": 0.705,
+    "sclera": 0.165,
+    "reflectance": 0.087,
+    "rim_roughness": 0.082
+  },
+  "return_path": {
+    "cards": [
+      {
+        "location": [
+          -0.284,
+          -0.54,
+          0.128
+        ],
+        "size": [
+          0.262,
+          0.143
+        ],
+        "panes": [
+          3,
+          2
+        ],
+        "mullion": 0.094,
+        "color": [
+          0.892,
+          0.94,
+          1.0
+        ],
+        "radiance": 5.24
+      },
+      {
+        "location": [
+          0.178,
+          -0.54,
+          0.048
+        ],
+        "size": [
+          0.136,
+          0.11
+        ],
+        "panes": [
+          3,
+          1
+        ],
+        "mullion": 0.15,
+        "color": [
+          0.734,
+          0.88,
+          0.815
+        ],
+        "radiance": 2.84
+      },
+      {
+        "location": [
+          0.49,
+          -0.39,
+          0.17
+        ],
+        "size": [
+          0.255,
+          0.207
+        ],
+        "panes": [
+          2,
+          2
+        ],
+        "mullion": 0.12,
+        "color": [
+          1.0,
+          0.924,
+          0.865
+        ],
+        "radiance": 1.17
+      }
+    ],
+    "wetness": 0.285,
+    "ar_reflectance": 0.076,
+    "sclera": 0.159
+  },
+  "continuation": {
+    "gain": 0.83,
+    "forehead": 0.1,
+    "nose": 0.045,
+    "eyes": 0.39,
+    "brow": 0.27,
+    "jaw": 0.38,
+    "muzzle": 0.36,
+    "broad": 0.97,
+    "middle": 0.9,
+    "detail": 0.71,
+    "chroma": 0.9,
+    "limit": 0.69,
+    "upper": 0.366,
+    "lips": 0.43,
+    "rough_bias": 0.038,
+    "spec_reduce": 0.029,
+    "tissue": {
+      "normal": 0.74,
+      "micro": 0.78,
+      "subsurface": 1.1,
+      "roughness": 0.982,
+      "specular": 1.02
+    },
+    "pores": {
+      "distance_um": 33.0,
+      "strength": 0.62
+    }
+  }
+}

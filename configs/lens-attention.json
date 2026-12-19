@@ -1,0 +1,9 @@
+{
+  "model_sha256":"d1744d2a09c25f501d39eba4faff47e53ecca8852c5ce19bce8eeac39357521f",
+  "model":"modules/iris_landmark/iris_landmark.tflite",
+  "scales":[1.83,2.015,2.191,2.37], "rolls_deg":[-4.7,0.0,4.7],
+  "offsets":[[-0.04,0.013],[0.0,0.0],[0.052,-0.048],[0.015,0.056],[-0.062,-0.047]],
+  "excursion_rad":0.093,"maximum_deg":4.64,"gain":0.816,"held_limit_px":1.08,
+  "probe_samples":86,"samples":121,
+  "eye_limit":0.075,"prior":0.18,"floor_px":0.57
+}

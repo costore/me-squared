@@ -1,0 +1,12 @@
+{
+  "probe":{"layers":["normal","base","lambert"],"samples":8,"diffuse":48},
+  "reference":"high_panel",
+  "rows":[690,699],"columns":[284,480],"separation":28,
+  "filter":{"choices_px":[15.5,21.0,29.0,36.0,45.0],"fraction":0.883,
+      "effect_limit_mm":0.93,"taper_before_px":56,"taper_after_px":86,"protect_eye_mm":28.5,
+      "transition_mm":6.5,"limit_slope":0.078,"limit_acceleration":0.012,
+      "upper_zone_px":55.0,"first_prior_px":11.0,"smoothness":0.18},
+  "verification":{"ridge_ratio":0.48,"remaining":0.033,"depth_loss":0.010,
+      "shade_ratio":0.68,"tone":0.09,"target_side_px":1.46,
+      "skin_color":0.27,"dino":1.021,"identity":0.009,"agreement":1.048}
+}

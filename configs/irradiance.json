@@ -1,0 +1,11 @@
+{
+  "energy":14.5,"ambient":0.73,"radius":0.82,"angles":[],
+  "resolution_pct":72,"probe_samples":29,"denoise_probes":true,
+  "samples":96,"budget":13824,"test_block":19,
+  "profiles":[0.042,0.175,0.434,0.86,1.88,4.9],
+  "scales":[1.07,3.14,12.4],"ridge":0.000105,"chroma":0.0000026,
+  "range":0.262,"gamma_penalty":0.00072,"gamma_bounds":[0.582,0.805],
+  "max_input":1.84,"iterations":170,
+  "channel_weight":[1.74,1.02,0.88,0.31,0.83],
+  "broad_growth":1.174, "probe_color_tol":1.082, "shape_influence":1.0
+}

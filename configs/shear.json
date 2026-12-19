@@ -1,0 +1,10 @@
+{
+ "seed":117635,
+ "scalp": {
+   "samples": 96, "tilt_gain":0.83, "max_bend_degrees":21.5,
+   "correction":0.66, "tip_scatter_deg":4.75,
+   "surface_roughness":0.367, "specular":0.331, "brightness":0.613,
+   "fiber_tint":[0.321,0.327,0.334], "indirect":0.134, "pale_limit":0.047,
+   "clamp_radius_mm":0.061
+ }
+}

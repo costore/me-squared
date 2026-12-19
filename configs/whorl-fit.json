@@ -1,0 +1,19 @@
+{
+   "control_samples":117, "seed":49721, "probe_samples":91, "samples":242,
+   "paths":17, "length":0.173, "turn_rad":0.401,"bend_mm":0.427,
+   "min_overlap":0.16,"min_roots":300,"cap_mm":0.064, "brightness":[0.0067,0.0354],
+   "lower_radius":0.47,"upper_radius":1.55,"max_shift_mm":0.021,
+   "iterations":9, "fill":1.39, "modulation":0.959,"variance":0.66,
+   "options":[
+       [0.37,1.13,0.55,0.71,0.0],
+       [0.41,1.25,0.56,0.69,0.76],
+       [0.25,0.94,0.68,0.93,0.91],
+       [0.33,0.62,0.61,1.13,1.0],
+       [0.14,0.52,0.32,1.17,1.0],
+       [0.52,1.81,0.31,0.61,0.51],
+       [0.26,0.81,0.42,1.15,0.36]
+   ],
+   "gates":{"min_reduction":0.001,"train_reduction":0.005,"color":0.106,"low":1.035,
+            "luma":1.002,"power":1.057,"light":1.008,"dark":1.008,"detail":1.004,
+            "dino":1.019,"beard":1.027,"identity":0.007,"max_changes":0.031}
+}

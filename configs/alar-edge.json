@@ -1,0 +1,8 @@
+{
+ "seed":170513,"samples":212,"modes":[[true,true],[false,true],[false,false]],
+ "agreement":[0.29,1.46],"pad_px":[39.0,45.0],
+ "fade_px":[29.0,17.0],"grid":7,"bending":1.83,"fit_limit":4.85,
+ "mask":{"near_px":29.0,"depth_mm":[95.0,104.0],"width_mm":[8.3,13.1]},
+ "amplitude":0.92,"aperture":0.56,"feature_min":0.63,"step_mm":0.86,
+ "gate":{"rim":0.91,"aperture":0.284,"spread":0.16,"nose":1.023,"color":0.16,"dino":1.014,"identity":0.0075}
+}

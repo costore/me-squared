@@ -1,0 +1,10 @@
+{
+ "distance":0.68, "corneal_radius":[0.038,0.114], "coating_radius":[0.008,0.034],
+ "tilt_deg":[-68,-31,-6,19,51,88], "seed_points":11, "spacing_in_pixels":4.2,
+ "ratios":[1.0,3.26,6.4], "max_additions":13, "minimum_improvement":0.0018,
+ "level":22.0, "training_box":4, "seed":925741, "probe_samples":162, "samples":205,
+ "iris_bounds":[0.79,1.16],"sclera_bounds":[0.755,1.094],
+ "max_radiance":52.0, "probe_multiplier":0.46, "options":[0.0000013,0.0000045,0.0000115],
+ "shapes":[0.65,0.91,1.0], "max_iterations":123,"maximum_tint_ratio":1.063,
+ "gates":{"max_broad":1.027,"bright_ratio":0.991,"identity_drop":0.0088,"dino_guard":1.026}
+}

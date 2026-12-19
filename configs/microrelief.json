@@ -1,0 +1,18 @@
+{
+  "tile":{
+    "title":"Fair Natural Pore Human Epidermis Skin",
+    "creator":"LivePBR",
+    "license":"CC0-1.0",
+    "web":"https://livepbr.com/textures/fair-natural-pore-human-skin/",
+    "source":"https://cdn.livepbr.com/recipes/fair-natural-pore-human-skin/fair-natural-pore-human-skin_2k_pbr.zip",
+    "sha256":"170fe9032275a7dbe23b725cef26a6d191f0e42d2ee78491a2e4e4cbe5bbafaa",
+    "tile_mm":70.0,
+    "fields":["Height","Roughness","CoatWeight"]
+  },
+  "bracket":{"crop":[435,417,899,617],"samples":56,"percentage":146},
+  "height_rms_um":5.4,
+  "roughness_rms":0.024,
+  "coat_rms":0.0086,
+  "strength":0.81,
+  "samples":88
+}

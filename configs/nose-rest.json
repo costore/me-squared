@@ -1,0 +1,16 @@
+{
+  "samples": 148,
+  "length_mm": 11.63,
+  "width_mm": 5.08,
+  "thickness_mm": 1.46,
+  "offset_mm": 0.024,
+  "pin_height_mm": 2.83,
+  "hardware_radius_mm": 1.285,
+  "roughness": 0.124,
+  "transmission": 0.901,
+  "stem_radius_mm": 0.321,
+  "mae_tolerance": 0.82,
+  "min_frame_clearance_mm": 0.103,
+  "max_contact_gap_mm": 0.097,
+  "max_screw_discrepancy_px": 1.35
+}

@@ -1,0 +1,13 @@
+{
+  "seed": 377815, "samples": 103, "confirm_samples": 183, "tile": 19, "regular_mm": 7.35,
+  "top_px": 41, "cut_px": 17, "margin_px": [38,42], "min_rows": 46, "min_points": 520,
+  "smooth_px": 7.23, "scatter_mm": 1.36, "push_mm": 3.35, "maximum_mm": 16.5,
+  "tilt": 0.16, "trim": 0.41, "fill": 0.56, "bounds_radius_mm": [0.0074,0.0595],
+  "modes": ["profile prior","break up boundary","projected position","shaft response"],
+  "options": [[0,0,0,0],[0.83,0.41,0,0],[0.72,0.38,0.61,0.25],
+              [0.96,0.66,0.85,0.37],[0.73,0.39,0.76,0.76],[0.71,0.54,0.42,0.93],
+              [0.81,0.88,0.72,0.98],[0.63,0.98,0.96,0.61],[0.98,0.62,0.12,0.99]],
+  "guard": {"fit": 0.9975,"held": 0.998,"coverage": 1.01,"texture": 1.032,
+            "orientation": 1.069,"left": 1.038,"right": 1.038,"identity": 0.009,
+            "colour": 0.093,"regional": 1.034,"dino": 1.016,"tail": 0.61}
+}

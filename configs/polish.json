@@ -1,0 +1,199 @@
+{
+  "geometry": {
+    "depth_gain": 1.0,
+    "contact_mm": 0.043,
+    "helix_px": 5.4
+  },
+  "limits": {
+    "identity_drop": 0.045,
+    "max_loss_growth": 0.012,
+    "max_landmark_change_px": 1.35,
+    "max_color_change": 0.8
+  },
+  "intrinsic": {
+    "exposure_keep": 0.58,
+    "colour_keep": 0.78,
+    "middle_keep": 0.82,
+    "detail_keep": 0.96,
+    "lip_roughness": 0.507,
+    "lip_specular": 0.229,
+    "brow_pigment": 0.16,
+    "darker_scalp": 0.52,
+    "frame_padding": 1.0,
+    "material": {
+      "roughness": 0.997,
+      "specular": 1.04,
+      "subsurface": 0.87,
+      "normal": 0.85,
+      "micro": 0.8,
+      "relief": 0.9
+    }
+  },
+  "occlusion": {
+    "exposure_keep": 0.8,
+    "colour_keep": 0.84,
+    "middle_keep": 0.91,
+    "detail_keep": 1.03,
+    "lip_roughness": 0.507,
+    "lip_specular": 0.229,
+    "brow_pigment": 0.28,
+    "darker_scalp": 0.95,
+    "frame_padding": 1.2,
+    "material": {
+      "roughness": 0.967,
+      "specular": 1.06,
+      "subsurface": 0.82,
+      "normal": 0.9,
+      "micro": 0.82,
+      "relief": 0.86
+    },
+    "deghost": true
+  },
+  "strands": {
+    "scalp": 128000,
+    "brow_per_side": 740,
+    "jaw_stubble": 1820,
+    "buzz_mm": 3.4,
+    "scalp_radius_mm": 0.041,
+    "brow_radius_mm": 0.044,
+    "specular_min": 0.16,
+    "model": "HUANG"
+  },
+  "local": {
+    "uv_gain": 0.82,
+    "max_rounds": 8,
+    "patience": 2,
+    "min_improvement": 0.0018,
+    "time_minutes": 50
+  },
+  "ocular": {
+    "iris": 0.68,
+    "sclera": 0.197,
+    "tear_clear": 0.42,
+    "cornea_clear": 0.003,
+    "caruncle": true,
+    "lights": [
+      [
+        [
+          -0.165,
+          -0.648,
+          0.117
+        ],
+        0.142,
+        0.042,
+        0.085
+      ],
+      [
+        [
+          0.19,
+          -0.67,
+          0.157
+        ],
+        0.08,
+        0.032,
+        0.04
+      ]
+    ]
+  },
+  "microstructure": {
+    "distance_um": 25.0,
+    "spacing_mm": 0.342,
+    "strength": 0.49,
+    "fine_noise": 0.24
+  },
+  "finish": {
+    "exclusion_factor": 0.93,
+    "lip_roughness": 0.467,
+    "lip_specular": 0.282,
+    "lid_chroma": 0.54,
+    "lid_relief": 0.75,
+    "original_shadow_gain": 0.52
+  },
+  "pigment": {
+    "eyes": 0.885,
+    "stitch_px": 10.0,
+    "material": {
+      "roughness": 0.987,
+      "specular": 1.04,
+      "normal": 0.75,
+      "subsurface": 1.08,
+      "micro": 0.74,
+      "pores": {
+        "distance_um": 32.0,
+        "spacing_mm": 0.348,
+        "strength": 0.62,
+        "fine_noise": 0.29
+      }
+    },
+    "eye_shader": {
+      "iris": 0.48,
+      "sclera": 0.146,
+      "lights": [
+        [
+          [
+            -0.139,
+            -0.73,
+            0.12
+          ],
+          0.068,
+          0.018,
+          0.157,
+          true
+        ],
+        [
+          [
+            0.28,
+            -0.61,
+            0.109
+          ],
+          0.021,
+          0.064,
+          0.064,
+          true
+        ]
+      ]
+    },
+    "groom": {
+      "brows_length": 1.1,
+      "brows_radius": 0.61,
+      "beard_radius": 0.594,
+      "beard_length": 1.15,
+      "scalp_length": 0.844,
+      "scalp_radius": 1.06
+    }
+  },
+  "appearance": {
+    "max_rounds": 7,
+    "patience": 2,
+    "time_minutes": 25,
+    "min_improvement": 0.0018,
+    "quality": 24,
+    "suppress_artifacts": true,
+    "source_gain": 0.57,
+    "uv_gain": 0.86
+  },
+  "lateral": {
+    "amount": 1.0,
+    "micro": {
+      "distance_um": 44.0,
+      "strength": 0.74,
+      "spacing_mm": 0.371,
+      "fine_noise": 0.26
+    },
+    "material": {
+      "normal": 0.84,
+      "micro": 0.83,
+      "roughness": 0.979,
+      "specular": 1.07,
+      "subsurface": 0.99
+    },
+    "scalp_reflection": 0.205,
+    "scalp_radius": 1.04
+  },
+  "balance": {
+    "max_gain": 1.08,
+    "falloff_px": 67.0,
+    "scalp_reflection": 0.244,
+    "scalp_length": 0.865
+  }
+}

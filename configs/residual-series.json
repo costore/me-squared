@@ -1,0 +1,11 @@
+{
+  "seed":1378531,
+  "scales":[[20.5,1.08],[12.6,0.853],[8.43,0.64],[6.14,0.44],[5.71,0.33]],
+  "samples":148,"patience":2,"min_gain":0.0074,"max_minutes":79,
+  "block":9, "active":27818,"pressures":[0.486,0.753,0.963,1.114],
+  "log_limits":[0.258,0.251,0.257,0.173,0.414,0.427,0.334,0.477],
+  "solver":{"steps":109,"ridge":0.000047,"smooth":0.000031,"clip":0.038,
+            "limit":[0.86,0.506,0.511,0.742,0.715,0.621,0.605,0.614]},
+  "guard":{"identity":0.015,"registered":0.012,"dino":1.018,"landmarks":0.31,"color":0.046},
+  "views":["front","face","skin","bare_face","right45"]
+}

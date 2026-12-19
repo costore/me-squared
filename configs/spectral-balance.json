@@ -1,0 +1,9 @@
+{
+  "seed": 467287, "detail_block": 15, "training_sites": 17493,
+  "tile_px": 17, "district_px": 63,
+  "sweep": [[0.00175,0.000021],[0.0079,0.000018],[0.021,0.000022],[0.052,0.000014],[0.11,0.000025]],
+  "blend": [0.63,0.86,1.0], "max_iterations": 104, "log_power": 0.412,
+  "log_tint": 0.139, "log_gamma": 0.122, "samples": 224,
+  "max_relative_shadow": 1.032, "clip_allowance": 0.00153,
+  "min_skin_change": 0.006, "max_band_loss": 1.03
+}

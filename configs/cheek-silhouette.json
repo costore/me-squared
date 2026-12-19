@@ -1,0 +1,5 @@
+{
+  "estimation":{"consensus":0.49,"minimum_pixels":0.89,"residual_ratio":0.722,"maximum_slope":0.51,"observed_range_px":8.3},
+  "geometry":{"fraction":0.883,"motion_mm":1.074,"max_neutral_mm":1.106},
+  "verification":{"fit":0.74,"held":0.71,"dino":1.021,"cheeks":1.065,"color":0.46,"aligned":0.0089,"baseline":0.915}
+}

@@ -1,0 +1,18 @@
+{
+  "seed": 57381,
+  "size": 2048,
+  "vessel_strength": 0.745,
+  "iris_chroma_correction": 0.64,
+  "iris_illuminant_gain": [0.924,0.726],
+  "sclera_chroma_correction": 0.82,
+  "sclera_diffuse": 0.392,
+  "sclera_specular": 0.285,
+  "sclera_roughness": 0.296,
+  "sclera_wetness": 0.23,
+  "sclera_scatter": 0.19,
+  "coat_roughness": 0.089,
+  "cornea_roughness": 0.028,
+  "tear_roughness": 0.048,
+  "lacrimal": [0.201,0.077,0.06],
+  "samples": 76
+}

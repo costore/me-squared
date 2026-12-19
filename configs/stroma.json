@@ -1,0 +1,18 @@
+{
+  "seed":3017247,"iris_size":1536,"radial":74,"sectors":432,
+  "sclera":{"width":0.063,"slope":0.075,"clear":[1.28,1.33,1.258],"limbal_cap":2.16,
+     "outer":[0.83,0.76,0.68],"specular":0.249,"roughness":0.237,"scatter":0.165,"coat_weight":0.268},
+  "iris":{"bump":0.000064,"strength":0.331,"surface":0.57,"specular":0.084},
+  "lens_samples":123,"samples":145,"test_seed":20392,
+  "alternatives":[
+      {"sclera":[1.02,1.05],"iris":[0.901,1.156],"pitch_deg":[1.63,1.29]},
+      {"sclera":[1.12,1.22],"iris":[0.799,1.091],"pitch_deg":[3.14,2.13]},
+      {"sclera":[1.05,1.12],"iris":[0.742,1.287],"pitch_deg":[2.39,1.12]},
+      {"sclera":[1.054,1.155],"iris":[0.859,1.284],"pitch_deg":[0.0,0.0]},
+      {"sclera":[0.913,1.21],"iris":[0.812,1.429],"pitch_deg":[2.78,2.69]},
+      {"sclera":[1.024,1.13],"iris":[1.107,1.586],"pitch_deg":[2.44,1.72]},
+      {"sclera":[1.111,1.073],"iris":[0.706,1.069],"pitch_deg":[3.81,1.86]},
+      {"sclera":[1.001,1.0],"iris":[1.055,1.186],"pitch_deg":[1.62,1.76]}
+  ],
+  "gate":{"patch":1.052,"identity":0.015}
+}

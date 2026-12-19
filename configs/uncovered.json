@@ -1,0 +1,90 @@
+{
+  "frame": "05 • Spectacles",
+  "atlas": 4096,
+  "samples": 29,
+  "seed": 84723,
+  "ring_px": 79.8,
+  "falloff_px": 63.0,
+  "donor_px": 328.0,
+  "confidence": [
+    0.31,
+    0.943
+  ],
+  "accept_confidence": 0.91,
+  "fibre_cutoff": 0.54,
+  "pad_px": 357,
+  "clean_limit_px": 0.03,
+  "inset_px": 8.0,
+  "min_hits": 950,
+  "min_extension": 5400,
+  "max_projection_error": 0.009,
+  "patch": 33,
+  "step": 12,
+  "candidates": 125,
+  "donor_stride": 6,
+  "default_blur": 8.9,
+  "clip": 0.052,
+  "scale": 1.34,
+  "hue": 0.43,
+  "low_safety": 0.042,
+  "quality_bands": [
+    1.0,
+    2.45,
+    5.1
+  ],
+  "reference_sigma": 27.0,
+  "contrast_floor": 0.0013,
+  "coverage_min": 0.14,
+  "extreme": 0.08,
+  "shades": [
+    [
+      0.51,
+      0.54,
+      0.06
+    ],
+    [
+      0.79,
+      0.82,
+      0.21
+    ],
+    [
+      0.89,
+      1.045,
+      0.37
+    ],
+    [
+      0.94,
+      1.25,
+      0.46
+    ],
+    [
+      0.75,
+      0.69,
+      0.4
+    ]
+  ],
+  "proof_samples": 113,
+  "proof_scale": 1.4,
+  "deadline_gap": 0.018,
+  "detail_guard": 1.064,
+  "tail_limit": 0.018,
+  "max_tone_shift": 0.0298,
+  "shift_weight": 0.94,
+  "regularizer": 0.037,
+  "surround_px": 14.9,
+  "inspection_seed": 381094,
+  "inspect_edge_px": 21.5,
+  "anchor_diameter": 2.9,
+  "guard": {
+    "skin": 1.019,
+    "forehead": 1.012,
+    "eyes": 1.049,
+    "regional": 1.053,
+    "sface": 0.009,
+    "dino": 1.022
+  },
+  "iterations": 5,
+  "studio_samples": 268,
+  "dephase_stride": 14.3,
+  "jitter_texels": 2.15
+}

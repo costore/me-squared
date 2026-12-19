@@ -1,0 +1,6 @@
+{
+ "threshold":0.12, "max_affected_fraction":0.05, "blocks":16, "min_blocks":7,
+ "bounds":[0.145,0.854,0.34,0.91],
+ "replay_seed":98308,"replay_samples":108,
+ "length_bounds_mm":[0.405,3.75],"min_tangent_mm":38.0, "radius_limit_mm":0.06501
+}

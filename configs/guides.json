@@ -1,0 +1,5 @@
+{
+  "seed": 159831, "samples": 63, "sigma": 3.31,
+  "max_brow": 1.19, "temples_extrapolate": 0.68,
+  "feedback_gain": 0.187, "front_density": 1.17, "new_guides": 3080
+}

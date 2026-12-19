@@ -1,0 +1,11 @@
+{
+  "seed": 983252,
+  "samples": 84,
+  "upper_mm_factor": 1.02,
+  "lower_mm_factor": 0.92,
+  "width": 0.94,
+  "specular": 0.53,
+  "brightness": 1.87,
+  "grid_per_mm": 32.0,
+  "error_tolerance": 1.16
+}

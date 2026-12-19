@@ -1,0 +1,9 @@
+{
+ "samples":216,
+ "seed":521806,
+ "percent":100,
+ "sum_tolerance":0.004,
+ "range":[0.26,2.3],
+ "max_white_change":0.147,
+ "blocked_size":19
+}

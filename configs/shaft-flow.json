@@ -1,0 +1,9 @@
+{
+ "seed":178361,"samples":122,"confirm_samples":201,"limit_rad":0.267,
+ "tile":15,"radius_mm":0.063,"turn_sigma":0.81,"segment_px":4.33,
+ "margin_px":[289.0,138.0,111.0],"center_offset_px":[-0.5,-0.5],
+ "modes":["local rotation","straightening","calibre correction"],
+ "options":[[0,0,0],[0.53,0,0],[0.91,0.08,0],[0.72,0.51,0.42],[0.48,0.86,0.72],[0.82,0.75,0.97],[0.46,0.36,1.0],[0.0,0.92,0.22]],
+ "guard":{"fit":0.999,"held":0.999,"orientation":0.998,"texture":1.036,"coverage":1.024,
+     "dino":1.017,"scalp":1.031,"identity":0.007,"colour":0.083}
+}

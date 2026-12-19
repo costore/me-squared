@@ -1,0 +1,14 @@
+{
+ "order":64,"reserved":4,"seed":513922,"probe_samples":98,
+ "check_samples":163,"samples":260,
+ "step":{"width":0.379,"tone":0.091,"cap_mm":0.0766},
+ "separate":0.00065,"min_area":0.12,"projected_sigma":0.63,"pad_px":15,
+ "occlusion_px":0.35,"offset_px":[-0.5,-0.5],"limit_tone":0.183,
+ "screen":{"corr":0.56,"prediction":0.98,"dino":1.013,"aligned":0.007,"color":0.1,"feature":1.018},
+ "solver":{"width_floor":0.52,"width_peak":1.91,"sigma":1.28,"knee":0.063,
+           "subdue":0.68,"delta":0.97,"guard":0.000049,"roughness":0.0000081,
+           "cap_tone":0.212,"steps":138,"target_energy":0.74},
+ "profiles":[[0,0,0],[0.51,0.85,0.0],[0.68,0.64,0.22],[0.93,0.88,0.41],
+             [1.0,0.57,0.63],[0.98,0.39,0.83],[0.69,0.37,0.71],
+             [0.86,0.0,0.27],[0.58,0.27,0.0],[0.67,1.0,0.87]]
+}

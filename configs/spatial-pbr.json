@@ -1,0 +1,11 @@
+{
+  "channels":["base_red","base_green","base_blue","roughness","specular","subsurface","tangent","coat"],
+  "steps":126, "clip":0.0385,"spacing_px":25.7,"percent":86,
+  "seed":194728,"probe_samples":43,"samples":98,
+  "units":[0.176,0.162,0.165,0.141,0.314,0.321,0.27,0.495],
+  "limit":[0.76,0.81,0.82,0.763,0.72,0.69,0.68,0.79],
+  "test":[0.64,0.58,-0.51,0.54,-0.65,-0.42,0.69,-0.71],
+  "ridge":0.000056,"smooth":0.000092,
+  "site_count":28160,"holdout_block":17,
+  "pressure":[0.44,0.81,1.0]
+}

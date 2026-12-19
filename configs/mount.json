@@ -1,0 +1,10 @@
+{
+  "samples":180,
+  "gap_mm":0.063,
+  "sectors":40,
+  "smoothing":59.5,
+  "safety_mm":0.005,
+  "minimum_pairs":13,
+  "identity_tolerance":0.017,
+  "whole_frame":true
+}

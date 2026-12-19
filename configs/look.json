@@ -1,0 +1,8 @@
+{
+  "light": {"key":13.0, "fill":2.7, "bounce":0.21, "scale":0.53, "key_x":-0.115, "key_y":-0.525, "key_z":0.765, "edge":1.4},
+  "material": {"roughness":1.0,"specular":1.0,"subsurface":1.0,"normal":0.65,"micro":0.60,"relief":0.83},
+  "eyes": {"sclera":0.45,"iris":0.65,"tear_clear":0.65,"cornea_clear":0.0},
+  "groom": {"scalp_radius":1,"scalp_length":1,"brows_radius":1,"brows_length":1,"lashes_radius":1,"beard_radius":1,"vellus_radius":1},
+  "glasses": {"reflectance":0.08,"rim":1.0,"rim_roughness":0.22},
+  "camera": {"shift_x":0.0,"shift_y":0.0,"zoom":1.0}
+}

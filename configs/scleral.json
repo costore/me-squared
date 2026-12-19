@@ -1,0 +1,8 @@
+{
+ "seed":638184,"samples":183,"confirm_samples":305,"probe":[-0.51,0.36,0.61,-0.36,0.26,-0.31,-0.517,0.455],
+ "units":[0.37,0.395,0.185,0.188,0.225,0.33,0.38,0.329],
+ "names":["scleral specular","scleral roughness","scleral tissue warmth","scleral pigment","stromal warmth","stromal luster","wet canthus","canthal pigmentation"],
+ "box":[3.24,1.46],"weights":[1.0,0.8,0.46],"block":6,
+ "guards":{"features":1.019,"minimum":0.997,"local":1.026,"dino":1.015,"identity":0.007,"delta":0.23},
+ "limits":[1.0,1.0,1.0,0.83,0.92,0.73,0.97,0.95],"ridge":0.0000044,"line":[0.65,1.0]
+}

@@ -1,0 +1,13 @@
+{
+  "samples":149,
+  "seed":3767541,
+  "iterations":25,
+  "minimum_ring_gap_mm":0.018,
+  "minimum_distance_mm":0.105,
+  "maximum_reseat_mm":0.213,
+  "half_length":0.63,
+  "required_reduction":0.954,
+  "rgb_tolerance":0.69,
+  "color_tolerance":0.322,
+  "feature_tolerance":0.0042
+}

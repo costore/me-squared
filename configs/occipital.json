@@ -1,0 +1,12 @@
+{
+  "line": [[90,41],[95,38],[103,19],[109,-3],[121,-24],[145,-36],[180,-41]],
+  "crown_mm": [10.5,107.5,-36.5],
+  "fade_mm": 22.0,
+  "fade_begin_mm": -5.5,
+  "wave_mm": 1.92,
+  "vellus_start_mm": -10.5,
+  "vellus_count": 1680,
+  "seed": 4648,
+  "quality": 128,
+  "guard": {"relative_peak": 0.88, "sface": 0.015, "region": 1.046, "contrast": 0.81}
+}
