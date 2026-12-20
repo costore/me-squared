@@ -1,0 +1,563 @@
+{
+  "selected": "filament_film",
+  "candidates": ["filament_film","filament_wet"],
+  "fibres": {
+    "scalp": {
+      "bound": [
+        10.5,
+        12.5,
+        14.5
+      ],
+      "power": 4.4
+    },
+    "brows": {
+      "bound": [
+        6.8,
+        6.5,
+        6.2
+      ],
+      "power": 4.8,
+      "radius": 1.05
+    },
+    "beard": {
+      "bound": [
+        5.9,
+        5.4,
+        5.2
+      ],
+      "power": 1.65,
+      "radius": 1.06
+    },
+    "lashes": {
+      "samples": 17,
+      "sides": 4,
+      "radius": 0.92,
+      "root": 0.6,
+      "falloff": 0.12
+    }
+  },
+  "defaults": {
+    "Optical coating": {
+      "rgba": [
+        0.008,
+        0.009,
+        0.011,
+        0.041
+      ],
+      "ior": 1.475,
+      "roughness": 0.015,
+      "specular": 1.0
+    },
+    "Corneal wet layer": {
+      "rgba": [
+        0.0037,
+        0.0029,
+        0.0027,
+        0.131
+      ],
+      "ior": 1.376,
+      "roughness": 0.028,
+      "specular": 1.0
+    },
+    "Tear line": {
+      "rgba": [
+        0.034,
+        0.018,
+        0.013,
+        0.163
+      ],
+      "ior": 1.336,
+      "roughness": 0.085,
+      "specular": 1.0
+    },
+    "tone": {},
+    "reflectance": {},
+    "roughness": {}
+  },
+  "profiles": {
+    "tissue": {},
+    "wet": {
+      "Corneal wet layer": {
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "ior": 1.376,
+        "roughness": 0.028,
+        "specular": 1.0,
+        "transmit": 1
+      }
+    },
+    "sun": {
+      "Optical coating": {
+        "rgba": [
+          0.194,
+          0.095,
+          0.038,
+          0.045
+        ],
+        "ior": 1.475,
+        "roughness": 0.015,
+        "specular": 1
+      },
+      "Corneal wet layer": {
+        "rgba": [
+          0.045,
+          0.025,
+          0.013,
+          0.125
+        ],
+        "ior": 1.376,
+        "roughness": 0.028,
+        "specular": 1
+      },
+      "Tear line": {
+        "rgba": [
+          0.084,
+          0.053,
+          0.035,
+          0.182
+        ],
+        "ior": 1.336,
+        "roughness": 0.079,
+        "specular": 1
+      },
+      "tone": {
+        "scalp • portable": [
+          5.4,
+          5.7,
+          6.3
+        ],
+        "brows • portable": [
+          4.4,
+          4.1,
+          4.1
+        ],
+        "beard • portable": [
+          3.6,
+          3.4,
+          3.4
+        ],
+        "lashes • portable": [
+          3.9,
+          3.6,
+          3.2
+        ],
+        "vellus • portable": [
+          1.7,
+          1.7,
+          1.7
+        ],
+        "Iris.R • glTF": [
+          1.5,
+          1.38,
+          1.27
+        ],
+        "Iris.L • glTF": [
+          1.11,
+          1.12,
+          1.15
+        ],
+        "Sclera.L • glTF": [
+          1.23,
+          1.16,
+          1.13
+        ],
+        "Sclera.R • glTF": [
+          1.22,
+          1.17,
+          1.16
+        ]
+      },
+      "reflectance": {
+        "scalp • portable": 0.75,
+        "brows • portable": 0.71,
+        "beard • portable": 0.76,
+        "vellus • portable": 0.85
+      },
+      "roughness": {
+        "scalp • portable": 0.52,
+        "brows • portable": 0.56,
+        "beard • portable": 0.52
+      }
+    },
+    "film": {
+      "Optical coating": {
+        "rgba": [
+          0.132,
+          0.092,
+          0.071,
+          0.048
+        ],
+        "roughness": 0.015,
+        "ior": 1.475,
+        "specular": 1
+      },
+      "Corneal wet layer": {
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.028,
+        "ior": 1.376,
+        "specular": 1,
+        "transmit": 1
+      },
+      "Tear line": {
+        "rgba": [
+          0.092,
+          0.054,
+          0.036,
+          0.238
+        ],
+        "roughness": 0.053,
+        "ior": 1.91,
+        "specular": 1
+      },
+      "tone": {
+        "scalp • portable": [
+          7.1,
+          8.6,
+          9.9
+        ],
+        "brows • portable": [
+          4.25,
+          3.81,
+          3.52
+        ],
+        "beard • portable": [
+          3.9,
+          3.55,
+          3.45
+        ],
+        "lashes • portable": [
+          6.5,
+          6.3,
+          6.1
+        ],
+        "vellus • portable": [
+          1.7,
+          1.7,
+          1.7
+        ],
+        "Iris.R • glTF": [
+          1.71,
+          1.67,
+          1.58
+        ],
+        "Iris.L • glTF": [
+          1.11,
+          1.14,
+          1.2
+        ],
+        "Sclera.L • glTF": [
+          1.19,
+          1.21,
+          1.19
+        ],
+        "Sclera.R • glTF": [
+          1.17,
+          1.2,
+          1.2
+        ]
+      },
+      "reflectance": {
+        "scalp • portable": 0.81,
+        "brows • portable": 0.71,
+        "beard • portable": 0.76,
+        "vellus • portable": 0.85
+      },
+      "roughness": {
+        "scalp • portable": 0.537,
+        "brows • portable": 0.56,
+        "beard • portable": 0.52
+      }
+    },
+    "glaze": {
+      "Optical coating": {
+        "rgba": [
+          0.132,
+          0.092,
+          0.071,
+          0.048
+        ],
+        "roughness": 0.015,
+        "ior": 1.475,
+        "specular": 1
+      },
+      "Corneal wet layer": {
+        "rgba": [
+          0.037,
+          0.02,
+          0.014,
+          0.233
+        ],
+        "ior": 2,
+        "roughness": 0.025,
+        "specular": 1
+      },
+      "Tear line": {
+        "rgba": [
+          0.092,
+          0.054,
+          0.036,
+          0.238
+        ],
+        "roughness": 0.053,
+        "ior": 1.91,
+        "specular": 1
+      },
+      "tone": {
+        "scalp • portable": [
+          7.1,
+          8.6,
+          9.9
+        ],
+        "brows • portable": [
+          4.25,
+          3.81,
+          3.52
+        ],
+        "beard • portable": [
+          3.9,
+          3.55,
+          3.45
+        ],
+        "lashes • portable": [
+          6.5,
+          6.3,
+          6.1
+        ],
+        "vellus • portable": [
+          1.7,
+          1.7,
+          1.7
+        ],
+        "Iris.R • glTF": [
+          1.71,
+          1.67,
+          1.58
+        ],
+        "Iris.L • glTF": [
+          1.11,
+          1.14,
+          1.2
+        ],
+        "Sclera.L • glTF": [
+          1.19,
+          1.21,
+          1.19
+        ],
+        "Sclera.R • glTF": [
+          1.17,
+          1.2,
+          1.2
+        ]
+      },
+      "reflectance": {
+        "scalp • portable": 0.81,
+        "brows • portable": 0.71,
+        "beard • portable": 0.76,
+        "vellus • portable": 0.85
+      },
+      "roughness": {
+        "scalp • portable": 0.537,
+        "brows • portable": 0.56,
+        "beard • portable": 0.52
+      }
+    },
+    "filament_wet": {
+      "Optical coating": {
+        "rgba": [
+          0.16,
+          0.105,
+          0.062,
+          0.044
+        ],
+        "ior": 1.475,
+        "roughness": 0.015,
+        "specular": 1
+      },
+      "Corneal wet layer": {
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.028,
+        "ior": 1.376,
+        "specular": 1,
+        "transmit": 1
+      },
+      "Tear line": {
+        "rgba": [
+          0.089,
+          0.058,
+          0.047,
+          0.147
+        ],
+        "ior": 1.84,
+        "roughness": 0.072,
+        "specular": 1
+      },
+      "tone": {
+        "scalp • portable": [
+          6.3,
+          7.7,
+          8.2
+        ],
+        "brows • portable": [
+          3.48,
+          3.23,
+          3.08
+        ],
+        "beard • portable": [
+          2.4,
+          2.29,
+          2.22
+        ],
+        "lashes • portable": [
+          7.85,
+          7.22,
+          6.8
+        ],
+        "vellus • portable": [
+          1.7,
+          1.7,
+          1.7
+        ],
+        "Iris.R • glTF": [
+          2,
+          1.98,
+          1.96
+        ],
+        "Iris.L • glTF": [
+          1.11,
+          1.14,
+          1.2
+        ],
+        "Sclera.L • glTF": [
+          1.24,
+          1.19,
+          1.15
+        ],
+        "Sclera.R • glTF": [
+          1.21,
+          1.19,
+          1.15
+        ]
+      },
+      "reflectance": {
+        "scalp • portable": 0.81,
+        "brows • portable": 0.6,
+        "beard • portable": 0.76,
+        "vellus • portable": 0.85,
+        "lashes • portable": 0.34
+      },
+      "roughness": {
+        "scalp • portable": 0.537,
+        "brows • portable": 0.56,
+        "beard • portable": 0.52
+      }
+    },
+    "filament_film": {
+      "Optical coating": {
+        "rgba": [
+          0.16,
+          0.105,
+          0.062,
+          0.044
+        ],
+        "ior": 1.475,
+        "roughness": 0.015,
+        "specular": 1
+      },
+      "Corneal wet layer": {
+        "rgba": [
+          0.037,
+          0.02,
+          0.014,
+          0.233
+        ],
+        "ior": 2,
+        "roughness": 0.025,
+        "specular": 1
+      },
+      "Tear line": {
+        "rgba": [
+          0.089,
+          0.058,
+          0.047,
+          0.147
+        ],
+        "ior": 1.84,
+        "roughness": 0.072,
+        "specular": 1
+      },
+      "tone": {
+        "scalp • portable": [
+          6.3,
+          7.7,
+          8.2
+        ],
+        "brows • portable": [
+          3.48,
+          3.23,
+          3.08
+        ],
+        "beard • portable": [
+          2.4,
+          2.29,
+          2.22
+        ],
+        "lashes • portable": [
+          7.85,
+          7.22,
+          6.8
+        ],
+        "vellus • portable": [
+          1.7,
+          1.7,
+          1.7
+        ],
+        "Iris.R • glTF": [
+          2,
+          1.98,
+          1.96
+        ],
+        "Iris.L • glTF": [
+          1.11,
+          1.14,
+          1.2
+        ],
+        "Sclera.L • glTF": [
+          1.24,
+          1.19,
+          1.15
+        ],
+        "Sclera.R • glTF": [
+          1.21,
+          1.19,
+          1.15
+        ]
+      },
+      "reflectance": {
+        "scalp • portable": 0.81,
+        "brows • portable": 0.6,
+        "beard • portable": 0.76,
+        "vellus • portable": 0.85,
+        "lashes • portable": 0.34
+      },
+      "roughness": {
+        "scalp • portable": 0.537,
+        "brows • portable": 0.56,
+        "beard • portable": 0.52
+      }
+    }
+  }
+}

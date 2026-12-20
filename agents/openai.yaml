@@ -1,0 +1,4 @@
+interface:
+  display_name: "Me Squared · 高清数字人重建"
+  short_description: "从 assets/ 照片重建高清三维头像，跨方向 RSI 复测并保留历史最优"
+  default_prompt: "使用 $me-squared 从当前 assets/ 的照片在本地重建高清三维头像，按 mygirl 的标准做多方向 RSI 优化，复核历史最优后交付。"

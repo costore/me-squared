@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; script-src 'unsafe-inline'">
+<title>镜架与人像 · 复拍记录</title>
+<style>
+:root{color-scheme:dark;--paper:#101619;--surface:#192126;--sub:#b0bec4;--white:#f1f5f7;--line:#39474d;--accent:#91e0c4;--warm:#f5bb86}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--white);margin:0;font:15px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:3rem 0 5rem}header{display:flex;align-items:end;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,40px);font-weight:640;letter-spacing:-.028em}h2{font-size:20px;margin:0 0 12px;font-weight:610}
+p{color:var(--sub)}.minor{font-size:13px;color:var(--accent);letter-spacing:.08em}nav,.tools,.links{display:flex;gap:6px;flex-wrap:wrap}
+button,.links a{font:inherit;font-size:14px;line-height:1.55;background:transparent;color:var(--white);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:#102720;font-weight:600;border-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+a{color:var(--accent);text-underline-offset:3px}a:hover,button:hover{border-color:var(--accent);text-decoration:underline}
+#what{margin:1.3rem 0 1rem;font-size:17px;color:#dfebee}#what strong{display:inline-block;font-size:14px;margin-right:11px;color:var(--warm)}
+.tools{justify-content:space-between;gap:15px;margin:1.1rem 0 14px}
+#views{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;align-items:baseline;color:var(--sub);font-size:14px;gap:10px;padding:8px 0}
+figcaption strong{color:var(--white);font-weight:570}
+.window{position:relative;isolation:isolate;border-radius:9px;background:#0b1114;overflow:hidden;width:100%;aspect-ratio:var(--ratio)}
+.window img{position:absolute;display:block;width:var(--w);height:var(--h);left:var(--left);top:var(--top);object-fit:fill;pointer-events:none}
+#stack{cursor:ew-resize;touch-action:pan-y}
+#stack>div{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+#stack:after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--accent);box-shadow:0 0 7px #243735;pointer-events:none}
+.rail{display:flex;align-items:center;gap:.55rem;color:var(--sub);font-size:13px}input{flex:1;min-width:60px;accent-color:var(--accent);cursor:ew-resize}
+#how{font-size:13px;padding:15px 0 24px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+section{min-width:0;background:var(--surface);border-radius:12px;padding:22px}
+section p,footer{font-size:14px;color:var(--sub);margin:9px 0 0}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{font-weight:inherit;padding:7px 2px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{color:var(--sub);font-size:13px}tr>:first-child{text-align:left}.hi{color:var(--accent)}.warn{color:var(--warm)}tr:last-child td{border:0}
+#parts{margin:14px 0 20px}.number{font-size:22px;line-height:1.25;margin-bottom:3px;color:var(--white)}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;gap:10px}
+.totals div{min-width:0}.totals span{display:block;font-size:13px;color:var(--sub)}
+.links{margin-bottom:15px}.links a{font-size:14px;text-decoration:none;color:var(--accent)}.links a:hover{text-decoration:underline}
+footer{margin-top:22px;max-width:78ch}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding-top:1.6rem}button{padding:7px 10px}.window{border-radius:7px}.totals{grid-template-columns:1fr 1fr}}
+@media(max-width:610px){#views{grid-template-columns:1fr}section{padding:14px}body{font-size:14px}#what{font-size:15px}th{font-size:12px}table{font-size:13px}button{font-size:13px;padding:6px 9px}.tools{gap:10px}figcaption{padding-top:4px}#variants button{flex:1}#variants{width:100%}.rail{gap:.2rem}h2{font-size:18px}.number{font-size:19px}}
+</style>
+<main>
+<header><div><div class="minor">静态肖像　/　局部复拍</div><h1>镜架与人像</h1></div><nav id="variants" aria-label="模型轮次"></nav></header>
+<p id="what"></p>
+<div class="tools"><nav id="sides" aria-label="观察部位"></nav><nav id="quality" aria-label="同机位图尺寸"></nav></div>
+<div id="views">
+<figure><div class="window"><img id="photo" alt="原照"></div><figcaption><strong>本人原照</strong><span>1280 × 1707</span></figcaption></figure>
+<figure><div class="window" id="stack" style="--cut:50%"><img id="before" alt="第 234 版渲染"><div><img id="after" alt="候选版渲染"></div></div>
+<figcaption><strong>左侧 · 第 234 版</strong><strong id="label"></strong></figcaption>
+<div class="rail"><span>全看候选</span><input id="cut" type="range" value="50" min="0" max="100" aria-label="第 234 版覆盖比例"><span>全看基准</span></div></figure>
+</div>
+<p id="how">拖动绿线比较两张实际的整脸渲染。原照与渲染使用相同的画面区域。放大不会增加原照可辨认的细节。左右按观看画面的方向标注。</p>
+<div class="grid">
+<section><h2>局部独立复拍</h2><div id="local"></div></section>
+<section><h2>同机位整脸</h2><div id="full"></div></section>
+<section><h2>相同对齐位置下的 SFace 余弦</h2><div id="matrix"></div></section>
+<section><h2>裁切位置的影响</h2><div id="effects"></div></section>
+</div>
+<section id="parts"></section>
+<div class="links" id="files"></div>
+<footer>首次拟合、局部检查和整脸复核使用同一张本人照片。旋转、缩放和裁切只能检查检测器敏感性。余弦值不能当作身份概率，镜架形态和佩戴间距也不能当作本人的实测尺寸。这里保留了未选中的试验版本。</footer>
+</main>
+<script>
+const d=__MEASUREMENTS__;
+const el=id=>document.getElementById(id);
+const nums=v=>v.key.split('_')[0].slice(1);
+const pct=v=>(v*100).toFixed(2)+'%';
+const diff=(n,p=5)=>(n>0?'+':'')+n.toFixed(p);
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(q=>'<th>'+q+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function menu(key,tabs,current,fn){
+ const n=el(key);
+ if(!n.children.length) for (const [k,t] of tabs){
+    const b=document.createElement('button');
+    b.textContent=t;b.type='button';b.dataset.key=k;n.appendChild(b);
+ }
+ for(const b of n.children){
+   b.setAttribute('aria-pressed',String(b.dataset.key===current));
+   b.onclick=()=>fn(b.dataset.key);
+ }
+}
+function showImg(name,path){const im=el(name);if(im.getAttribute('src')!==path)im.setAttribute('src',path)}
+function link(title,source){return '<a href="'+source.file+'">'+title+'</a>'}
+function easier(x){return '<span class="'+(x>0?'hi':'warn')+'">'+(x>=0?'降 ':'升 ')+pct(Math.abs(x))+'</span>'}
+function optical(h,name){
+ return [name,h.connected+' / 28',h.violations.length,h.crossings,h.skin.toFixed(4)];
+}
+function position(){
+ const [key,side,size]=location.hash.slice(1).split('/');
+ const v=d.variants.find(k=>k.key===key)||d.variants[d.variants.length-1];
+ const crop=Object.hasOwn(d.views,side)?side:'R';
+ return [v,crop,size==='native'?'native':'plate'];
+}
+function render(){
+ const [v,side,g]=position(),b=d.base,n=nums(v),t='第 '+n+' 版';
+ const go=(k,s,r)=>{location.hash=[k,s,r].join('/');render()};
+ menu('variants',d.variants.map(x=>[x.key,nums(x)+' · '+x.label]),v.key,key=>go(key,side,g));
+ menu('sides',[['R','画面左侧'],['L','画面右侧'],['bridge','鼻梁'],['face','整脸']],side,s=>go(v.key,s,g));
+ menu('quality',[['native','原照尺寸'],['plate','4K']],g,k=>go(v.key,side,k));
+ const [x,y,u,r]=d.views[side];
+ for(const [k,z] of Object.entries({left:-100*x/(u-x)+'%',top:-100*y/(r-y)+'%',w:128000/(u-x)+'%',h:170700/(r-y)+'%',ratio:(u-x)+' / '+(r-y)}))el('views').style.setProperty('--'+k,z);
+ showImg('photo',d.photo.file);showImg('before',b[g].image.file);showImg('after',v[g].image.file);
+ el('label').textContent='右侧 · '+t;
+ const why=v.accepted?'通过本轮复核':!v.qualified?'局部复核未通过':!v.whole?'整脸图的局部复测未通过':'整脸保护条件未通过';
+ el('what').innerHTML='<strong>'+why+'</strong>'+v.notes;
+ const rows=[];
+ for(const k of ['native','plate']){
+   const z=v.pairs[k],label=k==='plate'?'4K':'原尺寸';
+   rows.push([label+' · 连接件',easier(z.fit),easier(z.held),easier(z.all)]);
+   if(z.rods)rows.push([label+' · 镜腿',easier(z.rods.fit),easier(z.rods.held),easier(z.rods.all)]);
+ }
+ el('local').innerHTML=table(['误差变化','拟合区','留出区','合计'],rows)+'<p>比较重新曝光的亮度、颜色和边缘。连接件相对于第 234 版，镜腿单独相对于第 235 版。留出区没有参与参数拟合。</p>';
+ const a=b[g].summary,c=v[g].summary;
+ const lines=[['SFace 余弦',a.sface,c.sface,5],['关键点均差 px',a.px,c.px,3],['综合误差',a.loss,c.loss,6]];
+ for (const [key,label] of [['glasses','眼镜'],['eyes','眼睛'],['skin','皮肤']])lines.push([label+' ΔE76',a.regions[key],c.regions[key],3]);
+ el('full').innerHTML=table(['选定尺寸','第 234 版',t,'差值'],lines.map(([k,f,j,z])=>[k,f.toFixed(z),j.toFixed(z),diff(j-f,z)]))+'<p>在整幅图上重新检测。关键点按原照的像素尺寸计算，色差和误差越低越好。</p>';
+ const panel=v.registration[g],fixed=panel.fixed;
+ el('matrix').innerHTML=table(['提取特征的图像','基准坐标','候选坐标'],fixed.matrix.map((row,i)=>[i?t:'第 234 版',...row.map(x=>x.toFixed(5))]))+
+  '<p>五个点的平均移动为 '+fixed.anchors.toFixed(3)+' 像素。在两版图像上交叉使用基准与候选坐标，两种替换顺序平分交互影响。</p>'+
+  '<div class="totals"><div><div class="number">'+diff(fixed.pixels)+'</div><span>像素变化</span></div><div><div class="number">'+diff(fixed.alignment)+'</div><span>对齐变化</span></div><div><div class="number">'+diff(fixed.total)+'</div><span>合计</span></div></div>';
+ const checks=['standard','extra'].map(k=>panel[k]);
+ el('effects').innerHTML=table(['同组对照','各自检测','共用原照坐标'],[['固定图',diff(fixed.total),diff(fixed.shared[1]-fixed.shared[0])],...checks.map(q=>[q.common+' 组',diff(q.total.median),diff(q.shared_change.median)])])+
+   '<p>每次都用候选减去基准的余弦，正数表示候选更接近原照。多组对照显示成对差值中位数。</p>'+
+   '<p>额外 '+panel.extra.common+' 组中，各自检测的差值从第 10 到第 90 百分位为 '+diff(panel.extra.total.q10)+' 至 '+diff(panel.extra.total.q90)+'。这组结果只用于诊断。</p>';
+ el('parts').innerHTML='<h2>装配检查</h2>'+table(['版本','连接','多余接触','穿入皮肤','最小间距 mm'],[optical(b.hardware,'234'),optical(v.hardware,n)])+
+   '<p>逐一核对镜架的 '+v.hardware.parts+' 个物件与高模皮肤，再对 '+v.hardware.pairs+' 对物件检查三角面相交。连接数按物件对统计。最小间距来自该模型的顶点和三角面中心采样。'+
+   '基准镜架的额外接触位于左铰链与镜片、右鼻梁端与镜片及内沿。</p>';
+ el('files').innerHTML=[link('原图与渲染',v[g].comparison),link('完整渲染',v[g].image),link('第 234 版',b[g].image),link('本轮 Blender 文件',v.model),link('优化记录',v.changes),link('独立复拍',v.decision),link('对齐实验',panel.source),link('连接清单',v.hardware.links),link('基准连接',b.hardware.links),link('皮肤间距',v.hardware.clearance),link('整脸指标',v[g].evidence)].join('');
+}
+const track=el('stack'),slider=el('cut');
+function slide(){track.style.setProperty('--cut',slider.value+'%')}
+function drag(e){const r=track.getBoundingClientRect();slider.value=Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width));slide()}
+slider.addEventListener('input',slide);track.onpointerdown=e=>{track.setPointerCapture(e.pointerId);drag(e)};track.onpointermove=e=>{if(track.hasPointerCapture(e.pointerId))drag(e)};
+window.addEventListener('hashchange',render);render();
+</script>
+</html>

@@ -1,0 +1,37 @@
+{
+  "bench": {
+    "width": 448,
+    "height": 336,
+    "fov": 0.216,
+    "plane": [
+      0.116,
+      0.08
+    ],
+    "distance": 0.205,
+    "energy": 1,
+    "spp": 18,
+    "lamps": [
+      [
+        0.18,
+        0.85
+      ],
+      [
+        0.32,
+        0.97
+      ],
+      [
+        0.48,
+        1
+      ]
+    ]
+  },
+  "checks": {
+    "center_px": 0.46,
+    "spread": 0.025,
+    "flux_error": 0.03,
+    "falloff": 0.45
+  },
+  "location": "checkpoints/rehearsal/diffusion",
+  "portrait": "outputs/options/portrait/portrait_right.blend",
+  "name": "quiet_011"
+}

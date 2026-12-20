@@ -1,0 +1,35 @@
+{
+  "source": "p234_canthus",
+  "resolution": [3277,4096],
+  "views": {
+    "front": {
+      "crop": [1732,1860,2512,2468],
+      "line": {"a":[2133,2248],"b":[2120,2349],"reach":17,"width":4},
+      "halo":[1865,2153,2200,2465],
+      "iris":[1998,2026,2196,2097],
+      "glint":[2094,2021,2159,2094]
+    },
+    "face": {
+      "crop": [1822,1270,2570,1840],
+      "line": {"a":[2047,1391],"b":[2049,1434],"reach":13,"width":3},
+      "halo":[1858,1309,2151,1567],
+      "iris":[2187,1631,2441,1737],
+      "glint":[2250,1660,2366,1721]
+    }
+  },
+  "lower": "Eye • lower softbox",
+  "upper": "Eye • reflected strip",
+  "candidates": [1, 2, 3],
+  "seed": 731587,
+  "spp": 54,
+  "acceptance": {
+    "jump": 0.84,
+    "slope": 0.82,
+    "mean": 1.6,
+    "iris": 2.45,
+    "peak": [0.83,1.18],
+    "global_mae": 1.5,
+    "mean_maximum_drop": 0.009,
+    "global_p99": 7.75
+  }
+}

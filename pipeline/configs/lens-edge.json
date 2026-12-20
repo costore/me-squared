@@ -1,0 +1,5 @@
+{
+ "min_length":0.138, "floor":0.14, "range":0.215, "sample_width":0.019,
+ "smooth":0.0048, "margin":0.031, "penalty":0.59,
+ "threshold":0.040, "cap":0.039, "probes":30
+}

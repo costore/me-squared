@@ -1,0 +1,18 @@
+{
+ "box":[392,-21,397,-414],
+ "zones":["cheek_left","cheek_right","nose"],
+ "seed":482971, "chart_amplitude":0.032, "calibration_samples":84,
+ "chart_limit":0.071, "minimum_signal":0.004, "max_nonlinearity":0.39,
+ "tile":48, "hop":15,"damping":0.205, "spatial_sigma":1.88, "limit":0.045,
+ "cutoff":[0.072,0.175,0.433,0.559], "coherence":[0.38,0.79],
+ "depth_gate":[0.72,0.961], "colour_gate":[0.012,0.043], "hair_gate":[0.76,0.977],
+ "dark_gate":[0.19,0.28],"max_dark":0.096, "max_slope":0.078,
+ "guard":3.9, "fade":16.3, "samples":137, "trial_seed":826011,
+ "minimum_mass":2400, "minimum_gain":0.038,
+ "restore_fraction":0.72, "camera_gain":0.149, "camera_radius":0.875,
+ "steps":[0.0,0.51,0.87,1.16,1.34],
+ "proof":{"samples":122,"seed":839761,"height":4096,
+          "crops":[[282,-177,-173,-288],[-178,-168,298,-274], [70,-117,78,-214]]},
+ "gate":{"coverage":0.90,"drift":0.0009,"contrast":[0.803,1.09],"extreme":0.12,
+      "energy":[0.78,1.19],"colour":0.115,"regional":1.033,"dino":1.011,"aligned":0.005}
+}

@@ -1,0 +1,146 @@
+{
+  "archive": "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints",
+  "base": "p220_vestibule",
+  "revision": "p226_occlusion",
+  "selection": "tuft_tone",
+  "cases": [
+    [
+      "p225_patch",
+      "lower_tuft",
+      "tuft",
+      "仅调整胡须粗细"
+    ],
+    [
+      "p226_occlusion",
+      "tuft_tone",
+      "tuft",
+      "肤色与胡须联调"
+    ],
+    [
+      "p227_scatter",
+      "chin_scatter",
+      "beard",
+      "逐根测量浅色胡须"
+    ],
+    [
+      "p228_bands",
+      "chin_bands",
+      "beard",
+      "分开拟合明暗与细线"
+    ],
+    [
+      "p229_vectors",
+      "brow_vectors",
+      "brow",
+      "贴合眉毛走向"
+    ],
+    [
+      "p230_mass",
+      "brow_distribution",
+      "brow",
+      "调整粗细和反射"
+    ],
+    [
+      "p231_response",
+      "brow_inverse",
+      "brow",
+      "按实测反光调整眉毛粗细"
+    ],
+    [
+      "p232_axes",
+      "brow_axes",
+      "brow",
+      "两种尺寸联合优化走向"
+    ]
+  ],
+  "roi": {
+    "all": [
+      168,
+      99,
+      1140,
+      1580
+    ],
+    "tuft": [
+      460,
+      1075,
+      875,
+      1368
+    ],
+    "beard": [
+      416,
+      1188,
+      913,
+      1481
+    ],
+    "brow": [
+      312,
+      562,
+      1020,
+      789
+    ]
+  },
+  "metrics": {
+    "tuft": [
+      [
+        "loss",
+        "局部综合误差"
+      ],
+      [
+        "mae",
+        "亮度误差"
+      ],
+      [
+        "color",
+        "色差"
+      ],
+      [
+        "edge",
+        "边缘误差"
+      ]
+    ],
+    "beard": [
+      [
+        "loss",
+        "局部综合误差"
+      ],
+      [
+        "pale",
+        "浅色细线误差"
+      ],
+      [
+        "contrast",
+        "浅色对比误差"
+      ],
+      [
+        "shade",
+        "底色误差"
+      ],
+      [
+        "dark",
+        "深色细线误差"
+      ]
+    ],
+    "brow": [
+      [
+        "total",
+        "局部综合误差"
+      ],
+      [
+        "structure",
+        "走向误差"
+      ],
+      [
+        "power",
+        "细线对比误差"
+      ],
+      [
+        "tone",
+        "明暗误差"
+      ],
+      [
+        "detail",
+        "细节误差"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "tile":64, "hop":20, "regularize":0.27, "neighbors":1.88,
+  "attenuation":[0.055,0.13,0.44,0.56],
+  "max_log":0.053, "coherence":[0.24,0.76], "prior":0.64,
+  "fine_transfer":{"radius":0.818,"gain":0.157},
+  "multiplier":[0.0,0.53,0.92,1.22],
+  "area_px":[258,370,260,147], "guard_px":16, "fade":26.5,
+  "min_support":8600, "samples":136, "seed":611732,
+  "criteria":{"residual":0.954,"corr":0.007,"spectral":1.044,
+    "contrast":[0.866,1.109],"drift":0.0009,"dino":1.012,
+    "color":0.066,"regional":1.025,"aligned":0.006},
+  "confirmation":{"width":3071,"height":4096,"samples":102,"seed":148296,
+    "crop":[145,302,138,210],"max_extra_energy":1.12}
+}

@@ -1,0 +1,17 @@
+{
+ "height":[61.2,12.4],"transition":[-24,0],
+ "settings":["rear_angle","forward_angle","front_span","rear_span","lateral","width","mix"],
+ "profiles":{
+   "blend":[58,31,0.84,0.88,0.025,0.13,0.68],
+   "rake":[61,39,0.81,0.97,0.0,0.16,0.91],
+   "ripple":[50,38,0.76,0.96,0.031,0.20,0.91],
+   "scale":[56,33,0.69,0.92,0.063,0.23,0.83],
+   "down":[46,28,0.77,0.89,0.04,0.17,0.86],
+   "steep":[52,39,0.71,1.00,0.05,0.08,1.0],
+   "arc":[59,36,0.68,1.04,0.083,0.16,1.0]
+ },
+ "phase_seed":4098643,
+ "frontier":-2.8,"bins":[-38,-32,-26,-20,-14,-10,-6,-2,2,6],
+ "width_clip":[0.65,1.42],"stability":0.0072,"max_deviation_px":3.9,
+ "max_cost":0.88,"max_angle_gap":26.0,"min_gain":0.11,"confirmed":3
+}

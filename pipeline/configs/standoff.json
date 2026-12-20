@@ -1,0 +1,10 @@
+{
+  "seed": 108914,"samples": 127,"check_samples": 189, "padding": 25,
+  "steps_mm": [0.0, -0.38, 0.61, 1.24, 2.04, 2.82, 3.68, 4.72, 5.68],
+  "pad_bend": [0.12,0.70], "temple_bend": [0.072,0.612],
+  "transition": 90, "hold_block":13,"hold_guard":1.35,
+  "min_gap_mm":0.005,"max_spread":0.028,"step_limit":6.0,
+  "penalty":0.0029,"angle_tolerance":0.00086,
+  "gate":{"error":0.992,"shadow":0.994,"streak":0.994,"edge":1.059,"wider":1.044,
+          "dino":1.015,"aligned":0.008,"skin":0.067,"glass":0.16,"eyes":0.19,"regional":1.039}
+}

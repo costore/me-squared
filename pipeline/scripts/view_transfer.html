@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' file:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>三机位定位检查 · 本地肖像</title>
+<style>
+:root{color-scheme:dark;font:15px/1.6 system-ui,sans-serif;background:#141615;color:#eeeee9;--quiet:#b6bcb7;--line:#363b39;--mint:#9de1c7;--peach:#ffb57a}
+*{box-sizing:border-box}
+body{margin:0}main{width:min(1320px,94%);margin:auto;padding:3vw 0 8vh}
+h1,h2,p{margin:0 0 .5em}h1{font-weight:580;font-size:clamp(25px,3vw,42px);line-height:1.25}h2{font-size:20px;font-weight:600}
+label,button,a{font:inherit}a{color:var(--mint);text-underline-offset:.25em}p{color:var(--quiet);max-width:84ch}
+.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.edge{justify-content:space-between}
+.kicker{font-size:13px;letter-spacing:.09em;color:var(--mint);margin-bottom:12px}
+button{background:#222725;border:1px solid var(--line);color:inherit;border-radius:7px;padding:5px 12px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);border-color:transparent;color:#141615}
+[hidden]{display:none!important}
+#controls,section{padding-top:20px;border-top:1px solid var(--line);margin-top:22px}
+.marker{display:inline-block;width:10px;height:10px;border:2px solid var(--mint);vertical-align:baseline;border-radius:50%;margin-right:6px}
+.diamond{border-radius:0;transform:rotate(45deg);background:var(--peach);border-color:var(--peach)}
+.legend{font-size:13px;color:var(--quiet);gap:20px;margin:14px 1px 0}
+#panels,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.panel{position:relative;overflow:hidden;border-radius:12px;background:#222}
+.panel img,.panel svg{display:block;position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0}
+article h2{font-size:17px;margin:0}article a,small{font-size:13px;color:var(--quiet)}article a{color:var(--mint)}
+article .head{margin:0 0 8px}article .reading{margin:12px 0 0;font-size:14px}
+strong,#stats td{font-variant-numeric:tabular-nums}strong{color:var(--mint);font-size:21px;font-weight:500}
+#stats{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0 10px}
+#stats th,#stats td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}#stats th{font-weight:400;color:var(--quiet)}
+#stats :is(th,td):first-child{text-align:left}
+#details,#optical{display:grid;grid-template-columns:1fr 1.35fr;gap:5%}
+.pair{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.pair img{display:block;width:100%;border-radius:10px;margin-bottom:6px}
+p.info{font-size:13px;color:var(--quiet);margin:8px 0 0}
+@media(max-width:980px){#details,#optical{display:block}#panels{gap:9px}.pair{margin-top:15px}}
+@media(max-width:720px){main{width:92%;padding-top:20px;font-size:14px}#panels{grid-template-columns:1fr;gap:30px}#controls{gap:10px}button{padding:4px 9px}
+#stats{font-size:12px}#stats td,#stats th{padding:7px 2px}#stats th{max-width:62px}.legend{gap:10px}.kicker{font-size:12px}}
+</style></head><body>
+<main>
+<div class="kicker flex edge"><span id="tag"></span><a id="raw">检测记录</a></div>
+<h1>换个角度，观察五官的位置</h1>
+<p id="headline">每幅图上的菱形由另外两个机位推算，圆圈由该图独立检测。点间的短线显示两者相差多远。可选择一个区域放大，再隐藏标记看原始渲染。</p>
+<p class="info" id="context"></p>
+<div id="method" class="flex" style="margin-top:15px">
+<button id="stereo" aria-pressed="true">两机位预测</button>
+<button id="surface" aria-pressed="false">正面网格投影</button></div>
+<div id="controls" class="flex edge"><div id="buttons" class="flex"></div><button id="toggle" aria-pressed="true">只看渲染</button></div>
+<div class="flex legend" id="legend"><span><i class="marker"></i>图上检测</span><span><i class="marker diamond"></i><span id="axes">两机位预测</span></span><span id="blocked" hidden>× 被遮挡</span><span id="count"></span></div>
+<div id="panels"></div>
+<section id="details"><div>
+<h2>角度对测量的影响</h2>
+<p>所有机位都拍摄同一头模。遮挡、透视缩短、镜框反射和关键点漂移都会影响这里的读数。面部轮廓上的点随视角移动，下巴尤其容易偏移。</p>
+<p>下表始终列出两机位预测的结果。网格投影另行检查顶点所在的表面，未计入眼球、镜架、毛发和微小位移。</p>
+<p>身份列是各机位与输入照的 SFace 余弦中位数。抖动指重复检测到共识位置的距离中位数。偏差与 P90 分别指预测距离的中位数与第 90 百分位，按全部区域统计。</p>
+</div>
+<div><table id="stats"><thead><tr><th>机位</th><th>身份</th><th>偏差 px</th><th>P90 px</th><th>抖动 px</th></tr></thead><tbody></tbody></table>
+<p class="info" id="limit">只有一张真实输入照片。这里的偏差描述合成图内的定位稳定性，无法推断本人侧脸深度或实际建模误差。身份分数也不能换算成识别概率。</p></div></section>
+<section id="optical"><div><h2>同一正面相机，摘镜前后</h2>
+<p id="lens"></p><p>两张图的视角和模型姿态相同。光线折射、遮挡变化和检测噪声会改变五官的检测位置。点击图片可打开未叠加标记的原尺寸画面。</p></div><div class="pair" id="pair"></div></section>
+</main>
+<script type="application/json" id="record">@@TRANSFER@@</script>
+<script>
+const data=JSON.parse(document.getElementById('record').textContent),s=data.summary
+const by=id=>document.getElementById(id)
+function add(parent,tag,content,css){
+ const x=document.createElement(tag);if(css)x.className=css;if(content!==undefined)x.textContent=content;parent.append(x);return x
+}
+const labels={left45:'左 45°',front:'正面',right45:'右 45°',bare_front:'无镜正面'}
+const parts={all:'全部',eye_left:'图左眼',eye_right:'图右眼',brows:'眉部',nose:'鼻部',lips:'嘴唇',chin:'下巴'}
+const lookup=Object.entries(data.groups).flatMap(([k,v])=>v.map(()=>k))
+const measured=s.status==='measured'
+by('raw').href=data.details
+by('tag').textContent='多视角复核  /  '+data.version
+by('context').textContent='测量长边 '+data.edge+' px  ·  '+s.common.length+' 组共同检出  ·  '+lookup.length+' 个定位点'+(measured?'':' · 共同检出不足，保留图像，暂停位置与身份比较')
+by('controls').hidden=by('legend').hidden=!measured
+if(!measured)by('lens').textContent='可直接查看两张照片机位一致的渲染。'
+for(const [key,name] of Object.entries(labels)){
+ const x=s.identity?.[key],y=s.observations?.[key],tr=add(by('stats').tBodies[0],'tr')
+ for(const text of [name,x?.median.toFixed(4),y?.median.toFixed(2),y?.q90.toFixed(2),y?.jitter.toFixed(2)])add(tr,'td',text||'—')
+}
+for(const key of ['front','bare_front']){
+ const a=add(by('pair'),'a');a.href=data.paths[key];a.target='_blank';a.rel='noopener'
+ const img=add(a,'img');img.src=a.href;img.alt=labels[key];add(a,'span',labels[key])
+}
+if(measured)by('lens').textContent='同一组点的位置变化中位数为 '+s.optical.median.toFixed(2)+' px，90% 的点偏移不超过 '+s.optical.q90.toFixed(2)+' px。'
+const ns='http://www.w3.org/2000/svg'
+function shape(parent,tag,fields){
+ const node=document.createElementNS(ns,tag);parent.append(node)
+ for(const [k,v] of Object.entries(fields))node.setAttribute(k,v)
+ return node
+}
+const views=[]
+for(const key of ['left45','front','right45']){
+ const row=s.observations?.[key],article=add(by('panels'),'article')
+ article.id=key
+ const head=add(article,'div',undefined,'flex edge head')
+ add(head,'h2',labels[key])
+ const url=add(head,'a','原尺寸 ↗');url.target='_blank';url.rel='noopener';url.href=data.paths[key]
+ const panel=add(article,'div',undefined,'panel')
+ const img=add(panel,'img');img.alt=labels[key];img.src=url.href
+ const [w,h]=row?.size||[4,5]
+ panel.style.aspectRatio=w+'/'+h
+ if(!row)continue
+ const svg=shape(panel,'svg',{viewBox:'0 0 '+w+' '+h,'aria-hidden':true})
+ const line=add(article,'div',undefined,'flex edge reading')
+ const median=add(line,'strong'),q90=add(line,'span')
+ const caption=add(article,'small')
+ views.push({id:key,row,img,svg,w,h,median,q90,caption})
+}
+let current='all',onSurface=false
+const section = by('method')
+section.hidden=!measured
+function quantile(vals,p){
+ const n=(vals.length-1)*p,i=Math.floor(n)
+ return vals[i]+(vals[i+1]===undefined?0:(n-i)*(vals[i+1]-vals[i]))
+}
+const regionValue=(array,p)=>array.length?quantile(array,p).toFixed(2)+' px':'—'
+function inspect(key){
+ current=key
+ by('headline').textContent=onSurface?
+   '圆圈是各图独立检测的位置。将正面检测点投到头部编辑网格，再从两侧看同一表面点。菱形是可见点，叉号表示被头模自身遮住。遮挡点不参与本项统计。':
+   '每幅图上的菱形由另外两个机位推算，圆圈由该图独立检测。点间的短线显示两者相差多远。可选择一个区域放大，再隐藏标记看原始渲染。'
+ by('blocked').hidden=!onSurface
+ by('axes').textContent=onSurface?'网格投影':'两机位预测'
+ by('stereo').setAttribute('aria-pressed',!onSurface)
+ by('surface').setAttribute('aria-pressed',onSurface)
+ for(const btn of by('buttons').children)btn.setAttribute('aria-pressed',key===btn.dataset.key)
+ const ids=lookup.map((k,i)=>key==='all'||k===key?i:-1).filter(i=>i>=0)
+ by('count').textContent=ids.length+' 个点 · '+parts[key]
+ for(const {id,row,img,svg,w,h,median,q90,caption} of views){
+  const front=onSurface&&id==='front'
+  const points=data.surface?.views[id]?.locations||[]
+  let pairs
+  if(!onSurface){
+   const block=key==='all'?row:row.regions[key]
+   median.textContent=block.median.toFixed(2)+' px'
+   q90.textContent='P90  '+block.q90.toFixed(2)+' px'
+   caption.textContent='预测来自'+row.used.map(k=>labels[k]).join('和')
+   pairs=ids.map(i=>[row.seen[i],row.estimated[i],'visible'])
+  }else{
+   const hits=points.filter(item=>ids.includes(item.index))
+   const valid=hits.filter(item=>item.code==='visible')
+   const errors=valid.map(item=>item.offset).sort((a,b)=>a-b)
+   const hidden=hits.filter(item=>item.code==='occluded').length
+   median.textContent=front?'投影基准':regionValue(errors,.5)
+   q90.textContent=front?'正面相机':'P90  '+regionValue(errors,.9)
+   caption.textContent=front?'正面射线和编辑网格的首个交点':
+       valid.length+' 个可见，'+hidden+' 个被遮挡，'+(ids.length-valid.length-hidden)+' 个无交点'
+   pairs=ids.map(i=>{
+     const p=hits.find(item=>item.index===i)
+     return [row.seen[i],p?.position||row.seen[i],p?.code||'missed']
+   })
+  }
+  const positions=pairs.flatMap(t=>t.slice(0,2))
+  const ax=positions.map(p=>(p[0]+.5)/w),ay=positions.map(p=>(p[1]+.5)/h)
+  const zx=Math.min(...ax),zy=Math.min(...ay),ex=Math.max(...ax),ey=Math.max(...ay)
+  const scale=key==='all'?1:Math.min(4.4,.79/Math.max(ex-zx,ey-zy,.001))
+  const tx=Math.min(0,Math.max(1-scale,.5-(zx+ex)*.5*scale))
+  const ty=Math.min(0,Math.max(1-scale,.5-(zy+ey)*.5*scale))
+  img.style.transform=svg.style.transform='translate('+(100*tx)+'%,'+(100*ty)+'%) scale('+scale+')'
+  svg.replaceChildren()
+  const r=w*.009/scale
+  for(const [[a,b],[c,d],code] of pairs){
+    const x=a+.5,y=b+.5,X=c+.5,Y=d+.5
+    if(code==='visible'){
+    shape(svg,'line',{x1:x,y1:y,x2:X,y2:Y,stroke:'#151515','stroke-width':r*.65})
+    shape(svg,'line',{x1:x,y1:y,x2:X,y2:Y,stroke:'#fff4db','stroke-width':r*.31})
+    shape(svg,'polygon',{points:[[X-r,Y],[X,Y-r],[X+r,Y],[X,Y+r]].map(a=>a.join(',')).join(' '),fill:'#ffb57a',stroke:'#3b1c00','stroke-width':r*.27,class:'predicted'})
+    }else if(code==='occluded'){
+     const path='M '+(X-r)+','+(Y-r)+' l '+2*r+','+2*r+' M '+(X-r)+','+(Y+r)+' l '+2*r+','+(-2*r)
+     shape(svg,'path',{d:path,stroke:'#311610','stroke-width':r*.95})
+     shape(svg,'path',{d:path,stroke:'#fff2db','stroke-width':r*.5,class:'blocked'})
+    }
+    shape(svg,'circle',{cx:x,cy:y,r:r,fill:'none',stroke:'#132e2b','stroke-width':r*.86})
+    shape(svg,'circle',{cx:x,cy:y,r:r,fill:'none',stroke:'#91ffda','stroke-width':r*.41,class:'measured'})
+  }
+ }
+}
+for(const [k,name] of Object.entries(parts)){
+ const b=add(by('buttons'),'button',name);b.dataset.key=k;b.onclick=()=>inspect(k)
+}
+by('toggle').onclick=()=>{
+ const btn=by('toggle'),on=btn.getAttribute('aria-pressed')!=='true'
+ btn.setAttribute('aria-pressed',on);btn.textContent=on?'只看渲染':'显示标记'
+ for(const view of views)view.svg.style.display=on?'block':'none'
+ by('legend').hidden=!on
+}
+by('surface').onclick=()=>{onSurface=true;inspect(current)}
+by('stereo').onclick=()=>{onSurface=false;inspect(current)}
+if(measured)inspect('all')
+</script></body></html>

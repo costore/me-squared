@@ -1,0 +1,9 @@
+{
+ "seed":9513301,"width":8192,"mm":252.0,
+ "face_origin":[126.0,137.0],"nose_origin":[126.0,18.0],"nose_scale":0.89,
+ "separation":0.15,
+ "density":6.3,"inhibit_mm":0.172,"sigma_mm":0.052,"log_sigma":0.39,
+ "radius_range_mm":[0.028,0.123],"max_aspect":1.72,"stamp_mm":0.36,
+ "step":640,"cell_mm":[0.42,0.31],"grain_mm":0.106,"bed_mm":1.71,
+ "encoding":"R height  G absorption  B roughness. Linear 8-bit channels centred on 128. Synthetic microstructure."
+}

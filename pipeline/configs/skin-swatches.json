@@ -1,0 +1,23 @@
+{
+ "version":"p234_canthus",
+ "profiles":{
+  "control":null,
+  "mineral":[27,0.18,0.15,0.74],
+  "natural":[47,0.34,0.18,0.86],
+  "cross":[63,0.24,0.26,0.87],
+  "dry":[37,0.44,0.22,0.42],
+  "soft":[42,0.27,0.16,0.92],
+  "lipid":[58,0.40,0.28,0.81],
+  "paper":[76,0.51,0.30,0.98]
+ },
+ "axes":["depth_um","absorption","roughness","clear_coat"],
+ "pilot":{"seeds":[37692,76296],"spp":94,"sites":{"central":["skin",1510,1270,2058,1686]}},
+ "retest":{"seeds":[711926,81371],"spp":139,"sites":{
+    "lower":["skin",2172,1764,2700,2180],"outer":["skin",2788,722,3302,1138],
+    "cheek":["skin",814,1180,1218,1520],"crease":["skin",1924,526,2354,876]}},
+ "criteria":{"change":[0.46,2.5],"high":[0.19,1.95],"coherent":[0.54,1.01],"tail":[0,12.2],
+             "dark":[0,0.014],"ratio":[1.12,3.47],"mean":[0,1.05],"coarse":[0,1.35]},
+ "trim":26,"control_clip":11.0,"contrast":[1.39,1.92],
+ "finalists":2,"target":1.37,"min_retest":3,
+ "sockets":["Intensity","Depth (µm)","Absorption","Roughness change","Coat strength"]
+}

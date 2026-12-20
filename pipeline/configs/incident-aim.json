@@ -1,0 +1,17 @@
+{
+  "seed": 682113,
+  "exponent": 13,
+  "block": 64,
+  "pilot_count": 3,
+  "distance": 24,
+  "metalimit": [0.07,9.3],
+  "balance": 0.125,
+  "lens_boxes": [[409,708,596,888],[736,706,900,881]],
+  "stride": 4,
+  "per_side": 1050,
+  "guide_max": 1.4,
+  "sweep_min": 6,
+  "metric": {"angular":0.012,"high95":0.024,"high99":0.013,"target":0.25},
+  "pilot":{"size":976,"seed":517004,"spp":34,"noise":0.024},
+  "held":{"size":1707,"seed":249736,"spp":76,"noise":0.015}
+}

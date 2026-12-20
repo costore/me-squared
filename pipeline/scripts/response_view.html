@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>同机位核对 · 相机响应</title>
+<style>
+:root{color-scheme:dark;--bg:#101315;--fg:#e7e6df;--soft:#a7b0b3;--rule:#343c3d;--chart:#acd8ce;--warm:#f3bb8d;--panel:#171b1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1210px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:17px 0 14px;color:var(--soft);font:13px/1.6 monospace;letter-spacing:.06em}
+header .lamp{display:inline-block;width:7px;height:7px;background:var(--chart);border-radius:50%;margin-right:8px;vertical-align:2px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.65rem,2.6vw,2.25rem);font-weight:620;letter-spacing:.03em}
+h2{font-size:20px;font-weight:550}
+p{color:var(--soft)}
+a{color:var(--chart);text-decoration-color:#668580;text-underline-offset:.32em;white-space:nowrap}
+a:hover{color:white}
+button,select{color:var(--fg);font:inherit;font-size:14px;background:transparent;cursor:pointer;border:1px solid var(--rule);border-radius:5px;padding:7px 12px}
+button[aria-pressed=true]{color:#10221f;background:var(--chart);border-color:var(--chart)}
+button:hover,select:hover{border-color:var(--chart)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+select{background:var(--panel);font-size:16px;min-width:220px;max-width:100%;padding:9px 14px}
+.hero,.sub,.top,.row,.links,.choices,.axis{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero,.top,.sub,.axis{justify-content:space-between}
+.hero{padding:21px 0 22px}
+.hero p,.note,.axis,footer{font-size:13px;color:var(--soft)}
+.hero label{color:var(--soft);font-size:13px}
+.hero select{margin-left:10px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:clamp(22px,3.2vw,45px)}
+.grid>*{min-width:0}
+figure{background:#090d10;border:1px solid #2a3234;border-radius:8px;overflow:hidden}
+#stage{isolation:isolate;position:relative;width:100%;margin:auto;--split:50%;overflow:hidden;background:#23292d}
+#stage[data-zone=all]{max-width:min(100%,58vh)}
+#stage img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+#stage .layer{position:absolute;inset:0;overflow:hidden}
+#stage #cover{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#stage:not([data-diagnostic]) #line{position:absolute;width:1.5px;top:0;bottom:0;left:var(--split);background:#fdfaf0;box-shadow:0 1px 4px #0007}
+#line i{font:19px/32px monospace;text-align:center;display:block;width:34px;height:34px;position:absolute;top:61%;left:0;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #ffffffcc;background:#11171ab0;color:white}
+#stage[data-diagnostic] :is(#cover,#line,#wipe,#l){display:none}
+#wipe{position:absolute;inset:0;width:100%;height:100%;appearance:none;cursor:ew-resize;background:transparent;margin:0;touch-action:pan-y}
+#wipe::-webkit-slider-thumb{appearance:none;width:1px;height:1px;background:none}
+#wipe::-moz-range-thumb{width:1px;height:1px;background:none;border:none}
+#wipe:focus-visible{outline-offset:-3px}
+.tag{pointer-events:none;position:absolute;top:12px;left:12px;padding:4px 10px;background:#10161ad9;color:#fff;font-size:12px;line-height:1.6;border-radius:4px}
+#r{left:auto;right:12px}
+figcaption{padding:9px 14px;color:var(--soft);font-size:13px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+#legend{padding:14px 0;font-size:13px;color:var(--soft)}
+.scale{background:linear-gradient(to right,#3fbee4,#171e24 50%,#f9a43d);height:7px;margin:6px 0;border-radius:2px}
+.row,.choices{gap:6px;margin-top:13px}
+.choices button{flex:1;white-space:nowrap}
+strong{font-weight:560}
+.top{padding-bottom:13px;border-bottom:1px solid var(--rule)}
+.top a{font-size:13px}
+.number{font-family:ui-monospace,monospace;color:var(--chart)}
+.sub{padding:15px 0;gap:7px}
+.sub span{color:var(--soft);font-size:14px}
+.sub strong{letter-spacing:.02em;font:16px/1.5 monospace;color:var(--warm)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font:14px/1.5 ui-monospace,monospace}
+th{font:13px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--soft);text-align:inherit;font-weight:400}
+th,td{border-bottom:1px solid #2b3335;padding:9px 8px}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+th:last-child,td:last-child{padding-right:2px}
+#values td:nth-child(4){background:#203130;color:#c0e4dc}
+#values th[scope=row]{color:var(--fg)}
+.up{color:var(--chart)}.down{color:var(--warm)}.flat{color:var(--soft)}
+.note{margin-top:14px;line-height:1.75}
+.links{margin:18px 0 0;font-size:13px;gap:15px}
+#result,.low{border-top:1px solid var(--rule);margin:28px 0 0;padding:20px 0 2px}
+#result p{margin:7px 0 10px;font-size:14px}
+.scroll{overflow-x:auto}
+#table{min-width:786px}
+#table button{padding:2px 6px;font-size:13px;border:0;text-align:left;color:var(--chart)}
+#table tr[aria-current=true]{background:#233331}
+#table tbody tr:hover{background:#22292b}
+.low{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.low p{font-size:14px;margin:8px 0}
+.low h2{font-size:16px;color:var(--fg)}
+footer{display:flex;justify-content:space-between;padding:24px 0 36px;gap:9px;flex-wrap:wrap}
+@media(min-width:851px){.grid>section:first-child{display:flex;flex-direction:column}.choices,.row{order:-1;margin:0 0 10px}.row button{flex:1}#stage[data-zone=all]{max-width:min(100%,50vh)}}
+@media(max-width:1040px){.grid{grid-template-columns:1fr 1fr;gap:24px}th,td{padding:8px 5px}table{font-size:13px}.choices button,.row button{font-size:13px;padding:8px}.hero p{max-width:510px}}
+@media(max-width:850px){.grid,.low{grid-template-columns:1fr}.low{gap:14px}main,header{width:min(94%,630px)}header{font-size:11px}.hero{padding:15px 0;gap:12px}.hero label{display:flex;align-items:center;width:100%}.hero select{flex:1;min-width:0}#stage[data-zone=all]{max-width:min(100%,54vh)}figcaption{font-size:12px;padding:9px}.choices button,.row button{padding:8px 9px}.note{font-size:13px}}
+@media(max-width:460px){header{letter-spacing:0}.hero p{font-size:12px}.row,.choices{gap:5px;margin-top:9px}.row button,.choices button{padding:8px 6px}.row button{flex:1;white-space:nowrap}.links{gap:13px}#values{font-size:12px}th,td{padding:9px 3px}th{font-size:12px}.tag{font-size:11px}.top h2{font-size:18px}.sub span{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><i class="lamp"></i>本地影像复核　/　相机响应</div><span>Cycles　16 bit</span></header>
+<main>
+<div class="hero"><div><h1>同机位人像对照</h1><p id="description"></p></div><label>选择场景<select id="version" aria-label="选择场景"></select></label></div>
+<div class="grid">
+<section>
+<figure>
+<div id="stage" data-zone="all">
+<div class="layer"><img id="right" alt="修正后图像"></div>
+<div id="cover" class="layer"><img id="left" alt="左侧参照图"></div>
+<div id="line" aria-hidden="true"><i>↔</i></div>
+<span id="l" class="tag"></span><span id="r" class="tag"></span>
+<input id="wipe" type="range" min="0" max="100" value="50" aria-label="左右图分割线">
+</div>
+<figcaption><span id="help">拖动分割线，或按左右方向键</span><span id="dims"></span></figcaption>
+</figure>
+<div id="legend" hidden><div class="axis"><span>变暗 −4</span><span>无变化</span><span>变亮 +4</span></div><div class="scale"></div><div id="diagnosis"></div></div>
+<div class="choices" id="modes" aria-label="选择参照图"></div>
+<div class="row" id="zones" aria-label="局部放大"></div>
+</section>
+<section>
+<div class="top"><h2 id="title"></h2><a id="scene" href="#" download>Blender 场景 ↓</a></div>
+<div class="sub"><span>显示 Gamma　修正前 → 修正后</span><strong id="gamma"></strong></div>
+<div class="scroll"><table id="values">
+<thead><tr><th>原图对比</th><th>原尺寸</th><th>旧 4K</th><th>新 4K</th><th>4K 差值</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="metrics"></p>
+<p class="note" id="info"></p>
+<nav class="links"><a id="photo" href="#">照片原件</a><a id="raw" href="#">原尺寸渲染</a><a id="old" href="#">修正前 4K</a><a id="new" href="#">修正后 4K</a></nav>
+</section>
+</div>
+<section id="result">
+<h2>各版在相同视角下的表现</h2>
+<p id="summary"></p>
+<div class="scroll"><table id="table"><thead><tr><th>切换场景</th><th>原尺寸余弦</th><th>新 4K 余弦</th><th>关键点 px</th><th>皮肤 ΔE</th><th>眼部 ΔE</th><th>唇部 ΔE</th><th>局部特征距离</th></tr></thead><tbody></tbody></table></div>
+</section>
+<div class="low">
+<div><h2>调了什么</h2><p>拟合时使用的 Gamma 与早期导出场景的相机属性不同。这里对同一个源场景重新发布并渲染，再打开 Blender 文件核实写入的参数。亮度差图记录两幅 4K 渲染的变化，包括少量渲染噪声。</p></div>
+<div><h2>如何理解复跑</h2><p id="scope"></p><p>复跑分支有独立的拟合过程和曝光参数。这里以相同机位并列查看，不把它当作新增照片或已验证的侧面。</p></div>
+</div>
+<footer><span>所有图像和评估均在本机处理</span><a id="detail" href="#">查看完整读数与文件校验值 ↗</a></footer>
+</main>
+<script id="record" type="application/json">@@RECORD@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('record').textContent);
+const labels={replay208:'208 · 独立复跑',p214_grain:'214 · 发丝',p216_curve:'216 · 镜圈',p217_chin:'217 · 下巴',p218_detail:'218 · 胡茬',p219_sheen:'219 · 胡须反光',p220_vestibule:'220 · 鼻孔内缘'};
+const modes={photo:'原照片',original:'修正前',native:'原尺寸',repeat:'复跑',diff:'亮度差'};
+const zones={all:['全图',0,0,1280,1707],eyes:['眼周',139,527,971,440],nose:['鼻唇',270,790,728,580],chin:['下巴',303,1123,657,465],scalp:['发际线',155,16,969,450]};
+const fields=[['identity','身份余弦 ↑',4,1],['shared','对齐余弦 ↑',4,1],['landmark','关键点 px ↓',3,-1],['ratio','比例误差 % ↓',2,-1],['dino','局部距离 ↓',5,-1],['skin','皮肤 ΔE ↓',3,-1],['eye','眼部 ΔE ↓',3,-1],['lip','唇部 ΔE ↓',3,-1],['nose','鼻部 ΔE ↓',3,-1],['beard','胡须 ΔE ↓',3,-1],['hair','头发 ΔE ↓',3,-1]];
+const title=key=>labels[key]||key;
+let key=d.order.at(-1),mode='photo',zone='all';
+const format=(a,n=3)=>a.toFixed(n);
+const score=(name,k,q)=>['nose','beard','hair'].includes(q)?d.measurements[name][k].regions[q].delta_e76:d.scores[name][k][q]*(q==='ratio'?100:1);
+function button(node,label,fn,value){
+ const b=document.createElement('button');
+ b.textContent=label;b.dataset.item=value;b.type='button';
+ b.addEventListener('click',fn);node.append(b);return b;
+}
+function activate(node,choice){
+ for(const b of $(node).children)b.setAttribute('aria-pressed',String(b.dataset.item===choice));
+}
+function wipe(){
+ const n=$('wipe').value;
+ $('stage').style.setProperty('--split',n+'%');
+ $('wipe').setAttribute('aria-valuetext','左图 '+n+'%');
+}
+function setImage(side,path,alt){
+ const img=$(side);
+ if(img.getAttribute('src')!==path)img.src=path;
+ img.alt=alt;
+ const [,x,y,w,h]=zones[zone];
+ Object.assign(img.style,{left:(-100*x/w)+'%',top:(-100*y/h)+'%',width:(128000/w)+'%',height:(170700/h)+'%'});
+}
+function update(write=true){
+ if(key==='replay208'&&mode==='repeat')key=d.order.at(-1);
+ if(write)history.replaceState(null,'','#'+key+'/'+mode+'/'+zone);
+ $('version').value=key;
+ activate('modes',mode);activate('zones',zone);
+ const entry=d.paths[key],proof=d.source[key],map=d.maps[key];
+ const rightKey=key;
+ const other={photo:d.photo_url,original:entry.original,native:entry.native,repeat:d.paths.replay208.corrected,diff:entry.original};
+ const [,x,y,w,h]=zones[zone];
+ $('stage').style.aspectRatio=w+'/'+h;
+ $('stage').dataset.zone=zone;
+ $('stage').toggleAttribute('data-diagnostic',mode==='diff');
+ $('legend').hidden=mode!=='diff';
+ $('help').textContent=mode==='diff'?'修正后减去修正前，按 8 位亮度值显示':'拖动分割线，或按左右方向键';
+ $('dims').textContent=zone==='all'?d.camera.resolution.join(' × '):'局部 '+format(1280/w,2)+'×';
+ $('l').textContent=mode==='repeat'?'复跑 208':modes[mode];
+ $('r').textContent=mode==='diff'?'亮度差':d.source[rightKey].version.split('_')[0].replace('p','')+' · 修正后 4K';
+ setImage('left',other[mode],$('l').textContent);
+ setImage('right',mode==='diff'?entry.diagnostic:d.paths[rightKey].corrected,$('r').textContent);
+ $('wipe').value=50;wipe();
+ $('title').textContent=title(key);
+ $('scene').href=entry.corrected_scene;
+ $('gamma').textContent=format(proof.response.stored,6)+' → '+format(proof.response.effective,6);
+ $('diagnosis').textContent='全帧亮度差均值 '+format(map.mean_code,2)+'，绝对差的第 95 百分位为 '+format(map.absolute_p95,2)+'。超过 ±4 的部分以端点颜色显示。';
+ const body=$('values').tBodies[0];
+ body.replaceChildren();
+ for(const [metric,label,n,sign] of fields){
+   const row=body.insertRow();
+   const h=document.createElement('th');h.scope='row';h.textContent=label;row.append(h);
+   const numbers=['native','original','corrected'].map(v=>score(v,key,metric));
+   for(const value of numbers)row.insertCell().textContent=format(value,n);
+   const diff=numbers[2]-numbers[1],cell=row.insertCell(),val=Number(format(diff,n));
+   cell.textContent=(val>0?'+':'')+format(val,n);
+   cell.className=val===0?'flat':val*sign>0?'up':'down';
+ }
+ $('metrics').textContent='差值按新 4K 减去旧 4K 计算。青色代表改善，橙色代表退步。余弦和关键点取 '+d.scores.corrected[key].pairs+' 次配对裁剪的中位数。关键点以原图像素计，ΔE 使用 CIE76。余弦值不代表相似百分比。';
+ $('info').textContent='对齐余弦使用共用关键点，局部距离使用 DINOv2。曝光 '+format(proof.response.exposure,4)+' EV。旧图使用 '+proof.original.device+'，新图使用 '+proof.corrected.device+'。';
+ $('photo').href=d.photo_url;$('raw').href=entry.native;$('old').href=entry.original;$('new').href=entry.corrected;
+ for(const row of $('table').tBodies[0].rows)row.setAttribute('aria-current',String(row.dataset.key===key));
+}
+function fromUrl(){
+ const [k,m,z]=location.hash.slice(1).split('/');
+ key=d.order.includes(k)?k:d.order.at(-1);
+ mode=Object.hasOwn(modes,m)?m:'photo';zone=Object.hasOwn(zones,z)?z:'all';
+ update(false);
+}
+for(const [m,label] of Object.entries(modes))button($('modes'),label,()=>{mode=m;update()},m);
+for(const [z,items] of Object.entries(zones))button($('zones'),items[0],()=>{zone=z;update()},z);
+for(const k of d.order){
+ $('version').add(new Option(title(k),k));
+ const row=$('table').tBodies[0].insertRow();row.dataset.key=k;
+ button(row.insertCell(),title(k),()=>{key=k;update();$('stage').scrollIntoView({block:'center'})},k);
+ row.insertCell().textContent=format(score('native',k,'identity'),4);
+ for(const [q,n] of [['identity',4],['landmark',3],['skin',3],['eye',3],['lip',3],['dino',5]]){
+  row.insertCell().textContent=format(score('corrected',k,q),n);
+ }
+}
+$('scope').textContent=d.scope;
+$('description').textContent=d.order.length+' 个版本，'+3*d.order.length+' 张渲染图。4K 固定机位，最高 '+d.camera.samples+' spp。';
+$('summary').textContent='按原尺寸与修正后 4K 的 '+d.combined.pairs+' 个共同裁剪位置评估。本组对照的优选为 '+title(d.combined.best)+'。此处包含复跑分支，交付文件按主流程单独评选。';
+$('detail').href=d.index_url;
+$('version').addEventListener('change',e=>{key=e.target.value;update()});
+$('wipe').addEventListener('input',wipe);
+window.addEventListener('hashchange',fromUrl);
+fromUrl();
+</script>
+</body>
+</html>

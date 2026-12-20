@@ -1,0 +1,7 @@
+{
+  "views":["front","face"],
+  "features":["Eye • lower softbox","Eye • reflected strip"],
+  "blur":5.0,"step":12,"loss_scale":1.0,"upper_loss":0.235,"limiter":1.31,
+  "attempts":["upper_2","upper_3"],
+  "reduction":0.65
+}

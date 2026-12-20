@@ -1,0 +1,5 @@
+{
+ "size":992, "samples":202, "seed":693808, "percent":100,
+ "sum_tolerance":0.0016,
+ "replay":{"size":768,"samples":146,"seed":272709,"percent":100}
+}

@@ -1,0 +1,24 @@
+{
+  "subject":"p234_canthus",
+  "sign":-1,
+  "axis_mm":[62.0,9.5],
+  "bins":[-48,6,3],
+  "soft_tissue_mm":0.05,
+  "projection_px":0.00012,
+  "angular_fraction":0.000002,
+  "tip_limit":0.96,
+  "fibre_stretch":[0.70,1.54],
+  "turn_degrees":32,
+  "modes":{
+    "original":[0.0,0.0,0.0],
+    "grazing":[0.40,0.32,0.28],
+    "graduated":[0.68,0.64,0.45],
+    "spread":[0.82,0.75,0.66],
+    "underlay":[0.73,0.0,0.41],
+    "fine":[0.29,0.84,0.22]
+  },
+  "trial":{"height":2104,"samples":65,"seed":706102},
+  "repeat":{"height":3386,"samples":129,"seed":390101},
+  "guards":{"front":1.014,"held":1.014,"texture":1.031,"coverage":1.026,"orientation":1.05,
+      "limit_shadow":0.62,"accept":0.89,"min_total":1.1,"max_light":4.2,"min_ratio":0.85}
+}

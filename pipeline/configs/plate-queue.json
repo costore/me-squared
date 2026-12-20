@@ -1,0 +1,6 @@
+{
+  "minimum_free_gib":38,
+  "workers":2,
+  "hip_batch":2,
+  "maximum_cpu_fallbacks":3
+}

@@ -1,0 +1,11 @@
+{
+ "profiles":{"control":null,"veil":[0.138,0.21],"lace":[0.245,0.18],"edge":[0.322,0.41],
+             "reed":[0.396,0.115],"silk":[0.545,0.035],"blush":[0.736,0.18]},
+ "parameters":["thickness_mm","minimum_diffuse_weight"],
+ "sensor":4096,"height":2662,"span":28,"inset":5.7,"extents":[188,187],
+ "core_fraction":[0.14,0.87],"outside":53,"outer_row":83,
+ "limits":{"peak":0.88,"rough":1.03,"span":[0.63,1.37],"outer":1.2,"film":2.1},
+ "pilot":{"edge":3584,"samples":102,"seed":443298,"eyes":["R"]},
+ "held":{"edge":4096,"samples":148,"seed":40759,"eyes":["R","L"]},
+ "confirm":2
+}

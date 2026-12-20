@@ -1,0 +1,7 @@
+{
+  "threads":10, "seed":366519, "samples":45,
+  "diagnostics":["original","wire_hidden","bevel_hidden","optics_hidden","wire_shadow","bevel_shadow","optics_shadow","split_normals","grind","repeat"],
+  "ground_roughness":0.33, "ground_transmission":0.63,
+  "bands":{"outer":[-5.75,-2.51],"core":[-2.12,2.12],"roll":[2.25,4.25],"inside":[4.5,7.25]},
+  "vertical":0.60, "min_support":0.40
+}

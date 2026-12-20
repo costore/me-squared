@@ -1,0 +1,8 @@
+{
+ "centres":[10.03,-3.04,110.78],"slope":0.182,
+ "radii":[5.74,2.08,8.2],"depth":[101.0,106.2,116.87,121.1],
+ "red":[0.160,-0.042,-0.059],"diffuse":[0.102,0.073,0.06],
+ "max_rgb":[0.206,0.116,0.106],
+ "calibration":{"samples":175,"seed":752133},"screen":{"samples":196,"seed":752221},
+ "verification":{"samples":328,"seed":752539},"large":{"samples":157,"seed":752873,"edge":4096}
+}

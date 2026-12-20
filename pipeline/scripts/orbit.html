@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self' data: file:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>%%TITLE%% · 本地肖像</title>
+<style>
+:root{color-scheme:dark;--bg:#121514;--text:#f2f1eb;--mint:#a6e4cd;--warm:#efc58f;--line:#353c38;--muted:#acb5b0;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;font:15px/1.58 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif;background:var(--bg);color:var(--text)}
+nav,section,header,footer{width:min(94vw,1400px);margin:auto}nav,.row,.cluster,.pair,.panelTop,#transport{display:flex;align-items:center;gap:12px}
+nav,.row,.pair,.panelTop{justify-content:space-between}
+nav{padding:13px 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
+b,em,h1,h2,p,figure{margin:0}b,h1,h2{font-weight:580}em{font-style:normal}h1{font-size:clamp(22px,2.1vw,33px);letter-spacing:.04em}h2{font-size:19px}
+header{padding:24px 0 20px}small,p,footer{color:var(--muted);font-size:13px}header p{margin-top:6px}
+a,button,input{color:inherit;font:inherit;accent-color:var(--mint);touch-action:manipulation}
+button,a{border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);padding:7px 12px;text-decoration:none;background:#202421;line-height:1.5;font-size:14px}
+button:hover:not(:disabled),a:hover{border-color:#79847e;background:#2e3531}button:disabled{opacity:.35;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+#clip{background:var(--mint);color:#132620;border-color:var(--mint);white-space:nowrap;font-weight:600}
+.code,.metric,#angle,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:clamp(20px,2.4vw,40px);grid-template-columns:minmax(0,1fr) clamp(293px,25vw,355px);align-items:start}
+.viewer,aside{min-width:0}.panelTop{margin-bottom:12px}
+.group{background:#1e221f;border-radius:8px;display:inline-flex;padding:3px;gap:3px}
+.group button{padding:6px 12px;border:0;color:var(--muted);background:transparent;white-space:nowrap}
+.group button[aria-pressed="true"]{color:var(--text);background:#414b45}.group button:hover:not(:disabled){color:var(--text)}
+#window{position:relative;height:clamp(484px,45vw,665px);background:#1f2321;overflow:hidden;border-radius:10px;touch-action:pan-y;user-select:none;isolation:isolate}
+.layer,.layer img,.plane{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.layer img{object-fit:cover;display:block}
+#window[data-crop="fit"] .layer img{object-fit:contain}
+#window[data-crop="eye"] .layer img{transform:scale(2.65);transform-origin:50% 43%}
+#paneA{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{position:absolute;inset:0;appearance:none;width:100%;height:100%;border:0;opacity:0;cursor:ew-resize;margin:0;z-index:3;touch-action:pan-y}
+#window:focus-within{outline:2px solid var(--mint);outline-offset:3px}
+#marker{position:absolute;left:var(--cut);width:1px;background:#faf4de;box-shadow:0 0 3px #2228;top:0;bottom:0}
+#marker i{position:absolute;bottom:4%;margin-left:-20px;border-radius:40px;width:41px;height:41px;display:grid;place-items:center;background:#fffff2eb;color:#171c19;box-shadow:0 2px 10px #12121240;font:22px/1 system-ui}
+.tag{background:#0d100fc9;position:absolute;top:14px;font-size:12px;padding:5px 10px;border-radius:5px;letter-spacing:.04em}
+#markA{left:14px;color:var(--mint)}#markB{right:14px;color:var(--warm)}
+#message{background:#141715ee;border:1px solid var(--line);padding:12px;position:absolute;top:50%;left:50%;border-radius:8px;transform:translate(-50%,-50%)}
+#transport{margin-top:17px;gap:12px}#transport button{width:39px;height:39px;padding:0;flex:none;font-size:21px}
+#scrub{width:100%;min-width:24px;margin:0;cursor:ew-resize;height:32px;background:none}
+#frame{min-width:90px;text-align:center;color:var(--mint);font-size:14px}
+#angles{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+#angles button{flex:1;background:transparent;padding:5px 11px;font-size:13px;font-family:var(--mono)}
+#angles button[aria-current="true"]{border-color:var(--mint);color:var(--mint)}
+#angles button:hover{background:#202723}
+aside{margin-top:51px;border-top:1px solid var(--line)}
+.dial{padding:19px 0 16px}#angle{font-size:clamp(37px,3.7vw,58px);letter-spacing:-.055em;line-height:1.2}
+.dial svg{width:90px;height:90px;flex:none;overflow:visible}
+.metrics{padding:12px 0;border-block:1px solid var(--line);margin-bottom:18px}
+.metric{font-size:18px;color:var(--text)}.pair{padding:6px 0;gap:7px;color:var(--muted);font-size:14px}
+.pair strong{font-weight:500}.meterlabel{font-size:13px;color:var(--muted)}
+.grid .cluster{flex-wrap:wrap;gap:7px}.grid .cluster a{background:transparent;flex:1;white-space:nowrap}
+#sources{margin:20px 0 0}.explanation{margin-top:18px;line-height:1.8}#edit{color:var(--mint)}
+.proof{margin-top:35px;border-top:1px solid var(--line);padding:24px 0 8px}
+.table{overflow:auto;margin:16px 0 14px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left}tbody{font-family:var(--mono)}tr.active{background:#1c2b26;color:var(--mint)}
+footer{margin-top:26px;padding:20px 0 32px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:1040px){.grid{grid-template-columns:minmax(0,1fr) 265px;gap:20px}.group button{padding-inline:8px}.dial svg{width:70px;height:70px}.pair{font-size:13px}.metric{font-size:16px}#window{height:55vw}}
+@media(max-width:897px){nav,section,header,footer{width:min(94vw,720px)}.grid{display:block}aside{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}#window{height:min(76vw,575px)}.metrics{border:0;margin:0}#sources{margin-top:9px}.dial{padding-block:15px}.explanation{grid-column:span 2;margin-top:0}.proof{margin-top:24px}.metric{font-size:17px}.grid .cluster a{padding:6px;font-size:13px}}
+@media(max-width:560px){nav,section,header,footer{width:92vw}header{padding:16px 0}header.row{align-items:start}#clip{font-size:13px;padding:7px 10px}nav{font-size:12px;gap:6px}#navModel{font-size:11px}h1{font-size:21px}header p{font-size:12px}.group{gap:0;padding:2px}.group button{font-size:13px;padding:7px 8px}.panelTop{gap:6px;flex-wrap:wrap;margin-bottom:10px}#window{height:100vw}.tag{font-size:11px;top:9px}#markA{left:9px}#markB{right:9px}#transport{gap:9px;margin-top:11px}#frame{font-size:12px;min-width:72px}#transport button{width:34px;height:36px}#angles{gap:5px;margin-top:9px}#angles button{padding:7px 8px;min-width:20%}
+aside{display:block}.dial,.metrics{border-bottom:1px solid var(--line)}#angle{font-size:39px}.dial svg{width:74px;height:74px}.pair{padding-block:4px}.explanation{margin-top:13px}.proof .row{flex-wrap:wrap}.proof a{padding:5px 8px}.proof{padding-top:16px}#sources{margin-top:15px}}
+@media(max-width:400px){.group button{padding-inline:6px;font-size:12px}.panelTop{gap:4px}#window{height:102vw}}
+</style>
+</head>
+<body>
+<nav><div class="cluster"><svg width="25" height="25" viewBox="-14 -14 28 28" aria-hidden="true" fill="none" stroke="#a6e4cd"><circle r="10"/><ellipse rx="13" ry="5" transform="rotate(-25)"/><circle cx="9" cy="-6.5" r="2" fill="#a6e4cd"/></svg>本地肖像　/　成片检查</div><span class="code" id="navModel"></span></nav>
+<header class="row"><div><h1>%%TITLE%%</h1><p id="summary"></p></div><a href="../turntable.mp4" id="clip"><svg width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg><span id="playLabel">播放视频</span></a></header>
+<section class="grid">
+ <article class="viewer">
+  <div class="panelTop">
+   <div role="group" class="group" aria-label="比较模式">
+    <button data-mode="original">原始帧</button><button data-mode="split">分屏</button><button data-mode="decoded">解码帧</button>
+   </div>
+   <div role="group" class="group" aria-label="视窗">
+    <button data-crop="fit">全画幅</button><button data-crop="head">人像</button><button data-crop="eye">局部</button>
+   </div>
+  </div>
+  <div id="window" data-crop="head" style="--cut:50%">
+   <div class="plane" id="planes"><div id="paneB" class="layer"></div><div id="paneA" class="layer"></div>
+    <span id="markA" class="tag">Cycles 原始帧</span><span id="markB" class="tag">H.264 解码帧</span>
+    <span id="marker"><i>↔</i></span>
+   </div>
+   <input type="range" id="split" aria-label="拖动对比原始帧与解码帧" min="0" max="100" value="50">
+   <div id="message" role="status" hidden></div>
+  </div>
+  <div id="transport">
+   <button id="prev" title="上一帧" aria-label="上一帧">‹</button>
+   <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="选择相机角度">
+   <button id="next" title="下一帧" aria-label="下一帧">›</button>
+   <span class="num" id="frame"></span>
+  </div>
+  <div id="angles" role="group" aria-label="常用角度"></div>
+ </article>
+ <aside><div>
+  <div class="row dial"><div><small>相机方位角</small><div id="angle"></div><small id="backend"></small></div>
+   <svg viewBox="-52 -52 104 104" fill="none" aria-hidden="true">
+    <circle r="43" stroke="#46514c"/><circle r="40" stroke="#75847c" stroke-dasharray="1 6.85" stroke-width="3"/>
+    <path d="M0 -46v12 M46 0H34 M0 46V34 M-46 0H-34" stroke="#d7e3da"/>
+    <path d="M-15 -1Q-16 -22 0 -22T15 -1Q15 13 5 14L0 21 -5 14Q-15 14 -15 -1Z" fill="#2b3831" stroke="#71837c"/>
+    <g id="arrow"><path d="M0 42L-15 9 0 17 15 9Z" fill="#a6e4cd" opacity=".17"/><circle cy="42" r="5.6" fill="#a6e4cd" stroke="#19201d" stroke-width="2"/></g>
+   </svg>
+  </div>
+  <div id="sources" class="cluster"><a id="rawLink">原始帧 PNG</a><a id="decodeLink">解码 PNG</a></div>
+ </div>
+ <div class="metrics">
+  <div class="pair">运动补偿残差<strong id="motion" class="metric"></strong></div>
+  <div class="pair">有效区域<strong id="valid" class="metric"></strong></div>
+  <div class="pair">编码前后 PSNR<strong id="psnr" class="metric"></strong></div>
+  <div class="pair">颜色差 ΔE76<strong id="colour" class="metric"></strong></div>
+  <div class="pair">细节相对误差<strong id="fine" class="metric"></strong></div>
+ </div>
+ <p class="explanation"><span id="edit"></span><br>拖动图中分隔线比较同一帧，使用下方滑块或键盘左右键改变机位。选择全画幅可查看构图。侧面、耳后和头顶含单张照片无法验证的推断。</p>
+ </aside>
+</section>
+<section class="proof">
+ <div class="row"><h2>编码对照</h2><a href="inspection.json">查看逐帧记录 ↗</a></div>
+ <div class="table"><table><thead><tr><th>方案</th><th>文件大小</th><th>平均 PSNR</th><th>颜色差 ΔE76</th><th>细节相对误差</th><th>综合误差</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p id="method"></p>
+ <p style="margin-top:8px">运动检查在缩小的灰度图上用前后两帧推算中间帧，只统计双向运动和亮度一致的区域。数值按 0–255 灰度级计算。它能帮助定位闪烁，无法证明每根发丝都没有变化。画面没有插帧或时间平滑处理。</p>
+</section>
+<footer><span id="digest"></span></footer>
+<script>
+'use strict'
+const D=%%DATA%%
+const get=k=>document.getElementById(k)
+const put=(key,value)=>{get(key).textContent=value}
+const fixed=(x,d)=>Number(x).toFixed(d)
+const fmt=v=>String(v).padStart(3,'0')
+const deg=v=>Number(fixed(v,3))+'°'
+const frames=D.frames
+let current=D.start,generation=0,mode='split'
+const cache=new Map()
+const labels=D.complete?[0,45,90,135,180,225,270,315]:Array.from(new Set([0,D.start,...[.25,.5,.75,1].map(x=>Math.round((D.count-1)*x))])).sort((a,b)=>a-b)
+put('navModel',D.model)
+put('summary',D.size.join(' × ')+'　·　'+D.fps+' fps　·　'+D.count+' 帧')
+put('edit','已检查 '+D.observed+' 组连续帧'+(D.frames[D.start].motion?'，含首尾接缝':''))
+put('digest','H.264　·　SHA-256　'+D.sha)
+put('method','采用 '+D.choice+'，以 BT.709 矩阵解码。PSNR 使用全画幅，其他误差在中央人像区域统计。颜色差按 4 × 4 邻域平均后估算。细节相对误差比较像素亮度减去局部平滑亮度后的残差，越低越好。')
+if(!D.complete){
+ put('playLabel','播放试片')
+ put('edit','试拍覆盖 '+D.count+' 个机位，已检查 '+D.observed+' 组连续帧。区间边缘缺少相邻帧时不评分。')
+}
+get('clip').href=D.clip
+get('scrub').max=D.count-1
+for(const [name,record] of Object.entries(D.codec)){
+ const selected=name===D.choice
+ const row=document.createElement('tr')
+ if(selected)row.className='active'
+ const text=[name+(selected?' · 采用':''),fixed(record.bytes/1048576,2)+' MiB',fixed(record.psnr_db,2)+' dB',fixed(record.delta_e,3),fixed(record.edge_error,4),fixed(record.score,5)]
+ for(const value of text){
+  const td=document.createElement('td');td.textContent=value;row.append(td)
+ }
+ get('rows').append(row)
+}
+function activate(group,key,item){
+ for(const button of document.querySelectorAll('button[data-'+group+']')){
+  button.setAttribute('aria-pressed',String(button.dataset[group]===key))
+  button.onclick=()=>item(button.dataset[group])
+ }
+}
+function setMode(m){
+ mode=m;activate('mode',m,setMode)
+ get('marker').hidden=m!=='split';get('split').hidden=m!=='split'
+ get('markA').hidden=m==='decoded';get('markB').hidden=m==='original'
+ const cut=mode==='split'?+get('split').value:mode==='decoded'?0:100
+ get('window').style.setProperty('--cut',cut+'%')
+}
+function setCrop(k){get('window').dataset.crop=k;activate('crop',k,setCrop)}
+get('split').oninput=()=>setMode('split')
+setCrop('head');setMode('split')
+for(const val of labels){
+ const idx=D.complete?Math.round(val*D.count/360)%D.count:val
+ const button=document.createElement('button')
+ button.dataset.frame=idx;button.textContent=deg(frames[idx].angle)
+ button.onclick=()=>show(idx);get('angles').append(button)
+}
+function prepare(i){
+ const f=frames[i]
+ if(!f)return
+ if(cache.has(i))return cache.get(i)
+ const pair=[f.raw,f.decoded].map((url,k)=>{
+  const img=new Image();img.alt=(k?'视频解码帧':'原始帧')+' · '+deg(f.angle);img.src=url
+  return img
+ })
+ cache.set(i,pair)
+ while(cache.size>6){
+  const id=cache.keys().next().value
+  if(id===current){
+   const a=cache.get(id);cache.delete(id);cache.set(id,a)
+  }else cache.delete(id)
+ }
+ return pair
+}
+async function show(next){
+ const n=D.count
+ const id=D.complete?(next%n+n)%n:Math.max(0,Math.min(n-1,next))
+ const ticket=++generation
+ current=id
+ const f=frames[id]
+ get('scrub').value=id
+ get('scrub').setAttribute('aria-valuetext','第 '+(id+1)+' 帧，'+deg(f.angle))
+ get('prev').disabled=!D.complete&&!id
+ get('next').disabled=!D.complete&&id===n-1
+ get('window').setAttribute('aria-busy','true')
+ const pair=prepare(id)
+ const message=get('message')
+ message.hidden=true
+ const delay=setTimeout(()=>{if(ticket===generation){message.textContent='正在读取两张原图…';message.hidden=false}},280)
+ try{
+  await Promise.all(pair.map(img=>img.decode()))
+  if(ticket!==generation)return
+  if(pair.some(im=>im.naturalWidth!==D.size[0]||im.naturalHeight!==D.size[1]))throw Error()
+  get('paneA').replaceChildren(pair[0]);get('paneB').replaceChildren(pair[1])
+  get('planes').hidden=false;message.hidden=true
+  get('window').dataset.frame=f.id
+  put('angle',deg(f.angle))
+  put('frame',fmt(id+1)+' / '+fmt(n))
+  put('backend','机位 '+fmt(f.id)+'　·　'+f.device+'　·　'+f.samples+' 采样')
+  put('motion',f.motion?fixed(f.motion.mean,3):'—')
+  put('valid',f.motion?fixed(100*f.motion.valid,1)+'%':'—')
+  put('psnr',fixed(f.quality.psnr_db,2)+' dB')
+  put('fine',fixed(f.quality.edge_error,4))
+  put('colour',fixed(f.quality.delta_e,3))
+  get('arrow').setAttribute('transform','rotate('+(-f.angle)+')')
+  get('rawLink').href=f.raw;get('decodeLink').href=f.decoded
+  for(const el of get('angles').children)el.setAttribute('aria-current',String(+el.dataset.frame===id))
+  prepare(D.complete?(id+n-1)%n:id-1);prepare(D.complete?(id+1)%n:id+1)
+ }catch(e){
+  if(ticket!==generation)return
+  cache.delete(id);message.hidden=false;get('planes').hidden=true
+  message.textContent='无法读取该组帧。请保留原始帧和解码帧目录。'
+ }finally{
+  clearTimeout(delay);if(ticket===generation)get('window').setAttribute('aria-busy','false')
+ }
+}
+get('prev').onclick=()=>show(current-1)
+get('next').onclick=()=>show(current+1)
+get('scrub').oninput=e=>show(+e.target.value)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  show(current+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:1))
+ }
+ if(e.key==='Home'){e.preventDefault();show(D.start)}
+})
+show(D.start)
+</script>
+</body></html>

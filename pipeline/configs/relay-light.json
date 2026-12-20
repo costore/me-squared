@@ -1,0 +1,8 @@
+{
+ "steps":[2,3,4,5,6,7],
+ "weights":[[1.0,0.0,1.0],[1.0,0.0,0.55],[1.0,1.0,0.0]],
+ "samples":145,"seed":789904,
+ "thresholds":{"left":1.044,"right":1.042,"eyes":1.018,"colour":1.045,"details":1.086},
+ "cost":{"left":0.14,"right":0.14,"eyes":0.18,"colour":0.12,"details":0.07,"nose":0.35},
+ "min_gain":0.008,"confirm_max":2
+}

@@ -1,0 +1,6 @@
+{
+  "sensor":[4096,2662],"box":[1536,955,2580,1670],
+  "ior":1.376,"padding_px":9,"mist":0.054,"glint":0.195,"dark":0.012,
+  "min_per_region":258,"min_opaque":0.48,"intensity_bound":0.014,"veil_increase":0.092,
+  "glint_bound":0.081,"minimum_contrast":0.009,"max_shift":0.021
+}

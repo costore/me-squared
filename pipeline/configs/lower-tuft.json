@@ -1,0 +1,15 @@
+{
+ "region":{"core":[20,37,51,73],"lateral":[43,82],"side_mm":[99,105],
+           "lip":[8,14,24,29],"thick_mm":[0.064,0.117]},
+ "parameters":["arc trim","width taper","excess diameter attenuation","curve fairness"],
+ "profiles":[[0,0,0,0],[0,0.32,0.16,0],[0,0.48,0.19,0],[0,0.63,0.09,0],
+       [0.17,0.33,0.12,0.46],[0.235,0.38,0.11,0.59],[0.32,0.47,0.16,0.64],
+       [0.35,0.27,0.26,0.72],[0.265,0.58,0.14,0.83],[0.405,0.41,0.15,0.87]],
+ "hold_columns_px":14,"phase_px":6,"fit_period":4,
+ "partition":[23,31,40,50,61,71],"band_px":2.2,
+ "gate":{"fit":0.966,"held":0.98,"frequency":0.969,"mae":1.018,"color":1.019,"edge":1.045,"direction":1.058},
+ "screen":{"samples":116,"seed":895211},
+ "print_screen":{"samples":74,"edge":4096,"seed":895729},
+ "verification":{"samples":244,"seed":896047},
+ "large":{"samples":129,"edge":4096,"seed":897236}
+}

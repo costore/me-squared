@@ -1,0 +1,20 @@
+{
+ "columns":["section exponent","added half height mm","R lift mm","L lift mm","length correction","arm bend","lacquer","satin finish"],
+ "bounds":[[2.25,7.5],[-0.035,0.152],[0.0,0.41],[-0.075,0.285],[0.15,1.15],[0.0,1.0],[0.0,1.0],[0.0,1.0]],
+ "segments":72,"round_mm":0.18,"start_taper_mm":1.88,
+ "socket_adjust_mm":{"R":0.03,"L":0.505},"bridge_mm":0.401,
+ "inset_mm":{"R":0.677,"L":0.464},
+ "bend_mm":{"R":[-0.25,-0.72,0.0],"L":[-0.38,1.97,0.0]},
+ "rectangles":[[278,740,354,804,772,338,-1],[990,721,1066,785,753,1004,1]],
+ "reserve_period":14,"reserve_start":7,"reserve_width":5,
+ "source":"886d3d9066dc703d53d43c2df5f5fc675a2d206b54b48da969d56f139538b9fb",
+ "point_grid":19031,"design_power":4,"refine_power":13,"budget":9,
+ "pilot":[[4.6,0.074,0.258,0.079,0.86,0.62,0.71,0.51],
+          [3.9,0.058,0.273,0.115,0.72,0.89,0.37,0.18],
+          [5.3,0.08,0.212,0.094,0.97,0.78,0.62,0.34],
+          [6.16,0.045,0.222,0.011,0.7,0.87,0.81,0.75]],
+ "batches":{"screen":[1707,37,197634],"refit":[1707,37,197634],"proof":[1707,156,198208],"print":[4096,99,351192]},
+ "exposure_rect":[253,696,1090,825],
+ "bridge_rect":[574,719,774,786],"max_bridge_growth":0.0075,
+ "min_fit_gain":0.08,"min_hold_gain":0.045,"min_side_gain":0.018
+}

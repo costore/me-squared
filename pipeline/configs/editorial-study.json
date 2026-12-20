@@ -1,0 +1,20 @@
+{
+  "source": "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p234_canthus/exchange/digital_human.blend",
+  "key": "p234_canthus",
+  "folder": "checkpoints/rehearsal/editorial/p234_canthus",
+  "steps": [
+    0.58,
+    1
+  ],
+  "max_identity_drop": 0.018,
+  "full": {
+    "width": 3277,
+    "height": 4096,
+    "spp": 128,
+    "min_spp": 44,
+    "threshold": 0.013,
+    "seed": 77431,
+    "side": 1050,
+    "border": 84
+  }
+}

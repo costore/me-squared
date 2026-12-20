@@ -1,0 +1,7 @@
+{
+ "increase":{"identity":0.009,"shared":0.004,"points":0.32,"skin":0.064,"loss":0.0029,
+             "balanced":0.00094,"mask":0.0022,"nose":0.15,"eyes":0.32,"lips":0.095,
+             "median":0.149,"repeat":0.0035},
+ "higher":["identity","shared","mask","repeat"],
+ "resamples":17
+}

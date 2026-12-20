@@ -1,0 +1,32 @@
+{
+  "weights": "configs/independent-weights.json",
+  "study": "reports/studies/independent",
+  "version": "20.0.1",
+  "defining": "p234_canthus",
+  "milestones": [
+    "round_00",
+    "round_08",
+    "p05_dome",
+    "p24_continuity",
+    "p56_grain",
+    "p94_stroma",
+    "p110_capillaries",
+    "p155_film",
+    "p190_phase",
+    "p214_grain"
+  ],
+  "sizes": [
+    758,
+    1010
+  ],
+  "chip": 150,
+  "pad": 0.25,
+  "workers": 2,
+  "scale": "configs/stability.json",
+  "posterior": [
+    "p235_stock",
+    "p236_rod",
+    "p237_caps"
+  ],
+  "scope": "post_selection_only"
+}

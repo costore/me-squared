@@ -1,0 +1,25 @@
+{
+  "training": {
+    "gentle": {"Bounce": 1, "Card": 1},
+    "soft": {"Bounce": 2, "Card": 2},
+    "feather": {"Bounce": 3, "Card": 3},
+    "fill": {"Bounce": 3},
+    "card": {"Card": 3},
+    "graded": {"Bounce": 3, "Card": 1}
+  },
+  "combine": 2,
+  "validate": 2,
+  "thresholds": {
+    "iris_cut": 80.0,
+    "mean_face_delta": 3.8,
+    "p95_face_delta": 9.5,
+    "max_iris_loss": 0.045,
+    "eye_weight": 0.66,
+    "angle_limit": 0.04,
+    "chroma_p99_delta": 5.0,
+    "chroma_tail_delta": 8.0,
+    "chroma_fraction_delta": 0.008,
+    "chroma_weight": 0.13,
+    "texture_loss": 0.085
+  }
+}

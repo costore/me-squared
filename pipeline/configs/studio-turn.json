@@ -1,0 +1,11 @@
+{
+  "grid":37,"field":[8.1,6.72],
+  "views":["front","matched","eye","bare_front","left45","right45"],
+  "tilt_deg":[-24,-18,-12,-6,0,6,12,18,24],
+  "yaw_steps":120,"separation_deg":20,"nominees":4,
+  "rays_per_bin":3287,"seed":597357,
+  "filter_sigma":2.6,
+  "samples":54,"size":1376,"padding":0.026,"edge":0.102,
+  "check":["left45","right45","front"],"surround":0.083,
+  "select_gain":0.12,"maximum_regression":0.009
+}

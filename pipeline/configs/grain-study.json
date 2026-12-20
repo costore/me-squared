@@ -1,0 +1,7 @@
+{
+  "width":4096, "seeds":[41117,41296], "samples":256,"quick":104,
+  "regions":[[1584,1424,1920,1696],[2332,1888,2668,2160]],
+  "bands_px":[[0.63,1.58],[1.58,3.68],[3.68,7.66],[7.66,14.65]],
+  "min_repeatability":0.06,"trim":19,
+  "observations":["raw","denoised","studio","calibrated","film_only","no_micro"]
+}

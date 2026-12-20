@@ -1,0 +1,17 @@
+{
+ "version":"p234_canthus",
+ "subject":["01 • Face","02 • Eyes","03 • Mouth","04 • Groom","05 • Spectacles"],
+ "objects":49,
+ "frame_parts":23,
+ "assignments":{
+   "feature":{"title":"01  /  Portrait","glasses":true,"frame":[3277,4096],"take":"diffused","samples":128,"note":"浅景深肖像。对焦靠近镜头的虹膜。"},
+   "match":{"title":"02  /  Photo match","glasses":true,"frame":[3071,4096],"take":"reference","samples":104,"note":"原照机位。透视焦距和拍摄距离由单张照片估计。"},
+   "studio":{"title":"03  /  Front","glasses":true,"frame":[3277,4096],"take":"front","samples":96,"note":"正面棚拍。双侧镜片使用柔光灯。"},
+   "window":{"title":"04  /  Window portrait","glasses":true,"frame":[3277,4096],"take":"left","samples":128,"note":"转向另一侧的独立人像光位。"},
+   "bare":{"title":"05  /  Without glasses","glasses":false,"frame":[3277,4096],"take":"bare","samples":128,"note":"无镜肖像。只在本场景排除眼镜。"},
+   "eye":{"title":"06  /  Eye detail","glasses":false,"frame":[4096,2662],"take":"eye","samples":128,"note":"右眼微距。虹膜微结构和睫毛为推断。"},
+   "profile":{"title":"07  /  Right profile","glasses":true,"frame":[3277,4096],"take":"right90","samples":80,"note":"右侧面。轮廓深度、头发和耳部细节含推断。"},
+   "skin":{"title":"08  /  Skin detail","glasses":false,"frame":[4096,2662],"take":"skin","samples":104,"note":"皮肤微距。超出原始照片像素的微观起伏来自程序纹理。"}
+ },
+ "preview":{"edge":1056,"samples":36,"threshold":0.021,"seed":913741}
+}

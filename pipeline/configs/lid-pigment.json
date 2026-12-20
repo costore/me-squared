@@ -1,0 +1,13 @@
+{
+ "box":[335,76,340,-126],"zones":["upper_left","upper_right","lower"],
+ "guard":3.4, "fade":8.4, "minimum_mass":2520, "region_minimum":730,
+ "skin_clearance_px":3.4, "axis_px":[0,28],
+ "seed":725641,"trial_seed":621419,"calibration_samples":113,"samples":155,
+ "chart_amplitude":0.029,"damping":0.224,"limit":0.038,"camera_gain":0.114,
+ "tile":46,"hop":12,"spatial_sigma":1.52,"restore_fraction":0.69,
+ "dark_gate":[0.153,0.245],"max_dark":0.072,"max_slope":0.061,
+ "steps":[0.0,0.58,0.92,1.27,1.56],
+ "proof":{"height":4096,"samples":155,"seed":748220,
+     "crops":[[242,47,-88,-21],[-90,43,250,-22],[255,-36,263,-91]]},
+ "guard_eyes":0.048,"guard_feature":1.018,"guard_skin":0.055
+}

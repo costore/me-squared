@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; script-src 'unsafe-inline'">
+<title>眼角与眼白 · 两次同机位复测</title>
+<style>
+:root{color-scheme:dark;--card:#171e23;--line:#334046;--text:#edf1f3;--sub:#aec0c8;--mint:#91e3c8;--orange:#f39a78}
+*{box-sizing:border-box}body{margin:0;background:#10161a;color:var(--text);font:16px/1.64 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1272px;padding:0 clamp(16px,4vw,52px) 64px;margin:auto}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:570;letter-spacing:-.04em;line-height:1.3;margin:24px 0 12px}
+h2{font-size:1.35rem;font-weight:550;margin:0 0 12px}p{color:var(--sub);max-width:82ch}p+p{margin-top:10px}a{color:var(--mint);text-underline-offset:4px;overflow-wrap:anywhere}
+header,footer,.band,.tabs,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.band{justify-content:space-between}header,footer{padding:20px 0;color:var(--sub);font-size:.9rem}
+header{border-bottom:1px solid var(--line)}article{border-bottom:1px solid var(--line);padding:24px 0}
+header span{letter-spacing:.12em}nav{gap:18px}.tabs{gap:7px}button{font:inherit;background:var(--card);border:1px solid var(--line);color:var(--text);font-size:.92rem;border-radius:8px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--mint);color:#0f241e;border-color:var(--mint);font-weight:600}
+button:hover{border-color:var(--mint)}button:focus-visible,a:focus-visible{outline:2px solid #ffd9a2;outline-offset:3px}
+#trials{margin:20px 0 8px}#trials button{padding:11px 15px}
+#frames{margin-top:12px}#status,#camera,#caption{font-size:.9rem;color:var(--sub)}
+#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 10px}
+figure{min-width:0}img{display:block;max-width:100%}#views img{width:100%;background:#181e22;border-radius:4px}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:7px;gap:8px;flex-wrap:wrap}
+figcaption span{color:var(--sub);font-size:.84rem}
+#info{display:grid;grid-template-columns:minmax(0,1fr) 1.15fr;gap:24px;margin-top:22px}
+#photo{width:100%;max-width:272px;image-rendering:pixelated;border-radius:4px}
+#picture{display:grid;grid-template-columns:minmax(0,45%) 1fr;gap:18px;align-items:center}
+#picture p{font-size:.91rem}#loss{border-left:1px solid var(--line);padding-left:26px}
+.kicker{font-size:.83rem;letter-spacing:.07em;color:var(--sub)}strong{font-weight:600;color:var(--mint)}
+#fraction{font-size:2.1rem;display:block;line-height:1.3}#details{margin-top:5px;color:var(--sub);font-size:.92rem}
+#shape{display:grid;grid-template-columns:minmax(0,.75fr) 1fr;gap:24px;margin-top:16px;align-items:center}#outline{background:#181e23;padding:12px}
+#outline img{image-rendering:pixelated;margin:auto;width:100%;max-width:360px}#measure{font-size:1.65rem;color:var(--mint);margin-bottom:8px}
+#scores{border-collapse:collapse;width:100%;font-size:.96rem;text-align:right;margin-bottom:18px}th,td{padding:9px;border-bottom:1px solid var(--line);font-weight:400}
+th{color:var(--sub)}th:first-child,td:first-child{text-align:left;padding-left:0}#library{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+#library a{display:inline-block;font-size:.94rem}.tint{color:var(--orange)}
+@media(max-width:760px){#info,#shape{grid-template-columns:1fr;gap:16px}#loss{padding:0;border:none}#picture{grid-template-columns:38% 1fr}
+#views{gap:10px}button{padding:7px 10px}#scores{font-size:.87rem}th,td{padding:9px 4px}.band{align-items:start}}
+@media(max-width:550px){#views{grid-template-columns:1fr;gap:18px}#trials button{width:100%;text-align:left}article{padding-block:18px}header{padding-block:14px}#scores tr td:first-child{max-width:130px}body{font-size:15px}}
+</style>
+<main>
+<header><span>静态肖像　/　眼部复测</span><nav><a href="comparison.png">保存对照图</a><a href="review.json">本地测量</a></nav></header>
+<h1>内眼角与眼白的过渡</h1>
+<p>先在第 226 版上筛选 18 组参数，再把选出的形状、颜色和反光设置固定，用第 220 版换一组采样种子复测。两组都来自同一张正面照片。</p>
+<section id="trials" class="tabs" aria-label="实验组"></section><p id="status" aria-live="polite"></p>
+<article>
+<div class="band"><h2>同视角对照</h2><div id="sides" class="tabs" aria-label="人物左右眼"></div></div>
+<div id="frames" class="tabs" aria-label="分辨率和相机"></div><div id="views"></div><p id="camera"></p>
+<div id="info">
+<div id="picture"><a id="source"><img alt="正面照片中相应眼角的原始像素" id="photo"></a><div><div class="kicker">本人照片局部</div><p id="caption"></p></div></div>
+<div id="loss"><div class="kicker" id="measured"></div><strong id="fraction"></strong><p id="details"></p></div>
+</div></article>
+<article>
+<h2>可见的组织宽度</h2><div id="poses" class="tabs" aria-label="投影机位"></div>
+<div id="shape"><figure id="outline"></figure><div><div class="kicker">泪阜与眼白相接处的投影窄段</div><div id="measure"></div>
+<p>灰色为两版都有的部分，<strong>绿色</strong>为修改后新增的可见区域，<span class="tint">橙色</span>为被遮挡的区域。测量包括眼睑和眼球遮挡，戴镜机位还计算了镜片折射。</p>
+<p id="range"></p><p>毫米数由场景比例估计。单张照片无法证实眼角深度，以上结果只检验三维模型在不同视线下是否连贯。</p></div></div>
+</article>
+<article>
+<h2>整脸检查</h2><table id="scores"></table><p id="verdict"></p>
+<p>上表使用同机位的完整渲染。SFace 余弦越高越接近原照，关键点误差和色差越低越接近。一次测量不能代表不同照片中的身份相似程度。</p>
+<nav id="library"></nav>
+</article>
+<footer><span>本机存档　·　Cycles 实际渲染</span><a href="../underlip/index.html#cases/p232_axes/large/before">查看胡须与眉毛的独立对照</a></footer>
+</main>
+<script>
+const data=__MEASUREMENTS__;
+const el=id=>document.getElementById(id);
+const make=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node};
+const num=(x,n=3)=>Number(x).toFixed(n);
+const fields=['eye','detail','verification','large'],sides=['R','L'];
+const id=k=>k.split('_')[0].toUpperCase();
+function tab(name,labels,index,change){
+ el(name).replaceChildren(...labels.map((label,i)=>{
+ const node=make('button',label);
+ node.setAttribute('aria-pressed',i===index?'true':'false');node.onclick=()=>{change(i);draw();el(name).children[i].focus({preventScroll:true})};return node;
+ }));
+}
+function link(text,url){let a=make('a',text);a.href=url;return a;}
+const state={};
+function restore(){
+ const [k,s,f,p]=location.hash.slice(1).split('/');
+ state.index=data.cases.findIndex(x=>x.id===k);if(state.index<0)state.index=data.cases.length-1;
+ state.side=sides.includes(s)?s:'R';state.frame=fields.includes(f)?f:'detail';state.pose=/^[0-4]$/.test(p)?+p:4;
+ draw();
+}
+function draw(){
+ const row=data.cases[state.index],s=state.side,frame=state.frame;
+ const model=row.series[s][frame],profile=row.shape.views_by_side[s],trial=profile[state.pose];
+ const prefix=id(row.source),rev=id(row.id),macro=fields.indexOf(frame)<2;
+ const next=[row.id,s,frame,state.pose].join('/');
+ if(location.hash!=='#'+next)history.replaceState(null,'','#'+next);
+ tab('trials',data.cases.map(t=>id(t.id)+'　'+t.title),state.index,i=>state.index=i);
+ tab('sides',['人物右眼','人物左眼'],sides.indexOf(s),i=>state.side=sides[i]);
+ tab('frames',['眼部特写','高分辨率特写','原照尺寸','4K 局部'],fields.indexOf(frame),i=>state.frame=fields[i]);
+ tab('poses',profile.map(x=>x.title),state.pose,i=>state.pose=i);
+ el('status').textContent=prefix+' → '+rev+'　'+(row.count===2?'固定参数复测':'筛选参数后复拍')+'　·　'+(row.accepted?'通过这一轮原尺寸整脸检查':'这一轮未通过整脸检查');
+ el('views').replaceChildren(...model.images.map((item,i)=>{
+ const fig=make('figure'),label=i?'调整后　'+rev:'调整前　'+prefix;
+ const caption=make('figcaption',label);caption.append(make('span',item.local.size.join(' × ')+' px'));
+ const img=make('img');img.src=item.local.url;img.alt=label+'，同一机位的眼角';
+ const a=link('',item.original.url);a.append(img);fig.append(caption,a);return fig;
+ }));
+ el('camera').textContent=(macro?'摘镜特写':'戴镜原照机位')+'　·　'+model.size.join(' × ')+' px　·　'+model.samples+' 次采样　·　'+model.device+'　·　点击图像打开 Cycles 局部渲染的完整画幅';
+ el('photo').src=data.patches[s].url;el('source').href=data.source.url;
+ el('caption').textContent=(macro?'照片没有对应的特写机位，此处只用于定位。':'对应上排同一取景，误差计算用原照尺寸。')+'小图按原始像素放大显示。';
+ const test=macro?'large':frame,local=row.loss[test];
+ const cost=xs=>xs.reduce((x,y)=>x+y.cost,0);
+ el('measured').textContent=(test==='large'?'4K':'原尺寸')+' 原照机位　/　双眼局部合计误差变化';
+ el('fraction').textContent=num(local.fraction*100,2)+'%';
+ el('details').textContent=local.rows.map(r=>num(cost(r),5)).join(' → ')+'。包含颜色、梯度和接缝误差。'+(macro?'特写仅检查几何与反光。':'');
+ let img=make('img');img.src=trial.overlay.url;img.alt='两版眼角可见范围叠加图';el('outline').replaceChildren(img);
+ el('measure').textContent=[trial.before,trial.after].map(p=>num(p.throat_mm,2)).join(' → ')+' mm';
+ el('range').textContent='双眼 10 组投影的窄段宽度区间为 '+row.shape.range.map(xs=>xs.map(x=>num(x,2)).join('–')).join(' → ')+' mm。';
+ const table=el('scores');table.replaceChildren();
+ function tr(items,head=false){let tr=make('tr');tr.append(...items.map(x=>make(head?'th':'td',x)));table.append(tr)}
+ tr(['原照尺寸',prefix,rev],true);
+ const show=(label,fn,n)=>tr([label,...[row.initial,row.changed].map(r=>num(fn(r),n))]);
+ show('SFace 余弦',v=>v.identity,5);show('关键点平均误差 px',v=>v.landmarks,4);show('眼区 ΔE76',v=>v.colors.eyes,4);show('胡须 ΔE76',v=>v.colors.beard,5);show('皮肤 ΔE76',v=>v.colors.skin,4);
+ if(data.plates[row.id]){
+ const a=data.plates[row.source].scene_metrics,b=data.plates[row.id].scene_metrics;
+ tr(['完整 4K',prefix,rev],true);
+ for(const [label,fn] of [['SFace 余弦',v=>v.identity_cosine],['关键点平均误差 px',v=>v.render_landmarks.mean_px],['眼区 ΔE76',v=>v.regions.eyes.delta_e76]])tr([label,...[a,b].map(x=>num(fn(x),5))]);
+ }
+ const diff=row.changed.colors.beard-row.initial.colors.beard;
+ el('verdict').textContent=row.accepted?'这个分支通过原尺寸筛选。主模型的选择还要比较跨尺寸的多次裁切结果。':diff>0?'两侧眼角通过了局部复测。胡须区色差上升 '+num(diff,5)+'，触发了这一分支的保护条件，保留修改前的结果。':'整脸复测未通过，保留修改前的结果。';
+ let files=[link('整脸原图',data.source.url),link(prefix+' 场景',row.initial.scene.url),link(rev+' 场景',row.changed.scene.url),link(rev+' 原尺寸渲染',row.changed.image.url),link('优化记录',row.changed.changes.url),link('局部评估',row.decision.url),link('投影测量',row.shape.file.url)];
+ if(data.plates[row.id])files.push(link(rev+' 完整 4K',data.plates[row.id].image.url));
+ el('library').replaceChildren(...files);
+}
+addEventListener('hashchange',restore);restore();
+</script>
+</html>

@@ -1,0 +1,20 @@
+{
+ "profiles":{
+    "silk":{"depth":[75,0.435,0.295,0.92],"knee":0.354,"power":6},
+    "satin":{"depth":[69,0.469,0.27,0.93],"knee":0.341,"power":4},
+    "peach":{"depth":[73,0.37,0.289,0.87],"knee":0.372,"power":4}
+ },
+ "primary":["central","cheek","crease"],
+ "validation":{
+     "seeds":[443127,59276],"spp":141,
+     "sites":{
+      "zygomatic":["skin",2174,1312,2670,1684],
+      "creaseb":["skin",1330,774,1826,1088],
+      "alar":["skin",257,1195,749,1555],
+      "frontal":["skin",2640,1772,3110,2114],
+      "rim":["skin",597,892,1013,1213]
+    }
+ },
+ "min_sites":4,
+ "guard":{"max_change":2.4,"max_chroma":0.86,"max_drift":0.67,"max_outlier":12.3,"max_silhouette":0.009}
+}

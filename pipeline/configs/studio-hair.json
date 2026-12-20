@@ -1,0 +1,9 @@
+{
+ "height":1707, "samples":48, "sigma":1.9, "seed":47618,
+ "front_height":1440,"front_box":[0.119,0.038,0.885,0.242],
+ "erosion":4,"margin":24,"part":0.54,
+ "tests":[["reference",1.0,1.0],["strip",0.0,1.0],["kicker",1.0,0.0],
+          ["dark",0.0,0.0],["soft",0.18,0.28],["quarter",0.35,0.52]],
+ "stops":[["open",null],["narrow",18.0],["pinhole",0.0]],
+ "front_profiles":["reference","soft"]
+}

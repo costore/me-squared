@@ -1,0 +1,6 @@
+{
+ "mixes":[[0,0,0],[0.38,0.12,0.20],[0.32,0.04,0.39],[0.19,0.028,0.45],
+          [0.065,0.005,0.62],[0.41,0.026,0.66],[0.52,0.055,0.49],[0.74,0.04,0.31]],
+ "probe_seed":881351,"confirm_seed":885223,"probe_samples":119,"confirm_samples":176,
+ "photo_fit_seed":891747,"photo_fit_samples":147,"photo_test_seed":915782,"photo_test_samples":198
+}

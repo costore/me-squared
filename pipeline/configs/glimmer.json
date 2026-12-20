@@ -1,0 +1,8 @@
+{
+ "fractions":[0.0,0.34,0.51,0.69,0.83,1.0],
+ "seed":490237,"samples":221,
+ "proof":{"height":4096,"samples":246,"seed":479204},
+ "guard":{"red":0.835,"peak":0.92,"p90":0.935,"mae":0.0023,"eye":0.0007,
+     "shared":0.004,"dino":1.011,"eyes":1.018,"colour":0.057},
+ "holdout_block":5
+}

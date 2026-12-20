@@ -1,0 +1,12 @@
+{
+ "trials":[[0,0],[1,0],[2,0],[3,0],[5,0],[6,0],[9,0],[10,0],
+           [2,0.34],[3,0.34],[5,0.34],[6,0.34],[9,0.34],[10,0.34],[5,0.60],[6,0.60],[9,0.60]],
+ "gate":{"cost":1.021,"worst":1.039,"error":0.002,"seam":0.0045,"max_pinch":0.82,
+         "contribution":0.038,"max_mean_delta":0.031,"max_glare":0.003},
+ "screen":{"samples":147,"seed":286919},
+ "verification":{"samples":288,"seed":287167},
+ "large":{"samples":170,"seed":287419,"edge":4096},
+ "eye":{"edge":1650,"seed":289001,"samples":112},
+ "detail":{"edge":3024,"seed":289271,"samples":155},
+ "patch_mm":[9.2,6.2]
+}

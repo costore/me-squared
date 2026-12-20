@@ -1,0 +1,8 @@
+{
+ "zones":["lower"],"trial_seed":183639,"samples":183,"limit":0.054,"camera_gain":0.172,
+ "retention_limit":0.80,"ridge_radius":1.63,"balance_radius":4.85,
+ "steps":[[0,0],[0.88,0.24],[1.13,0.24],[1.38,0.24],[1.69,0.24],
+          [0.94,0.50],[1.21,0.50],[1.55,0.50],[1.8,0.50]],
+ "proof":{"sources":1,"samples":185,"seed":418749,"height":4096,"crops":[[255,-36,263,-91]]},
+ "relight_seed":635411,"relight":{"band":[0.81,1.32],"mean":0.004,"extreme":0.091}
+}

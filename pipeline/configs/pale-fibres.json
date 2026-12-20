@@ -1,0 +1,11 @@
+{
+ "pigment":[0.92,0.671,0.508],"random":0.176,
+ "falloff":0.784,"radius":2.74,"subsamples":7,
+ "prior":0.23,"noise":0.037,"regularization":0.0084,"iterations":6,"blur":1.52,
+ "parameters":[0.0,0.92,0.275,0.88],
+ "levels":[0,0.6,0.84,1.03,1.28,1.53,1.83],
+ "response":3,
+ "screen":{"seed":578351,"samples":146},
+ "verification":{"seed":578759,"samples":224},
+ "large":{"seed":578939,"samples":119,"edge":4096}
+}

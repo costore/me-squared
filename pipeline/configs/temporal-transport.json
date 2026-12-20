@@ -1,0 +1,11 @@
+{
+ "parameters":["lateral shift", "vertical spread", "depth", "diameter"],
+ "seed":256341, "samples":114, "confirm_samples":232,
+ "weights":[1.8,1.05,1.24], "regularize":0.013, "floor":0.041,
+ "area_radius":2.25, "cell_px":2.25,"sensor_sigma_px":3.65, "sensor_tone":0.21,
+ "move_mm":[0.39,0.21,0.55],"relative_width":0.34, "max_shift_mm":0.77,
+ "options":[[0,0,0,0],[0.72,0.78,0.76,0.73],[1,1,1,1],[0.97,1,1,0.73],
+            [0.92,0.73,1.12,0.57],[0.73,0.56,1.16,0.56],[1.12,0.77,1.14,0.76],
+            [1,0.7,1.25,0.36],[0.76,0.58,1.29,0.18],[1.2,0.73,1.18,0.96]],
+ "angular":{"size":2272,"seed":375427,"samples":91,"loss":0.89,"limit":0.004,"coefficient":0.62}
+}

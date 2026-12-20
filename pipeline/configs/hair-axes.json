@@ -1,0 +1,14 @@
+{
+ "seed":836570,"samples":117,"confirm_samples":237,
+ "angular":{"size":2272,"seed":264750,"samples":121,"loss":0.89,"limit":0.004,"coefficient":0.62},
+ "height_mm":[40,94],"distance_mm":[-56,12],"sigma_mm":[3.9,2.95],"sign":-1,
+ "parameters":["camera tone","side coverage","rear fill","girth","direction"],
+ "options":[[0,0,0,0,0],[0.83,1.55,0.62,0.65,0.055],[0.85,1.77,1.15,0.45,0.07],
+    [1.2,1.87,0.93,0.42,0.05],[0.71,2.27,1.2,0.56,0.165],[0.86,1.8,0.83,0.28,0.145],
+    [0.8,1.95,0.41,0.65,0.071],[0.44,2.01,0.78,0.28,0.05],[0.0,2.1,0.9,0.48,0.11],
+    [1.33,2.44,0.67,0.68,0.05],[0.57,2.07,0.74,0.88,0.11]],
+ "tip_floor":0.061, "max_shift_mm":0.67,"width_mm":[0.0076,0.0585],
+ "brightness":0.91,"rear_fill":0.40,"rear_peak_mm":-41.6,"rear_width":8.35,
+ "height_centre":63.2,"height_sigma":12.7,
+ "limit":[-0.29,0.43],"cosine":0.856,"ridge":0.034
+}

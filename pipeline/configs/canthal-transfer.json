@@ -1,0 +1,12 @@
+{
+ "phase":"independent_nasal_sclera",
+ "fixed":true,
+ "controls":[6,0.66,0.33,0.98,0.74,0.18,0.51],
+ "exposures":{
+    "screen":{"seed":295051,"samples":156},
+    "verification":{"seed":295159,"samples":282},
+    "large":{"seed":295367,"samples":173},
+    "eye":{"seed":295517,"samples":125},
+    "detail":{"seed":295747,"samples":163}
+ }
+}

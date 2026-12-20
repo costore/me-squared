@@ -1,0 +1,96 @@
+{
+  "guard": {
+    "fit": 0.985,
+    "held": 0.99,
+    "excess": 0.972,
+    "inner": 1.059,
+    "edge": 0.976,
+    "L": 1.029,
+    "R": 1.029,
+    "dino": 1.015,
+    "regional": 1.038,
+    "identity": 0.009,
+    "colour": 0.135
+  },
+  "probe": {
+    "seed": 290161,
+    "samples": 29,
+    "padding": 24
+  },
+  "light": {
+    "seed": 379481,
+    "samples": 221,
+    "steps": [
+      {},
+      {
+        "lashes": false
+      },
+      {
+        "waves": false
+      },
+      {
+        "wets": false
+      },
+      {
+        "body": 0.7
+      },
+      {
+        "scatter": 0.51
+      },
+      {
+        "reflection": 0.43
+      },
+      {
+        "surface": 1.21
+      }
+    ]
+  },
+  "curve": {
+    "knots": 8,
+    "peak_mm": [
+      0.68,
+      0.89
+    ],
+    "spread_mm": [
+      0.486,
+      0.584
+    ],
+    "fade": 0.094,
+    "sigma": 0.137,
+    "units": [
+      -0.359,
+      -0.61,
+      -0.63,
+      0.192
+    ],
+    "low": [
+      -0.77,
+      -0.52,
+      -0.48,
+      -0.63
+    ],
+    "penalty": [
+      8.9e-05,
+      5.8e-05,
+      5.4e-05,
+      3.9e-05
+    ],
+    "smooth": 1.37,
+    "radius": 1.65,
+    "steps": 7,
+    "scale": 0.034,
+    "pixels": 310
+  },
+  "exposures": {
+    "seed": 664597,
+    "samples": 191,
+    "confirm_seed": 409611,
+    "confirm_samples": 267,
+    "weights": [
+      0.58,
+      0.827,
+      1.0
+    ],
+    "batch": 3
+  }
+}

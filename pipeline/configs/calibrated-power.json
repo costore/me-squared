@@ -1,0 +1,17 @@
+{
+ "controls":["spatial fit strength","bright nose weight","other skin highlights","periocular weight","relaxation on original clipping"],
+ "profiles":{
+   "detail":[0.000019,1.5,1.0,1.15,0.025],
+   "sheen":[0.000005,5.0,3.0,1.2,0.016],
+   "subtle":[0.000049,3.5,2.0,1.2,0.019],
+   "fold":[0.000012,1.4,1.0,5.5,0.025],
+   "wide":[0.000002,2.9,1.6,1.7,0.016],
+   "meter":[0.000006,9.0,1.35,3.3,0.012]
+ },
+ "reserve_px":10.5, "seed":6493703,
+ "radius":2.7, "count":40164, "low":0.45,"high":1.58,
+ "floor":0.053,"robust":0.037,"steps":480,
+ "first":{"size":1150,"spp":53,"noise":0.018,"seed":331660},
+ "second":{"size":1707,"spp":96,"noise":0.013,"seed":739946},
+ "maximum_held":2
+}

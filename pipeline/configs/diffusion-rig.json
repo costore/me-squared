@@ -1,0 +1,32 @@
+{
+  "lights": [
+    "Window",
+    "Bounce",
+    "Edge",
+    "Card"
+  ],
+  "bounds": [
+    0.24,
+    0.364,
+    0.865,
+    0.594
+  ],
+  "fit": {
+    "width": 1843,
+    "height": 2304,
+    "samples": 60,
+    "seed": 421808
+  },
+  "held": {
+    "width": 2458,
+    "height": 3072,
+    "samples": 82,
+    "seed": 656312
+  },
+  "review": {
+    "width": 1024,
+    "height": 1280,
+    "samples": 44,
+    "seed": 112219
+  }
+}

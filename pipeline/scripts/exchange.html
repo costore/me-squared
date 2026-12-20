@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>材质回读 · 人像审阅</title>
+<style>
+:root{color-scheme:dark;--bg:#131614;--ink:#f1f4ef;--muted:#b2bab5;--accent:#aae4cf;--amber:#f1c188;--line:#373e3a;--f:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,'Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1260px,93vw);margin:auto}header,.bar,.tabs,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;min-height:74px;padding:14px 0;border-bottom:1px solid var(--line)}h1,h2,p,figure{margin:0}h1{font-weight:590;font-size:clamp(26px,3.5vw,42px);letter-spacing:.02em}h2{font-size:19px;font-weight:560}
+p,small,summary,figcaption{color:var(--muted)}.title{margin:31px 0 23px}.title p{max-width:850px}.mark{display:flex;gap:10px;align-items:center;font-weight:590}.mark:before{content:"";height:17px;width:17px;border:1px solid var(--accent);border-radius:50%;background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+a{color:var(--accent);text-underline-offset:4px;text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{background:#1d221f;border:1px solid var(--line);border-radius:7px;font:inherit;min-height:38px;color:inherit;accent-color:var(--accent);padding:6px 12px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:#14241d;border-color:transparent;font-weight:600}button:hover,select:hover{border-color:#85af9e}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(355px,1fr);align-items:start;gap:clamp(22px,3vw,50px);padding-bottom:30px}.bar{justify-content:space-between;margin-bottom:14px}.tabs{gap:6px}.view{min-width:0}select{max-width:100%;font-size:14px}
+.stage{position:relative;overflow:hidden;isolation:isolate;border-radius:9px;background:#1b201c;cursor:ew-resize;touch-action:pan-y;user-select:none;--split:50%;--zoom:1;--x:50%;--y:50%}
+#mask{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}.stage img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(var(--zoom));transform-origin:var(--x) var(--y);pointer-events:none}
+#divider{position:absolute;top:0;bottom:0;left:var(--split);width:1px;background:#fff9;box-shadow:0 0 2px #202020}
+#divider:before{position:absolute;top:calc(100% - 28px);left:0;transform:translate(-50%,-50%);content:'‹  ›';white-space:pre;font:600 18px/30px var(--f);text-align:center;border-radius:22px;background:#1f2822e3;color:white;padding:0 7px;border:1px solid #fff8}
+.stage span{position:absolute;top:14px;left:14px;pointer-events:none;background:#16211ece;padding:4px 10px;font-size:13px;border-radius:6px;color:#f7fff9}
+.stage span:last-child{left:auto;right:14px;color:var(--accent)}.control{display:flex;align-items:center;gap:12px;margin:12px 0}
+input[type=range]{padding:0;flex:1;min-width:45px;margin:0;cursor:ew-resize}.control button{font-size:13px;padding:5px 11px}.stage.zoom{--zoom:2.35;cursor:move}.shotLinks{margin-top:16px;font-size:14px;gap:7px 19px}
+.panel{padding-top:2px;min-width:0}.smallcaps{font:12px var(--f);letter-spacing:.11em;color:var(--accent)}.panel>div:first-child{min-height:43px}.tag{font-size:13px;display:flex;align-items:center;color:var(--accent)}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px 0;border-block:1px solid var(--line);margin:13px 0 18px}.readings strong{display:block;font:500 28px/1.35 var(--f)}.readings strong:last-of-type{color:var(--accent)}
+table{width:100%;border-collapse:collapse}
+th,td{font-size:13px;padding:7px 0;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:420}
+td{font-family:var(--f);font-size:14px}th:first-child,td:first-child{text-align:left;font-family:inherit}td.numeric{font-family:var(--f)}
+.track{position:relative;min-width:72px;padding-left:5px}.track b{font-weight:500;position:relative;z-index:1}
+.track i{position:absolute;inset:7px 0 7px auto;background:#a7e1cc24;border-right:2px solid var(--accent)}
+aside p{font-size:13px;margin:12px 0 18px}#status{color:var(--amber)}.lower{border-top:1px solid var(--line);padding:25px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:3vw}.lower p{font-size:14px;margin:10px 0}.lower td,.lower th{padding:9px 4px}
+footer{border-top:1px solid var(--line);padding:21px 0 40px;font-size:13px;color:var(--muted)}.id{font:13px var(--f);color:var(--muted)}#missing{padding:28px;color:var(--amber)}
+@media(min-width:931px){.stage.portrait{max-height:min(76vh,940px);margin:auto}.view:has(.portrait) .stage{width:auto}}
+@media(max-width:930px){.workspace,.lower{grid-template-columns:1fr;gap:23px}.stage.portrait{max-width:580px;margin:auto}.title{margin:21px 0}.readings{margin-top:6px}.panel>div:first-child{min-height:30px}nav{font-size:14px}}
+@media(max-width:520px){body{font-size:14px}figcaption{font-size:12px;line-height:1.6}#divider:before{line-height:24px;font-size:15px;top:calc(100% - 21px)}.bar{gap:9px}select{width:100%}header{gap:8px}header nav{gap:14px}.tabs{width:100%;justify-content:space-between}.tabs button{font-size:13px;padding:5px 9px;flex:1}.stage span{font-size:11px;top:8px;left:8px}.stage span:last-child{right:8px}.control{gap:9px}.control button{padding:4px 9px}.lower p{font-size:13px}td,th{font-size:13px}.title p{margin-top:5px}.panel .bar{display:flex}}
+</style>
+</head>
+<body>
+<header><div class="mark">静态人像 <span class="id">/</span> 材质回读</div>
+<nav><a id="scene" download>编辑版 .blend</a><a id="model" download>优选 .glb</a><a id="audit">测量记录</a></nav></header>
+<main>
+<div class="title"><div id="status"></div><h1>导出后，哪里变了？</h1>
+<p>左侧为 Blender 原生材质，右侧为 GLB 重新导入后的渲染。两侧共用灯光、镜头和曝光。拖动分界线检查差异。</p></div>
+<div class="workspace">
+<section class="view">
+<div class="bar"><div class="tabs" role="group" aria-label="机位">
+<button data-view="eye">眼部特写</button><button data-view="reference">同机位</button><button data-view="front">正面棚拍</button>
+</div><select id="variants" aria-label="导出版本"></select></div>
+<figure><div class="stage" id="stage">
+<img id="left" alt="原生材质" draggable="false"><div id="mask"><img id="right" alt="导入 GLB 的真实渲染" draggable="false"></div>
+<div id="divider"></div><span>原生</span><span>GLB 回读</span>
+</div>
+<div id="missing" hidden>图片无法读取，请保持本页与本地检查点的相对路径。</div>
+<div class="control">
+<button id="allLeft" title="只看原生渲染">原生</button><input type="range" id="scrub" aria-label="原生版所占比例" min="0" max="100" value="50"><button id="allRight">GLB</button><button aria-pressed="false" id="zoom">放大</button></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<nav class="shotLinks"><a id="native">原生原图</a><a id="imported">回读原图</a><a id="portable" download>本轮 GLB</a><a id="snapshot" download>回读 .blend</a><a id="settings">参数</a><a id="proof">误差数据</a></nav>
+</section>
+<aside class="panel">
+<div class="bar"><h2 id="identity"></h2><span class="tag" id="choice"></span></div>
+<div class="readings" aria-live="polite"><div><small>当前画面平均绝对差</small><strong id="avg"></strong></div><div><small>95% 分位绝对差</small><strong id="tail"></strong></div></div>
+<h2>同机位各区域</h2>
+<table><thead><tr><th>部位</th><th>平均绝对差</th><th>偏差</th><th>ΔE76</th><th>细节比</th></tr></thead><tbody id="regions"></tbody></table>
+<p>两个差值均换算为 0–255 色值。偏差为原生减回读，正值表示回读偏暗。细节比比较局部高频强度，1 表示强度相同。</p>
+<div class="bar"><span class="id" id="fingerprint"></span><span class="smallcaps" id="counts"></span></div>
+</aside>
+</div>
+<section class="lower">
+<div><h2>与本人照片的距离</h2>
+<table><thead><tr><th>同机位</th><th>原生</th><th>GLB 回读</th></tr></thead><tbody id="photo"></tbody></table>
+<p>仅用本地原照做同视角复测。SFace 余弦会受光照、眼镜及检测框变化影响，不能解读成识别概率。同机位关键点以原照像素计。</p></div>
+<div><h2>怎么看这个结果</h2>
+<p id="detail"></p>
+<p>GLB 将可编辑毛发转换为多边形，简化皮肤散射和透明材质。即使几何一致，外观也会变化。此页只验证 Blender 的实际回读，其他查看器对透射、折射与多层透明的支持可能不同。</p>
+<p>选择依据涵盖三张图的像素差、局部颜色和纹理、角膜高光及与原照的拟合误差。区域统计依赖主视图的面部标记，不能说明侧面还原精度。</p></div>
+</section>
+<footer>仅供本地审阅。图片及模型均包含可识别的人脸信息。</footer>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent)
+const el=id=>document.getElementById(id), text=(id,s)=>{el(id).textContent=s}
+const url=(id,u)=>{el(id).hidden=!u;if(u)el(id).href=u}
+const table=(id,items)=>{
+ const body=el(id); body.replaceChildren()
+ for(const row of items){ const tr=body.insertRow(); for(const v of row)tr.insertCell().textContent=v }
+}
+const menu=el('variants'), stage=el('stage'), left=el('left'), right=el('right')
+let shot='eye', down=false, zoomed=false
+text('status',D.final?'发布版 · 同光回读':'试装对照 · 使用早期棚拍灯光')
+for(const [i,k] of Object.keys(D.rows).entries()){
+ const row=D.rows[k]
+ const op=new Option(String(i+1).padStart(2,'0')+'  '+row.name+(D.winner===k?'  · 优选':''),k)
+ menu.add(op)
+}
+menu.value=D.choice
+for(const k of ['scene','model','audit'])url(k,D[k])
+function split(value){
+ el('scrub').value=value
+ stage.style.setProperty('--split',el('scrub').value+'%')
+ el('divider').hidden=+value<=0||+value>=100
+ stage.querySelector('span').hidden=+value<17
+ stage.querySelector('span:last-child').hidden=+value>78
+}
+function magnify(value){
+ zoomed=value;stage.classList.toggle('zoom',value)
+ el('zoom').setAttribute('aria-pressed',String(value));text('zoom',value?'还原':'放大')
+ stage.style.setProperty('--x','50%');stage.style.setProperty('--y','50%')
+}
+function update(){
+ const r=D.rows[menu.value], s=r.panels[shot], [w,h]=s.size
+ document.querySelectorAll('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.view===shot)))
+ el('missing').hidden=true
+ stage.style.aspectRatio=w+'/'+h;stage.classList.toggle('portrait',h>w)
+ left.src=s.files[0];right.src=s.files[1]
+ url('native',s.files[0]);url('imported',s.files[1]);url('portable',r.glb);url('snapshot',r.blend);url('settings',r.parameters);url('proof',r.proof)
+ text('caption',w+' × '+h+' · 16 位 PNG · Cycles CPU · '+r.samples+' 采样')
+ text('identity',r.name)
+ text('choice',r.issues?.length?'未通过':menu.value===D.choice?(D.final?'发布实测':'试装优选'):'对照版本')
+ text('avg',s.mae.toFixed(2));text('tail',s.tail.toFixed(2))
+ text('fingerprint','SHA-256  '+r.hash+'…');text('counts',r.mesh+' MESH　'+r.maps+' PNG')
+ table('regions',r.metrics.map(v=>[v.name,'',(v.difference>0?'+':'')+v.difference.toFixed(2),v.de.toFixed(2),v.detail.toFixed(2)]))
+ Array.from(el('regions').rows).forEach((tr,i)=>{
+    const c=tr.cells[1],v=r.metrics[i].error
+    c.className='track'
+    const bar=document.createElement('i'),label=document.createElement('b')
+    bar.style.width=Math.min(100,100*v/22)+'%'
+    label.textContent=v.toFixed(2);c.append(bar,label)
+ })
+ const labels=[['SFace 余弦','identity',4],['关键点均差 / px','landmarks',2],['皮肤 ΔE76','delta_e',2],['头部轮廓 IoU','silhouette',4]]
+ table('photo',labels.map(([label,k,n])=>[label,...['native','imported'].map(side=>r.photo[side][k]?.toFixed(n)??'未检出')]))
+ const glint=r.reflection
+ text('detail','本轮综合代价为 '+r.score.toFixed(5)+'，越低越接近目标。眼部特写中的角膜高光局部对比度由 '+glint.native_peak.toFixed(3)+' 变为 '+glint.imported_peak.toFixed(3)+'。')
+ magnify(false);split(50)
+}
+function point(e){
+ const b=stage.getBoundingClientRect()
+ const x=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100))
+ if(zoomed){
+  stage.style.setProperty('--x',x+'%')
+  stage.style.setProperty('--y',Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100))+'%')
+ }else split(x)
+}
+stage.onpointerdown=e=>{down=true;stage.setPointerCapture(e.pointerId);point(e)}
+stage.onpointermove=e=>{if(down)point(e)}
+stage.onlostpointercapture=()=>down=false
+el('zoom').onclick=()=>magnify(!zoomed)
+el('allLeft').onclick=()=>split(100)
+el('allRight').onclick=()=>split(0)
+el('scrub').oninput=e=>split(e.target.value)
+menu.onchange=update
+left.onerror=right.onerror=()=>el('missing').hidden=false
+document.querySelectorAll('[data-view]').forEach(t=>t.onclick=()=>{shot=t.dataset.view;update()})
+update()
+</script>
+</body>
+</html>

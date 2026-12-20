@@ -1,0 +1,23 @@
+{
+  "pilot":{"edge":1456, "samples":46, "seed":506172, "crop":[0.343,0.661,0.334,0.672]},
+  "repeat":{"edge":2216, "samples":92, "seed":195746, "crop":[0.343,0.661,0.334,0.672]},
+  "proof":{"edge":1360, "samples":42, "seed":613925},
+  "sizes":[
+    ["ELLIPSE",84,72],["ELLIPSE",70,70],["ELLIPSE",66,60],["ELLIPSE",56,56],
+    ["ELLIPSE",51,51],["ELLIPSE",45,46],["ELLIPSE",39,41],
+    ["ELLIPSE",65,47],["ELLIPSE",58,41],["ELLIPSE",41,64],
+    ["RECTANGLE",63,55],["RECTANGLE",50,46],["RECTANGLE",39,43],["RECTANGLE",42,59]
+  ],
+  "lower":[
+    ["ELLIPSE",173,141],["ELLIPSE",160,148],["ELLIPSE",147,137],
+    ["ELLIPSE",138,129],["ELLIPSE",131,118],["ELLIPSE",122,111],
+    ["ELLIPSE",112,103],["ELLIPSE",104,95],["ELLIPSE",98,86],
+    ["ELLIPSE",121,128],["ELLIPSE",111,117],["ELLIPSE",99,105],
+    ["RECTANGLE",128,104],["RECTANGLE",111,102],["RECTANGLE",95,95]
+  ],
+  "acceptance":{"improvement":0.055,"min_contrast":0.88,"black_increase":0.012,
+     "active_growth":0.013,"min_fraction":0.30,"centre_shift":0.005,"back_limits":[1.25,10.5],
+     "max_glare_gain":0.003,"max_edge_gain":0.0045},
+  "iris":{"peak":[0.41,0.89],"target":0.66,"coverage":[0.003,0.038],"clip":0.965,
+            "minimum_median":0.037,"maximum_black":0.183,"threshold":0.27,"ratio":0.86,"goal":0.014}
+}

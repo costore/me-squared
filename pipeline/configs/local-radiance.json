@@ -1,0 +1,9 @@
+{
+  "probes":{"EastTest":[0.52,0.0,0.0],"AboveTest":[0.0,0.0,0.52],"WindowTest":[0.0,-0.53,0.0]},
+  "normalization":[0.57,1.15],
+  "floor":0.056,"robust":0.083, "energy_prior":0.000013,
+  "gain_limit":0.09,"angular_limit":0.51,"degrees":2,
+  "profiles":{"soft":[0.000035,0.002,0.43],"detail":[0.000004,0.00015,0.48],"polar":[0.000073,0.0035,0.39]},
+  "max_iter":214,"examine":1,
+  "held":{"size":1707,"spp":84,"noise":0.013,"seed":366399}
+}

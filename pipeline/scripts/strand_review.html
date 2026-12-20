@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:; script-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>局部调整与整脸复测 · 静态肖像</title>
+<style>
+:root{color-scheme:dark;--paper:#13171a;--panel:#1c2226;--ink:#edf0ea;--sub:#adb9bd;--rule:#364047;--mint:#9bdfcb;--rust:#f9ba8f;--soft:#232b30}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;letter-spacing:.008em}
+main,header,footer{max-width:1450px;margin:auto;padding:0 clamp(15px,4vw,64px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:23px;color:var(--sub);font-size:.9rem}
+nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+a{color:var(--mint);text-underline-offset:5px;text-decoration-color:#6d998d}a:hover{color:white}
+section{border-top:1px solid var(--rule);padding:clamp(23px,3.8vw,52px) 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4vw,3.4rem);font-weight:620;letter-spacing:.02em;line-height:1.32}
+h2{font-size:clamp(1.35rem,2.3vw,2rem);font-weight:590;line-height:1.48}h3{font-size:1.12rem;font-weight:530}
+p{max-width:78ch;color:var(--sub);margin-top:12px}strong{color:var(--ink);font-weight:560}
+.tag,small{font-size:.82rem;color:var(--mint);letter-spacing:.06em}.tag{display:block;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.btn,select,button{color:var(--ink);font:inherit;background:#1d2428;border:1px solid var(--rule);border-radius:6px;cursor:pointer;line-height:1.4;padding:8px 13px;min-height:42px}
+button:hover,select:hover{border-color:var(--sub)}button[aria-pressed=true]{color:#131b1a;background:var(--mint);border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--rust);outline-offset:4px}input{accent-color:var(--mint);cursor:pointer;min-width:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+figure{margin:0;min-width:0}.viewport{position:relative;overflow:hidden;background:#0f1315;width:100%}
+.viewport img{display:block;position:absolute;max-width:none;user-select:none;pointer-events:none}
+figcaption{font-size:.89rem;display:flex;justify-content:space-between;align-items:baseline;color:var(--sub);gap:5px;flex-wrap:wrap;margin-top:8px}
+.mono,table,output,.num{font-variant-numeric:tabular-nums}
+.box{background:var(--panel);padding:clamp(13px,2vw,26px);border:1px solid var(--rule);border-radius:9px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.split>*{min-width:0}
+.mini{font-size:.91rem;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{padding:10px 6px;border-bottom:1px solid var(--rule);text-align:right}th{color:var(--sub);font-weight:470}th:first-child,td:first-child{text-align:left}
+.good{color:var(--mint)}.caution{color:var(--rust)}
+.tabset{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tabset button{padding:10px 12px;display:flex;gap:8px;align-items:center}
+.number{font:500 .84rem ui-monospace,monospace;opacity:.78}
+#inspect,#switch{max-width:960px;margin-inline:auto}
+#inspect{position:relative;touch-action:pan-y;cursor:ew-resize;overflow:hidden;--reveal:50%;border-radius:6px;margin-top:18px}
+#over{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+#inspect::after{content:"";position:absolute;inset:0 auto 0 var(--reveal);width:2px;background:#e7ede8;box-shadow:0 0 2px #071312;pointer-events:none}
+#switch{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-top:10px}#switch input{width:100%}
+#plot{margin:12px 0 0;display:grid;gap:5px}.plotrow{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;align-items:center}
+.plotrow span{position:relative;height:60px;background:linear-gradient(to bottom,transparent calc(50% - .5px),#556269 calc(50% - .5px),#556269 calc(50% + .5px),transparent calc(50% + .5px))}
+.plotrow i{position:absolute;left:25%;width:50%;background:var(--mint);top:50%}.plotrow i.pos{background:var(--rust);top:auto;bottom:50%}
+.plotrow output{text-align:center;color:var(--sub);font-size:.72rem}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px;font-size:.92rem}
+#measure h3{margin-bottom:8px}
+[hidden]{display:none!important}.muted{color:var(--sub)}.rule{border-top:1px solid var(--rule);margin-top:25px;padding-top:18px}
+@media(max-width:820px){.split{grid-template-columns:1fr}.tabset{display:grid;grid-template-columns:1fr 1fr}.tabset button{font-size:.9rem;text-align:left}.trio{gap:6px}}
+@media(max-width:620px){body{font-size:15px}.trio{grid-template-columns:1fr;gap:14px}th,td{padding:8px 3px;font-size:.86rem}.tabset{grid-template-columns:1fr}.plotrow{gap:2px}.plotrow output{font-size:.64rem}button,select{font-size:.91rem;padding:7px 9px}.mono{font-size:.82rem}nav{gap:12px}.mini{font-size:.86rem}.box{padding:13px}#switch{gap:9px}.toolbar .row{gap:6px}}
+</style>
+</head>
+<body>
+<header><strong>肖像复核　 /　胡须与眉毛</strong><nav><a href="#compare">照片对照</a><a href="#rank">整脸复测</a><a href="#cases">局部实验</a></nav></header>
+<main>
+<section id="compare">
+<span class="tag">01　/　同机位 · 一张原照</span>
+<h1>下唇附近的明暗与胡须</h1>
+<p id="intro"></p>
+<div class="toolbar"><div id="areas" class="row" aria-label="比较区域"></div><div id="res" class="row" aria-label="渲染尺寸"></div></div>
+<div id="trio" class="trio"></div>
+<div class="mini">图像在浏览器中按同一范围显示。原照相机没有 EXIF 焦距，三张图的视角对应同一张 JPEG 的拟合结果。点击文件名可查看整幅原图。</div>
+</section>
+<section id="rank">
+<span class="tag">02　/　两档分辨率</span><h2>整脸复测的结果</h2>
+<div class="split">
+<div class="box"><h3>同一批裁切与尺度扰动</h3><div id="ranktable"></div><p class="mini">SFace 和关键点误差列出多次测量的中位数。余弦越高越接近，像素误差越低越好。余弦值不能换算成身份百分比。所有输入都来自同一张照片。</p></div>
+<div class="box"><h3>每次扰动的综合误差变化</h3><div id="plot"></div><p id="resultText" class="mini"></p></div>
+</div><div id="archive" class="links"></div>
+</section>
+<section id="cases">
+<span class="tag">03　/　真实曲线与材质</span><h2>逐轮看哪些改动得到保留</h2>
+<p>选择一轮试验，比较其直接前一版和改动后的同机位渲染。局部通过仍需整脸复测。不同部位使用不同误差函数，数值只能在同一实验内比较。</p>
+<div id="tabs" class="tabset" aria-label="实验"></div>
+<div class="row"><h3 id="trial"></h3><span id="status"></span></div>
+<div class="toolbar"><div id="frames" class="row" aria-label="配对图"></div>
+<label class="mini">左侧图像　<select id="source"><option value="before">改动前</option><option value="photo">原照</option></select></label></div>
+<div id="inspect" aria-label="拖动查看差异"><div id="under"></div><div id="over"></div></div>
+<label id="switch"><span id="nameA"></span><input aria-label="分屏位置" id="slider" type="range" value="50" min="0" max="100"><span id="nameB"></span></label>
+<p class="mini" id="pairMeta"></p>
+<div class="split" id="measure"></div>
+<p class="mini" id="note"></p>
+<div id="scene" class="links"></div>
+</section>
+</main><footer class="rule"><span>本地记录 · 未知侧脸与后脑形状仍由模板及正面轮廓推断</span><nav><a href="readings.json">测量数据</a><a href="underlip.png">三图对照</a><a href="#compare">回到照片</a></nav></footer>
+<script type="application/json" id="records">@@ARCHIVE@@</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), data=JSON.parse(by('records').textContent);
+const keys=[data.base,data.revision], nice=k=>k.split('_')[0].toUpperCase();
+const trialKeys=data.items.map(x=>x.id);
+const areaNames={tuft:'下唇',beard:'下巴',brow:'眉毛',all:'整脸'};
+const frames={large:'4K 局部复测',verification:'原尺寸复测',native:'整脸渲染截取'};
+const fixed=(v,n=4)=>Number(v).toFixed(n),diff=v=>v===null?'—':(v>0?'+':'')+fixed(v*100,2)+'%';
+function el(tag,css='',label=''){
+ const a=document.createElement(tag);if(css)a.className=css;if(label!=='')a.textContent=label;return a;
+}
+function link(frame,label){const a=el('a','',label);a.href=frame.url;a.title=frame.sha;return a}
+function btn(title,func,pressed){
+ const v=el('button','',title);v.type='button';v.setAttribute('aria-pressed',String(Boolean(pressed)));v.onclick=func;return v;
+}
+function buttons(id,obj,current,f){
+ by(id).replaceChildren(...Object.entries(obj).map(([k,title])=>btn(title,()=>f(k),current===k)));
+}
+function crop(frame,size,rect,src,alt){
+ const p=el('div','viewport'), img=el('img');img.alt=alt;img.draggable=false;
+ const [a,b,c,d]=rect,w=c-a,h=d-b;
+ p.style.aspectRatio=w+'/'+h;
+ img.style.width=(100*src[0]/w)+'%';img.style.height=(100*src[1]/h)+'%';
+ img.style.left=(-100*a/w)+'%';img.style.top=(-100*b/h)+'%';
+ img.src=frame.url;img.title=size.join(' × ');p.append(img);return p;
+}
+const cfg={area:'tuft',resolution:'plate',item:data.revision,pass:'large',side:'before'};
+const initial=location.hash.substring(1).split('/');
+if(initial[0]==='cases'&&trialKeys.includes(initial[1])){cfg.item=initial[1];cfg.pass=initial[2]||'large';cfg.side=initial[3]==='photo'?'photo':'before'}
+if(initial[0]==='compare'&&Object.hasOwn(areaNames,initial[1])){cfg.area=initial[1];cfg.resolution=initial[2]==='native'?'native':'plate'}
+function where(s){try{history.replaceState(null,'','#'+s)}catch(e){/* Local browsers may disallow changing the URL. */}}
+function trio(user){
+ const change=(key,val)=>{cfg[key]=val;trio(true)};
+ buttons('areas',areaNames,cfg.area,k=>change('area',k));buttons('res',{native:'原照尺寸',plate:'4K 长边'},cfg.resolution,k=>change('resolution',k));
+ const view=cfg.resolution==='plate'?data.plates:data.controls;
+ const files=[{image:data.photo,size:data.source_size},...keys.map(k=>view[k])];
+ by('trio').replaceChildren(...files.map((f,i)=>{
+  const label=i?nice(keys[i-1]):'原始照片', box=el('figure'),cap=el('figcaption');
+  cap.append(link(f.image,label),el('span','mono',f.size.join(' × ')));
+  box.append(crop(f.image,f.size,data.areas[cfg.area],data.source_size,label),cap);
+  return box;
+ }));
+ if(user)where('compare/'+cfg.area+'/'+cfg.resolution);
+}
+function table(labels,values){
+ const t=el('table'),h=t.createTHead().insertRow();
+ labels.forEach(a=>h.append(el('th','',a)));
+ const body=t.createTBody();
+ for(const row of values){const line=body.insertRow();row.forEach(x=>{const cell=line.insertCell();cell.append(x)})}
+ return t;
+}
+function rank(){
+ const choice=data.result, trial=choice.local[keys[1]], winner=nice(choice.best);
+ const sample=data.items.find(i=>i.id===data.revision).series.large.scores.held.loss;
+ by('intro').textContent=nice(keys[1])+' 的下唇局部误差在本轮留出区域从 '+fixed(sample.before,2)+' 降至 '+fixed(sample.after,2)+'。按整脸与两档分辨率的综合结果，这两版中保留 '+winner+'。下方可切换同一范围，检查胡须、眉毛和整脸。';
+ const rows=[];
+ ['sensor','full_resolution'].forEach((m,i)=>keys.forEach(k=>{
+  const v=data.plates[k].summary[m];
+  rows.push([i?'4K':'原尺寸',nice(k),fixed(v.identity),fixed(v.landmark,3),fixed(v.skin,3)]);
+ }));
+ by('ranktable').append(table(['图像','版本','SFace','误差 px','肤色 ΔE76'],rows));
+ const mag=Math.max(...trial.scores.flat().map(Math.abs));
+ trial.scores.forEach((list,i)=>{
+  const bars=el('div','plotrow');bars.style.gridTemplateColumns='repeat('+list.length+',1fr)';
+  const name=i?'4K':'原尺寸';
+  by('plot').append(el('span','mini',name+' · '+nice(keys[1])+' 误差更低 '+trial.wins[i]+' / '+choice.count+' 次'));
+  list.forEach((v,j)=>{
+   const span=el('span'),bar=el('i',v>0?'pos':'');
+   bar.style.height=(49*Math.abs(v)/mag)+'%';span.title=name+' · '+(j+1)+' / '+fixed(v,7);
+   span.append(bar);bars.append(span)
+  });by('plot').append(bars);
+ });
+ const ruler=el('div','plotrow');
+ trial.scores[0].forEach((_,j)=>ruler.append(el('output','',String(j+1))));
+ ruler.style.gridTemplateColumns='repeat('+trial.scores[0].length+',1fr)';
+ by('plot').append(ruler);
+ by('resultText').textContent='绿柱向下表示误差减小，橙柱向上表示误差增加。两档成对差值的中位数分别为 '+trial.medians.map(x=>fixed(x,7)).join(' 和 ')+'。等权合并为 '+fixed(trial.change,8)+'，容差 '+fixed(choice.margin,5)+'。两版差距很小，不能据此断言肉眼一定可分辨。';
+ by('archive').append(...keys.flatMap(k=>[link(data.plates[k].scene,nice(k)+' · Blender'),link(data.plates[k].report,nice(k)+' · 4K 指标')]),link(data.choice,'逐次复测记录'));
+}
+function readings(s,labels,heading){
+ const box=el('div','box'), rows=labels.map(([k,text])=>{
+  const r=s[k];
+  return [text,fixed(r.before),fixed(r.after),el('span',r.fraction>0?'caution':r.fraction<0?'good':'',diff(r.fraction))];
+ });
+ box.append(el('h3','',heading),table(['误差','改动前','改动后','变化'],rows));return box;
+}
+function show(user){
+ const it=data.items.find(i=>i.id===cfg.item);
+ const opts={...frames};it.lights.forEach((l,i)=>opts['light'+i]='换光 '+(i+1));
+ if(!Object.hasOwn(opts,cfg.pass))cfg.pass='large';
+ by('tabs').replaceChildren(...data.items.map(x=>{
+  const v=btn(x.title,()=>{cfg.item=x.id;show(true)},x.id===it.id);
+  v.prepend(el('span','number',nice(x.id)));return v;
+ }));
+ buttons('frames',opts,cfg.pass,k=>{cfg.pass=k;show(true)});
+ const light=cfg.pass.startsWith('light'), series=light?it.lights[Number(cfg.pass.slice(5))]:it.series[cfg.pass];
+ const left=cfg.side==='photo';
+ by('source').value=cfg.side;
+ by('trial').textContent=nice(it.parent)+' → '+nice(it.id)+'　'+it.title;
+ by('status').className=it.accepted?'good':'caution';
+ by('status').textContent=it.accepted?'本轮通过 · 保留为候选':'本轮未采用';
+ const a=left?'原照':nice(it.parent),b=nice(it.id);
+ by('nameA').textContent=a;by('nameB').textContent=b;
+ by('under').replaceChildren(crop(series.frames[1],series.size,series.rect,data.source_size,b));
+ by('over').replaceChildren(crop(left?data.photo:series.frames[0],left?data.source_size:series.size,series.rect,data.source_size,a));
+ const meta=series.size.join(' × ')+(series.samples?' · '+series.samples+' spp · '+series.device:'')+' · '+(cfg.pass==='native'?'完整画面中的同一区域':'同一相机范围内的局部渲染');
+ by('pairMeta').textContent=meta+'。拖动分界线，或聚焦滑杆后用方向键微调。';
+ if(light){
+  const stats=el('div','box'),dims=el('div','box');
+  stats.append(el('h3','','主灯位置（米）'),el('p','mono',series.light.Softbox.map(x=>fixed(x,2)).join('　')));
+  dims.append(el('h3','','改动对同一照明的影响'),el('p','','局部平均变化 '+fixed(series.delta,3)+'　纹理强度比 '+fixed(series.contrast,3)));
+  by('measure').replaceChildren(stats,dims);
+  by('note').textContent='换灯仅用于确认材质在不同照明下的表现。原照和换灯渲染的光线不同。切换左图仅改变显示，不影响统计。';
+ }else{
+  by('measure').replaceChildren(readings(series.scores.held,data.labels[it.area],'留出区域'),readings(series.scores.fit,data.labels[it.area],'拟合区域'));
+  by('note').textContent='各项误差越小越好。表格始终比较两个版本对同一张照片的误差。4K 局部渲染缩回原照尺度后测量，色差采用 ΔE76。留出区域是同张照片上未用于这一轮局部拟合的像素，不能视为独立拍摄验证。';
+ }
+ const file=data.controls[it.id];
+ by('scene').replaceChildren(link(file.scene,'打开 '+nice(it.id)+' 场景'),link(file.image,'完整渲染'),link(file.report,'整脸指标'),link(file.changes,'调整记录'),link(it.decision,'局部测量'));
+ if(series.series)by('scene').append(link(series.series,'曝光记录'));
+ if(user)where('cases/'+cfg.item+'/'+cfg.pass+'/'+cfg.side);
+}
+function slide(n){by('slider').value=String(Math.min(100,Math.max(0,n)));by('inspect').style.setProperty('--reveal',by('slider').value+'%')}
+by('slider').oninput=e=>slide(e.target.value);
+by('source').onchange=e=>{cfg.side=e.target.value;show(true)};
+const pane=by('inspect');
+function locate(e){const r=pane.getBoundingClientRect();slide((e.clientX-r.left)*100/r.width)}
+pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);locate(e)};
+pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))locate(e)};
+trio(false);rank();show(false);
+if(['compare','cases','rank'].includes(initial[0]))requestAnimationFrame(()=>by(initial[0]).scrollIntoView());
+</script></body></html>

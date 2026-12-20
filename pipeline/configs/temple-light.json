@@ -1,0 +1,15 @@
+{
+ "height_mm":[40,94],"distance_mm":[-56,12],"sign":-1,
+ "centre_mm":63.0,"sigma_mm":[3.9,2.95],"rise_width":10.2,
+ "locations_mm":[-2.2,-12.3,-25.0,-39.0],"span_mm":[6.8,8.2,8.6,9.6],
+ "amplitude":0.454,"power":0.46,"shift":[0.278,0.233,0.385],
+ "thin_mm":[0.025,0.045],"max_shift_mm":0.675,
+ "width_mm":[0.0076,0.0585],
+ "seed":213109,"samples":106,"confirm_samples":247,
+ "options":["leading radius","mid radius","taper radius","rear radius","lateral tip","comb tilt","depth","thin coarse shafts"],
+ "chart_size":1944,"spp":77,"angle_seed":411297,
+ "angular":{"size":2272,"seed":674123,"samples":105,"loss":0.89,"limit":0.004,"coefficient":0.62},
+ "evidence":[1.0,0.76,0.47],"brightness_weight":0.72,"detail_weight":0.34,
+ "smoothing":2.26,"trial_mix":[0.55,0.79,1.0],"penalty":0.068,
+ "normalizer":[0.014,0.009,0.011],"tip_floor":0.05
+}

@@ -1,0 +1,10 @@
+{
+  "area_px":[115,153,115,-6], "eye_margin":11, "brow_margin":4,
+  "centre":[0,67],"radii":[86,62],"feather":0.34,
+  "filter":[1.54,13.8],"noise":0.00146,"fraction":0.82,"limit":0.0184,
+  "minimum":1900,"samples":232,"seed":798601,
+  "steps":[0.0,0.54,0.93,1.18], "block":13,
+  "repeat":{ "seed":217081, "samples":258 },
+  "gate":{"error":0.988,"ab":1.009,"lum":1.017,"bare":0.994,
+      "contrast":[0.915,1.067],"drift":0.19,"dino":1.009,"aligned":0.005,"delta_e":0.088}
+}

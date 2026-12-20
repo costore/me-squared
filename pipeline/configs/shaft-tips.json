@@ -1,0 +1,7 @@
+{
+ "ends":{"begin":32.0,"rise":16.0,"diameter":0.57,"span":0.28,"fair":0.90},
+ "measurement":{"samples":115,"seed":110173},
+ "screen":{"samples":147,"seed":110531},
+ "verification":{"samples":226,"seed":113531},
+ "large":{"seed":113953,"samples":112,"edge":4096}
+}

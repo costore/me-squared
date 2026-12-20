@@ -1,0 +1,10 @@
+{
+ "clearance_mm":[1.6,3.85],"globe_radius_mm":21.5,"lid_smoothing":4,
+ "tissue_ratio":[0.56,1.72],"tissue_radius_mm":0.67,
+ "recede_widths_mm":[2.8,2.0,3.5,1.5],"recede_target_mm":0.585,"recede_limit_mm":0.61,
+ "correction_bound_mm":1.02,"area_ratio":[0.25,3.45],"blend_checks":[1.0,0.5,0.0],
+ "lash_limit_mm":0.72,"point_tolerance_mm":0.00016,"version":"neutral-1",
+ "seed":124002,"size":2048,"samples":52,
+ "views":["front","bare_face","right45"],"paired":["bare_face","eye"],
+ "max_mae":0.0015,"max_patch_mean":0.028,"block":32,"limit_clearance_mm":0.106,"eye_size":2048,"eye_samples":64
+}

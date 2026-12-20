@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; script-src 'unsafe-inline'">
+<title>对焦与光线 · 静态肖像试拍</title>
+<style>
+:root{color-scheme:dark;--ink:#f1e9dd;--note:#b6b6b2;--rule:#3b4140;--light:#edb77e;--cyan:#96d0c2;--angle:#c1dae4;--panel:#202523}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(14px,3.6vw,58px);max-width:1630px;background:#151918;color:var(--ink);font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+header,section,figure,p,h1,h2,h3{margin:0}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{border:1px solid var(--rule);padding:.42em .94em;background:transparent;border-radius:4px}
+button[aria-pressed=true]{background:var(--ink);color:#171919;border-color:var(--ink)}
+button:hover,button:focus-visible,a:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+a{color:var(--cyan);border-bottom:1px solid #66887e}
+a:hover{color:var(--ink)}
+small,.sub,p,figcaption{color:var(--note)}
+header{border-top:1px solid #a39683;padding:12px 0 22px}
+.top,.bar,.links,.nav,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}
+.top,.bar,figcaption{justify-content:space-between}
+.top,.tag{color:var(--light);font-size:12px;letter-spacing:.15em}
+h1{font-size:clamp(28px,3.2vw,47px);font-weight:480;margin:20px 0 3px;line-height:1.28}
+h1 span{font-weight:300;color:var(--note);font-size:.57em}
+h2{font-size:19px;font-weight:520;letter-spacing:.035em;margin-bottom:10px}
+header p{max-width:65em}
+header .nav{margin-top:18px}
+.nav{gap:.5em}
+.bar{border-top:1px solid var(--rule);padding:16px 0}
+.filter{border-radius:2em;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(280px,.76fr);gap:18px;align-items:start}
+.grid>*{min-width:0}
+.clip{overflow:hidden;position:relative;background:#262d2a}
+.clip img{position:absolute;max-width:none;display:block;user-select:none}
+figcaption{padding:10px 0 6px;line-height:1.4;font-size:13px}
+figcaption b{color:var(--ink);font-size:16px;font-weight:500}
+aside{padding:0 0 0 12px}
+#lens{font-size:24px;font-weight:400;letter-spacing:.01em;margin:4px 0}
+#print{color:var(--angle);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:.43em .12em;white-space:nowrap;border-bottom:1px solid var(--rule)}
+th{font-size:12px;font-weight:400;color:var(--note)}
+td:first-child,th:first-child{text-align:left;color:var(--note)}
+td:last-child{color:var(--cyan)}
+#summary{font-size:14px;margin:12px 0}
+#shotMode button{font-size:13px}
+.detail{grid-template-areas:"a b c" "d d c";grid-template-rows:min-content 1fr}
+.detail aside{grid-area:c}
+.detail .method{grid-area:d}
+.method{grid-column:1/-1;background:var(--panel);padding:22px;align-self:stretch}
+.method p{font-size:14px;max-width:64em}
+.links{margin-top:14px;column-gap:1.4em}
+.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(16px,4vw,64px);margin:29px 0}
+.unit{border-top:1px solid var(--rule);padding-top:16px}
+.progress{display:grid;grid-template-columns:5.8em 1fr 4.5em;align-items:center;gap:1em;font-size:13px;padding:4px 0}
+progress{height:.55em;border:0;width:100%;accent-color:var(--light);border-radius:10em;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--rule)}
+progress::-webkit-progress-value{background:var(--light)}
+.progress span:last-child{text-align:right}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(99px,1fr));gap:10px}
+#list small{color:inherit;display:block;opacity:.87}
+#list button{padding:4px 4px 7px;font-size:13px;text-align:left;overflow:hidden;border-radius:3px}
+#list button span{display:block;margin:.3em 0 0}
+#list button img{width:100%;height:auto;display:block;aspect-ratio:4/5}
+#list .picked{border-color:var(--cyan)}
+#list h3{grid-column:1/-1;font-size:14px;font-weight:400;margin-top:8px;color:var(--note)}
+footer{margin-top:34px;color:var(--note);font-size:14px}
+@media(max-width:1100px){
+.grid{grid-template-columns:1fr 1fr;grid-template-areas:none;grid-template-rows:auto}
+.grid aside,.grid .method{grid-area:auto;padding:12px}
+.columns{gap:20px}
+}
+@media(max-width:760px){
+body{font-size:14px}
+.grid,.columns{grid-template-columns:1fr 1fr;gap:12px}
+.columns>*{grid-column:1/-1}
+.grid aside,.grid .method{grid-column:1/-1;padding:12px 0}
+.grid .method{padding:14px}
+#list{grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:8px}
+.nav button{font-size:13px;padding:.48em .79em}
+h1 span{display:block;font-size:16px;margin:6px 0 12px}
+figcaption b{font-size:14px}
+figcaption{font-size:12px}
+td,th{white-space:normal}
+.top{font-size:11px}
+}
+</style>
+<header>
+<div class="top"><span>肖像研究　／　234</span><span id="total"></span></div>
+<h1>对焦与光线 <span>近眼、远眼与镜片反光</span></h1>
+<p>头部和视线固定。相机在两侧移动，焦平面跟随靠近镜头的虹膜。这里只比较棚拍方案。原照的视角和光线不同，侧面的外形仍是单张正面照推断的结果。</p>
+<nav class="nav" aria-label="入选机位" id="chosen"></nav>
+</header>
+<div class="bar">
+<nav class="nav" aria-label="画面区域" id="regions"></nav>
+<div class="nav" id="shotMode"><button id="pilot">试拍</button><button id="large">4K 复拍</button></div>
+</div>
+<main class="grid">
+<figure>
+<div class="clip"><img id="base" alt="用于比较的先前试拍"></div>
+<figcaption><b id="a"></b><span id="oldshot"></span></figcaption>
+</figure>
+<figure>
+<div class="clip"><img id="current" alt="当前机位"></div>
+<figcaption><b id="b"></b><span id="newshot"></span></figcaption>
+</figure>
+<aside>
+<div class="tag" id="target"></div>
+<div id="lens"></div>
+<p id="summary"></p>
+<table id="scores"><thead><tr><th>图像测量</th><th>左图</th><th>右图</th></tr></thead><tbody></tbody></table>
+<div id="print"></div>
+</aside>
+<section class="method">
+<h2 id="title">拍摄记录</h2>
+<p id="caption"></p>
+<div class="links" id="files"></div>
+</section>
+</main>
+<div class="columns">
+<section class="unit"><h2>误差分项</h2>
+<div id="bars"></div>
+<p>条长表示该项加权后计入综合误差的值。标准固定，数值越低越好。目标是让两个眼睛可读、镜片不过曝，给头顶和耳侧留出空间。该指标只在这组试拍内使用。</p>
+</section>
+<section class="unit"><h2>现场灯光</h2><table id="lights">
+<thead><tr><th>灯面</th><th>尺寸 cm</th><th>左图 W</th><th>右图 W</th></tr></thead><tbody></tbody>
+</table>
+<p id="why" style="margin-top:14px"></p>
+<p style="margin-top:14px">亮度换算为 0 至 255 的显示码值。远眼弥散圈由薄透镜公式估算，按长边 4096 像素表示。高光强度取近眼虹膜内的第 99.5 百分位亮度与中位数之差。身份余弦是同一批小幅扰动下与原照对比的中位数。</p>
+</section>
+</div>
+<section class="unit"><h2>逐轮试拍</h2>
+<p>点选任一画幅查看该次测量。青色边框表示最终选择。每轮保留对应的渲染、Blender 场景、测量和设置。</p>
+<nav id="list" aria-label="全部试拍"></nav>
+</section>
+<footer class="unit">
+<p>这是用第 234 版几何与材质制作的独立摄影实验。只有一张正面原照。此处的镜头、景深、灯光和背景都由棚拍方案指定。试拍长边 1000 像素，完整复拍长边 4096 像素。不同机位的照片无法用来独立证明未见的脸部形状。</p>
+<div class="links" id="foot"></div>
+</footer>
+<script>
+'use strict';
+const d=__READINGS__;
+const el=id=>document.getElementById(id),txt=(id,t)=>{el(id).textContent=t};
+const fmt=(x,p=1)=>Number(x).toFixed(p),pct=x=>fmt(100*x,2)+'%';
+const views={all:'整张',near:'近眼',far:'远眼',head:'发际线',lips:'嘴唇'};
+const names={right:'右眼在前',left:'左眼在前',bare:'摘镜'};
+const captions={Window:'主光',Bounce:'补光',Edge:'轮廓光',Card:'眼神光'};
+const termNames={identity:'身份余弦',exposure:'皮肤亮度',contrast:'皮肤反差',cheek:'双颊亮度差',glare:'短发反光',iris:'虹膜亮度',catchlight:'眼神光',clip:'高光溢出',blur:'远眼清晰度',crowding:'构图留白'};
+function button(parent,text,attrs,action){
+ const b=document.createElement('button');
+ Object.assign(b.dataset,attrs);b.type='button';b.textContent=text;b.onclick=action;
+ el(parent).appendChild(b);return b;
+}
+const keySet=Object.values(d.selected);
+const available=Object.keys(d.full);
+const first=d.selected.right;
+function role(k){return Object.keys(names).find(x=>d.selected[x]===k)}
+function frame(k){return d.shots[k].trial.glasses?'戴镜':'摘镜'}
+function direction(t){return (t.near==='L'?'左':'右')+'眼在前'}
+function label(k){const t=d.shots[k].trial;return t.azimuth+'° · '+frame(k)}
+function route(){
+ const [a,b,c]=location.hash.slice(1).split('/');
+ const k=Object.hasOwn(d.shots,a)?a:first;
+ const v=Object.hasOwn(views,b)?b:'all';
+ return [k,v,available.includes(k)&&c!=='pilot'];
+}
+function go(k,v,mode){location.hash=[k,v,mode].filter(Boolean).join('/');show()}
+function links(id,items){
+ el(id).replaceChildren();
+ for(const [text,item] of items){
+   if(!item)continue;
+   const a=document.createElement('a');a.href=item.file;a.textContent=text;
+   a.target='_blank';a.rel='noopener';a.title=item.sha256;el(id).appendChild(a)
+ }
+}
+function select(n,yes){n.setAttribute('aria-pressed',String(yes))}
+function row(cells){
+ const r=document.createElement('tr');
+ for(const text of cells){const item=document.createElement('td');item.textContent=text;r.appendChild(item)}
+ return r;
+}
+function crop(id,f,v){
+ const [x,y,u,r]=f.crop[v],i=el(id);
+ const src=f.files.photo.file;
+ if(i.getAttribute('src')!==src)i.setAttribute('src',src);
+ i.style.width=(100/(u-x))+'%';i.style.height=(100/(r-y))+'%';
+ i.style.left=(-(100*x)/(u-x))+'%';i.style.top=(-(100*y)/(r-y))+'%';
+ i.parentElement.style.aspectRatio=String(.8*(u-x)/(r-y));
+}
+function gauges(z){
+ el('bars').replaceChildren();
+ const high=Math.max(.155,...Object.values(z.terms));
+ for(const [key,val] of Object.entries(z.terms)){
+   const line=document.createElement('div');line.className='progress';
+   const left=document.createElement('span'),right=document.createElement('span');
+   left.textContent=termNames[key];right.textContent=fmt(val,4);
+   const meter=document.createElement('progress');meter.max=high;meter.value=val;meter.setAttribute('aria-label',left.textContent);
+   line.append(left,meter,right);el('bars').appendChild(line)
+ }
+}
+function numbers(a,b){
+ const tbody=el('scores').querySelector('tbody');tbody.replaceChildren();
+ const two=[a,b],obs=two.map(x=>x.reading);
+ for(const [name,read] of [
+   ['综合误差',x=>fmt(x.cost,4)],
+   ['身份余弦',x=>fmt(x.reading.identity,4)],
+   ['皮肤中值',x=>fmt(x.reading.face_median)],
+   ['双颊亮度差',x=>fmt(x.reading.cheek_range)],
+   ['短发亮部',x=>fmt(x.reading.hair_glare)],
+   ['虹膜中值',x=>fmt(x.reading.parts[x.reading.near].median)],
+   ['眼神光强度',x=>fmt(x.reading.parts[x.reading.near].spark)],
+   ['皮肤过曝',x=>pct(x.reading.skin_burn)],
+   ['最小留白',x=>pct(x.reading.edge)],
+   ['远眼弥散圈',x=>fmt(x.reading.far_blur,2)+' px']
+ ])tbody.appendChild(row([name,...two.map(read)]));
+ const lamps=el('lights').querySelector('tbody');lamps.replaceChildren();
+ for(const l of b.trial.lights){
+   const old=a.trial.lights.find(x=>x.name===l.name);
+   lamps.appendChild(row([captions[l.name],l.size.map(x=>fmt(x*100,1)).join(' × '),fmt(old.w,2),fmt(l.w,2)]))
+ }
+}
+function show(){
+ const [k,v,big]=route(),shot=d.shots[k],t=shot.trial;
+ const root=k.split('_')[0];
+ const refer=shot.previous||((!role(k)&&!shot.round)?d.selected[t.glasses?(t.near==='R'?'right':'left'):'bare']:k);
+ const a=d.shots[refer],z=big?{...shot,...d.full[k]}:shot;
+ const files=z.files;
+ for(const b of el('regions').children)select(b,b.dataset.view===v);
+ for(const b of el('chosen').children)select(b,d.selected[b.dataset.role]===k);
+ for(const b of el('list').querySelectorAll('button'))select(b,b.dataset.id===k);
+ el('shotMode').hidden=!available.includes(k);
+ el('shotMode').style.display=available.includes(k)?'flex':'none';
+ select(el('pilot'),!big);select(el('large'),big);
+ document.querySelector('main').classList.toggle('detail',v!=='all');
+ crop('base',a,v);crop('current',z,v);
+ txt('a',shot.previous?'上一轮采用的设置':(k===refer?'初始试拍':'同组入选机位'));
+ txt('b',big?'4K 复拍':(role(k)?'入选试拍':'本次试拍'));
+ txt('oldshot',a.key+' · '+label(a.key));txt('newshot',k+' · '+label(k));
+ txt('target',direction(t)+'　／　'+frame(k)+'　／　'+(shot.round?'第 '+shot.round+' 轮':'初始机位'));
+ txt('lens',t.lens+' mm　ƒ/'+fmt(t.aperture,2));
+ txt('summary','实际对焦距离 '+fmt(shot.camera.distance_m*1000,1)+' mm，俯角 '+fmt(t.elevation)+'°。与原照完成 '+z.reading.paired.length+' 组成对特征比较。');
+ numbers(a,z);gauges(z);
+ const diff=shot.previous?(a.cost-shot.cost)/a.cost:0;
+ let note=shot.previous?'相较左图，试拍综合误差'+(diff>=0?'下降':'上升')+pct(Math.abs(diff))+'。':'八个初始机位分为两侧戴镜和摘镜三组。';
+ note+=role(k)?'本组采用了这次试拍。':(shot.adopted?'这一轮采用，后续还有改善。':'这次尝试没有入选。');
+ txt('print',note);
+ const stop=d.stops[root];
+ txt('why',stop?(stop==='plateau'?'两种调整幅度都没有进一步通过筛选，已停止该组试拍。':'达到本组预设轮数。')+'只采用误差下降超过 '+d.limits.tolerance+' 且与上一轮及初始版本相比身份余弦回落不超过 0.018 的合格候选。':'每个机位独立对焦，依据实际投影的双眼位置截取左右图。');
+ txt('title',big?'完整复拍与试拍的核对':'试拍记录');
+ const hint=big?'长边 4096 像素，使用 '+z.tiles+' 个重叠区域分别渲染。近眼和远眼位置与试拍的最大偏差为 '+fmt(z.max_shift,3)+' 像素。将复拍缩回试拍尺寸，平均通道差为 '+fmt(z.pilot_error.mean_code_8,2)+' 个 8 位色阶。评分在相同尺寸重新测量。':'每张试拍 800 × 1000 像素，Cycles 28 次采样。左右图取相同类型的局部。机位或取景可能不同，两边均显示原始渲染，未作几何变形。';
+ txt('caption',hint);
+ links('files',[['本次 Blender 文件',files.blend],['本次完整渲染',files.photo],['左图',a.files.photo],['测量记录',files.readings],['参数变化',shot.files.changes],['相机设置',files.settings],['分块检查',files.shot],['原照',d.original]]);
+ Object.assign(document.body.dataset,{key:k,region:v});
+}
+for(const [roleName,k] of Object.entries(d.selected)){
+ button('chosen',names[roleName]+'　'+d.shots[k].trial.azimuth+'°',{role:roleName},()=>go(k,route()[1]));
+}
+for(const [v,label] of Object.entries(views)){
+ const b=button('regions',label,{view:v},()=>{const [k,_,full]=route();go(k,v,full?'full':'pilot')});b.className='filter';
+}
+for(const r of d.rounds){
+ const h=document.createElement('h3');h.textContent=r.level?'第 '+r.level+' 轮':'初始机位';el('list').appendChild(h);
+ for(const key of r.trials){
+   const f=d.shots[key],b=button('list','',{id:key},()=>go(key,route()[1]));
+   if(keySet.includes(key))b.className='picked';
+   const img=document.createElement('img');img.src=f.files.photo.file;img.alt=label(key);
+   const name=document.createElement('span');name.textContent=key;
+   const rating=document.createElement('small');rating.textContent=fmt(f.cost,4)+(keySet.includes(key)?'　选用':'');
+   b.append(img,name,rating)
+ }
+}
+el('pilot').onclick=()=>go(...route().slice(0,2),'pilot');
+el('large').onclick=()=>go(...route().slice(0,2),'full');
+txt('total',Object.keys(d.shots).length+' 张试拍　／　'+available.length+' 张 4K 复拍');
+links('foot',[['试拍前的 Blender 模型',d.source],['逐轮选择记录',d.ledger],['相机与布光',d.config],['筛选条件',d.plan]]);
+window.addEventListener('hashchange',show);show();
+</script>
+</html>

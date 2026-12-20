@@ -1,0 +1,5 @@
+{
+  "interval_px":0.30,"preserve_px":1.76,"crossfade_px":5.12,
+  "max_jump":0.0002,"required_response":0.64,
+  "seed":970427,"samples":281,"weights":[0.80,1.0]
+}

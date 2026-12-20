@@ -1,0 +1,7 @@
+{
+  "input":"canthal_transfer",
+  "window":10, "minimum_pairs":11, "significant_gain":0.0011,"equivalent":0.00073,
+  "weight":{"identity":0.31,"shared":0.17,"landmark":0.122,"skin":0.071,"dino":0.214,"ratio":0.057,"lip":0.023,"eye":0.033},
+  "unit":{"identity":1.0,"shared":1.0,"landmark":24.0,"skin":20.0,"dino":0.63,"ratio":0.32,"lip":20.0,"eye":24.0},
+  "maximum_regression":{"identity":0.011,"shared":0.014,"landmark":0.54,"skin":0.47,"dino":0.0043,"ratio":0.016,"lip":0.26,"eye":0.42}
+}

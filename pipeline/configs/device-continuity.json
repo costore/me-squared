@@ -1,0 +1,8 @@
+{
+ "radius":4,
+ "native":{"height":1080,"min_step":320,"border":10,"patch":65,"symmetry_px":3.0,"sigma":1.56},
+ "central_width":0.59,"max_channel_steps":1.35,"max_chroma_steps":0.65,
+ "poses":["front","portrait","left45","right45","left90","right90","back","clay","wireframe","face","bare_face","skin","bare_front","reference","eye","matched","glasses","bare"],
+ "additional_labs":["daylight","temporal-rays","iris-flash","frontal-optics","diffusion","editorial","optical-kit","incident-aim","sky-fit"],
+ "exclude":["comparison","overlay","residual","mask","error","delta","calibration","lut","map","coverage"]
+}

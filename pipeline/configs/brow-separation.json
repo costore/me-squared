@@ -1,0 +1,10 @@
+{
+  "atlas":4096,"gradient":0.78,"spread":3.2,"pair_radius":3.7,
+  "coherence":[0.38,0.82],"upper_limit":0.109,"dark":[0.012,0.043],
+  "halo":0.43, "dilate_px":22.0, "extinction_sigma":8.3,
+  "hair_floor":0.007,"hair_span":0.058,"valid_margin":1.1,
+  "seam_cut":4.7, "minimum_support":800,
+  "rows":[0.0,0.43,0.76,0.97],"samples":158,"seed":68147,
+  "max_captured":1.014,"max_brow_change":0.20,"local_feature":1.017,
+  "min_residual":0.92,"max_detail_drop":0.026,"dino":1.009,"aligned":0.0055
+}

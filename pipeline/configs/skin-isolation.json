@@ -1,0 +1,17 @@
+{
+ "samples":121,"seed":109253,"optics":"05 • Spectacles","offsets":[31,227,35,72],
+ "tests":[
+    {"name":"fitted"},
+    {"name":"bare","bare":true},
+    {"name":"no_brows","brows":false},
+    {"name":"uncovered","bare":true,"brows":false},
+    {"name":"no_pores","bare":true,"brows":false,"pores":false},
+    {"name":"no_height","bare":true,"brows":false,"height":false},
+    {"name":"no_micro","bare":true,"brows":false,"micro":false},
+    {"name":"no_baked_normal","bare":true,"brows":false,"tangent":false},
+    {"name":"smooth_control","bare":true,"brows":false,"height":false,"tangent":false,"micro":false,"pores":false},
+    {"name":"neutral_tint","bare":true,"brows":false,"body":false},
+    {"name":"neutral_gloss","bare":true,"brows":false,"coat":false,"specular":false},
+    {"name":"diffuse_map","bare":true,"brows":false,"emission":true}
+ ]
+}

@@ -1,0 +1,107 @@
+{
+  "source": "checkpoints/rehearsal/endpiece/scored/checkpoints/feedback/p237_caps",
+  "reference": "reports/studies/mount/p234_canthus",
+  "version": "p234_canthus",
+  "donor": "p237_caps",
+  "group": "05 • Spectacles",
+  "case": {
+    "mm": 61,
+    "origin": [
+      0.183,
+      -0.325,
+      0.165
+    ],
+    "aim": [
+      0,
+      -0.055,
+      0.027
+    ],
+    "sensor": 36,
+    "width": 2048,
+    "height": 1440,
+    "spp": 92,
+    "ambient": 0.31,
+    "tint": [
+      0.217,
+      0.221,
+      0.229
+    ],
+    "lights": [
+      [
+        "Softbox",
+        [
+          -0.17,
+          -0.36,
+          0.42
+        ],
+        0.38,
+        0.51,
+        8.1,
+        [
+          1,
+          0.92,
+          0.8
+        ]
+      ],
+      [
+        "Left trim",
+        [
+          0.2,
+          0.25,
+          0.36
+        ],
+        0.078,
+        0.46,
+        5.7,
+        [
+          0.695,
+          0.815,
+          1
+        ]
+      ],
+      [
+        "Front strip",
+        [
+          0.31,
+          -0.29,
+          0.17
+        ],
+        0.085,
+        0.33,
+        1.55,
+        [
+          1,
+          0.91,
+          0.873
+        ]
+      ],
+      [
+        "Edge",
+        [
+          -0.285,
+          0.285,
+          0.255
+        ],
+        0.043,
+        0.22,
+        1.75,
+        [
+          0.79,
+          0.91,
+          1
+        ]
+      ]
+    ],
+    "table_rgb": [
+      0.196,
+      0.217,
+      0.251
+    ]
+  },
+  "pair": {
+    "width": 1170,
+    "height": 1560,
+    "spp": 48,
+    "seed": 87102
+  }
+}

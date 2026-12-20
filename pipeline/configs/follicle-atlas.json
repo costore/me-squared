@@ -1,0 +1,11 @@
+{
+ "bounds":[0.225,0.695,0.520,0.738],
+ "resolution":[8192,1536],
+ "min_radius_mm":0.014,
+ "core_ratio":1.23,
+ "max_aspect":1.8,
+ "rim_ratio":1.49,
+ "pigment_ratio":2.05,
+ "hydration_ratio":3.7,
+ "diameter_window":0.42
+}

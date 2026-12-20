@@ -1,0 +1,20 @@
+{
+  "position_mm": [[0,596,72],[-5,586,65],[4,610,70],[0,616,53]],
+  "power_w":[0.023,0.031,0.044],
+  "size_m":[0.12,0.154],
+  "focus_m":[0.0,0.064,0.046],
+  "spread_degrees":6.5,
+  "nape":{"shape":"ELLIPSE","position":[0.0,0.447,-0.016],"focus":[0.0,0.045,-0.074],
+          "size":[0.218,0.244],"spread":0.14835298641951802,"watts":0.010,"color":[1.0,0.969,0.921]},
+  "linear_rgb":[1.0,0.969,0.921],
+  "pilot":{"samples":24,"height":948,"seed":691735},
+  "refine":{"samples":31,"height":1024,"seed":749381},
+  "proof":{"samples":36,"height":1180,"seed":291354},
+  "metric":{"level":49.0,"detail":3.2,"acceptable":[27,78],"floor":16,"dark":0.08,
+            "improvement":0.13,"contrast":0.49,"shoulder":146.0,
+            "neck":{"range":[30.0,80.0],"target":44.0,"max_slope":23.0}},
+  "checks":{"front":[1.9,13.0],"bare_front":[1.9,13.0],"eye":[1.45,11.0],
+     "left45":[3.5,22.0],"right45":[3.5,22.0],"left90":[7.7,44.0],"right90":[7.7,44.0]},
+  "reflections":{"corners":0.068,"glare":0.003,"edges":0.0045},
+  "retry_cpu":true
+}

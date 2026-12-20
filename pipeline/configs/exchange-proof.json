@@ -1,0 +1,7 @@
+{
+ "shots":{"reference":1408,"front":1280,"eye":1000},
+ "threads":11,
+ "samples":29,
+ "seed":173683,
+ "roles":["imported","native"]
+}

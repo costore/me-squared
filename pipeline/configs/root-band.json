@@ -1,0 +1,10 @@
+{
+ "measurement":{"samples":121,"seed":310173},
+ "screen":{"samples":133,"seed":310531},
+ "print_screen":{"seed":311139,"samples":68,"edge":4096},
+ "verification":{"samples":231,"seed":313531},
+ "large":{"seed":313953,"samples":117,"edge":4096},
+ "contrast":{"sigma":[1.1,6.5],"clamp":0.052,"upper":2.60,
+             "probes":[[0,0],[1.0,0.48],[1.0,0.98],[1.0,1.54],[1.0,2.36],[0.92,1.36]],
+             "weight":0.54,"amplitude_penalty":0.94,"frequency_goal":0.94}
+}

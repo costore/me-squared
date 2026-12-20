@@ -1,0 +1,18 @@
+{
+  "reference":"p234_canthus",
+  "sclera_radius_limit":[14.0,16.6],
+  "profiles":{
+    "control":null,
+    "shallow":[0.24,0.14,0.48,0.72],
+    "narrow":[0.35,0.062,0.26,0.51],
+    "diffuse":[0.46,0.042,0.26,0.43],
+    "lipid":[0.41,0.023,0.16,0.33]
+  },
+  "recipe":["edge width in mm","minimum pigment reflectance factor","minimum coat factor","minimum shallow scatter factor"],
+  "pilot":{"width":2432,"samples":70,"crop":[817,592,1620,1058],"seed":385842},
+  "held":{"width":4096,"samples":126,"crop":[1324,978,2740,1760],"seed":625881},
+  "safety":{"min_curve_drop":0.30,"min_peak_drop":0.19,"max_spike_grow":1.8,"max_outside":5.5,
+            "max_inside":3.5,"detail":0.93,"max_black_change":0.039,"max_iris_mae":3.8,
+            "max_shift":1.75,"max_glint_delta":0.026},
+  "confirm":2
+}

@@ -1,0 +1,7 @@
+{
+ "recipes":[[0.0,0.0],[0.0,0.8],[0.0,1.0]],
+ "measurement":{"samples":112,"seed":210173},
+ "screen":{"samples":148,"seed":210531},
+ "verification":{"samples":229,"seed":213531},
+ "large":{"seed":213953,"samples":115,"edge":4096}
+}

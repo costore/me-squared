@@ -1,0 +1,11 @@
+{
+  "subject":"p234_canthus",
+  "source":"soft", "count":56,
+  "minimum_weight":0.00001,
+  "base_intensity":0.90,
+  "resolution":[256,512],
+  "probe":{"size":768,"spp":74,"noise":0.0,"seed":551984},
+  "validation":{"size":768,"spp":158,"noise":0.0,"seed":47718},
+  "minimum_sensor":0.048, "limit_relative":0.025, "limit_p95":0.061,
+  "order":"strongest known lobes then angular gaps"
+}

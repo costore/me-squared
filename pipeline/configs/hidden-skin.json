@@ -1,0 +1,5 @@
+{
+ "visibility": 0.21, "inset_texels": 2.2, "ramp_texels": 13.1, "distance": 0.172, "regained": 0.58,
+ "min_texels": 17600, "min_screen": 2860, "radius_px": 37.0, "halo": 0.0082,
+ "samples": 106, "seed": 248477, "strength": [[0.34,0.87,0.16],[0.64,1.12,0.32],[0.89,1.36,0.45],[0.81,1.56,0.56]]
+}

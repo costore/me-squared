@@ -1,0 +1,5 @@
+{
+  "seed":914735,"samples":188,"margin":22,
+  "conditions":["original","optics","rim","bridge","support","no_rim_shadow","no_optics_shadow","unobstructed"],
+  "support_width":24.0,"bright_cut":0.055
+}

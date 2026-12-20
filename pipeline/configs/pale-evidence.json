@@ -1,0 +1,7 @@
+{
+ "noise":0.0017,"soft":0.012,"threshold":0.018,"reference":0.011,
+ "gains":[0,0.43,0.61,0.85,1.08,1.39,1.72,2.28,3.18],
+ "screen":{"seed":685101,"samples":149},
+ "verification":{"seed":686201,"samples":265},
+ "large":{"seed":686301,"samples":159,"edge":4096}
+}

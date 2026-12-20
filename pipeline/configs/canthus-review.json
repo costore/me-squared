@@ -1,0 +1,8 @@
+{
+ "archive":"checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints",
+ "experiments":[
+    ["p226_occlusion","p233_fornix","fornix","同时保留下唇胡须修正"],
+    ["p220_vestibule","p234_canthus","canthal_transfer","只调整眼角"]
+ ],
+ "views":["原照机位 · 摘镜","原照机位 · 戴镜","棚拍正面 · 摘镜","棚拍正面 · 戴镜","眼部特写 · 摘镜"]
+}

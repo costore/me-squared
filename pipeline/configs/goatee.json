@@ -1,0 +1,18 @@
+{
+  "roll":[-0.594,-0.429,-0.286,-0.149,-0.064,0,0.064,0.149,0.286,0.429,0.594],
+  "projected_length":[0.59,0.73,0.87,1.0,1.12],
+  "gate":{"fit":0.989,"held":0.996,"patch":1.009,"chin":1.009,"detail":1.013,
+          "tone":1.013,"shade":1.04,"direction":1.017,"texture":1.035},
+  "response":{"max_taper":0.39,"max_thickness":0.12,"light":0.80,"weak":0.055},
+  "support":0.07,"direction_factor":15.0,
+  "max_mm":1.05,"position_floor_mm":0.05,
+  "preview_samples":79,"preview_seed":196380,
+  "confirm_samples":212,"confirm_seed":197253,
+  "variants":[
+    [0,0,0,0,0],[0.72,0,0,0,0],[0.44,0.45,0,0,0],[0.8,0.81,0,0,0],[1,1,0,0,0],
+    [1,1,0.55,0,0],[0.83,0.92,0.85,0.19,0.21],[1,1,1,0.64,0.48],
+    [0.91,0.94,0.57,1,1],[1,1,0.06,0.78,0.53]
+  ],
+  "controls":["curve_smoothing","azimuth","length","gauge","return"],
+  "zones":["patch","chin"]
+}

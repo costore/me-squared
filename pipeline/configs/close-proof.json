@@ -1,0 +1,8 @@
+{
+  "source":"p234_canthus",
+  "box_x":0.17, "box_y":0.245,
+  "pair_minimum":15,
+  "loss_sface":0.0028, "increase_landmarks":0.145,
+  "whole_error":0.2, "eye_error":0.225,
+  "whole_change":0.78,"eye_change":1.1
+}

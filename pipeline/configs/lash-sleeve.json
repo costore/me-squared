@@ -1,0 +1,15 @@
+{
+ "field":"Lid • Emergence height (mm)",
+ "parameters":["transition_mm","mix","normal_power","scattering","warm_shift"],
+ "profiles":{
+   "honey":[0.091,0.52,0.42,0.64,0.02],
+   "gossamer":[0.073,0.75,0.21,1.0,0.0],
+   "light":[0.093,0.63,0.39,0.0,0.015],
+   "clear":[0.123,0.644,0.73,0.93,0.004],
+   "bark":[0.135,0.53,0.29,0.41,0.03],
+   "thick":[0.168,0.731,0.51,0.68,0.023],
+   "short":[0.057,0.71,0.71,0.51,0.02]
+ },
+ "limits":{"peak":[0.28,0.938],"late":[0.26,1.025],"offset":[-1.5,2.85],"visible":[0.80,1.16],"end":[0.9,1.095]},
+ "confirm":2
+}

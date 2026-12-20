@@ -1,0 +1,7 @@
+{
+ "seed":892408,"exponent":13,"block":80,
+ "ratio":{"anchor":[0.59,1.31],"strip":[0.91,1.94],"lower":[0.0,0.15],"softbox":[0.28,1.16],
+ "kicker":[0.43,1.17],"wing":[0.022,0.66],"dome":[0.0,0.17],"bounce":[0.59,1.1],"lamp":[0.72,1.94]},
+ "locations":["Flag","Port","Wing"],"samples":{"iris":1310,"skin":356,"sclera":267,"well":473,"ring":679},
+ "shortlist":4,"repeats":2,"detail":0.98,"threshold":0.063
+}

@@ -1,0 +1,24 @@
+{
+  "card": {
+    "size": 36,
+    "spp": 384,
+    "seed": 730154,
+    "albedo": 0.68,
+    "normals": [[0, 0, 1], [0, -1, 0], [0.6, -0.8, 0], [-0.6, -0.8, 0], [0, -0.8, 0.6], [0, -0.8, -0.6]],
+    "max_relative": 0.035,
+    "mean_relative": 0.015
+  },
+  "pilot": {"size": 960, "seed": 654538, "spp": 28, "noise": 0.024},
+  "held": {"size": 1707, "seed": 487142, "spp": 64, "noise": 0.016},
+  "exposure_bound": [0.61, 1.60],
+  "max_color_change": 0.075,
+  "guards": {
+    "min_improvement": 0.022,
+    "max_identity_drop": 0.015,
+    "max_mp_increase": 0.42,
+    "max_eye_increase": 0.68,
+    "max_skin_increase": 0.35,
+    "max_burn": 0.01,
+    "max_shadow": 0.10
+  }
+}

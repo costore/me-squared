@@ -1,0 +1,10 @@
+{
+  "columns": ["feature","window","bare"],
+  "native_edge": 4096,
+  "check_edge": 896,
+  "check_blur": 1.7,
+  "limits": {"mean": 0.019, "p98": 0.12, "area_10_percent": 0.028},
+  "camera_epsilon": 0.000002,
+  "preview_first": ["match","profile","eye","feature","bare","skin","studio","window"],
+  "native_first": ["match","feature","eye","profile","studio","bare","window","skin"]
+}

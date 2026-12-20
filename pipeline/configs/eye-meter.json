@@ -1,0 +1,23 @@
+{
+ "anchor":"strand_08",
+ "seed":153865, "grid":53, "sum_tolerance":0.004,
+ "shots":{"eye":[804,316],"matched":[1130,192],"front":[952,192],"bare_front":[952,192]},
+ "looks":["AgX - High Contrast","AgX - Medium High Contrast","AgX - Punchy"],
+ "diffusers":[
+  [[-0.077,-0.735,-0.289],[0.204,0.088],0.777],
+  [[0.134,-0.690,-0.216],[0.171,0.099],0.714],
+  [[-0.229,-0.697,-0.149],[0.170,0.116],0.698],
+  [[0.001,-0.820,-0.075],[0.101,0.048],0.537],
+  [[-0.085,-0.666,-0.474],[0.242,0.190],0.968],
+  [[0.027,-0.599,-0.183],[0.305,0.129],0.731]
+ ],
+ "probe_gain":0.31, "max_dark":0.196, "alignment_guard":0.026, "predicted_excess":0.024,
+ "offsets":[[0.0,0.0],[1.21,-0.53],[-1.21,0.53]],
+ "rank_weights":{"aligned":0.52,"registered":0.63,"detail":0.95,"glare":1.02},
+ "panel_color":[0.96,0.988,1.0],
+ "bounds":[[0.623,1.18],[0.68,1.31],[0.61,1.39],[0.61,1.41],[0.62,1.94],[0.42,2.11],[0.70,2.35]],
+ "rough_grid":128, "refine":76, "finalists":8, "per_look":4,
+ "region_weights":{"skin":0.91,"forehead":0.33,"eyes":0.81,"periocular":0.47,"lips":0.56,"nose":0.14,
+      "cheek_left":0.195,"cheek_right":0.195,"beard":0.115,"brows":0.25,"hair":1.09},
+ "subsamples":470, "lens_gate":0.091, "sigma":{"eye":0.58,"matched":0.47,"front":0.64,"bare_front":0.64}
+}

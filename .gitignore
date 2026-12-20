@@ -1,0 +1,22 @@
+# Private inputs and reconstruction workspaces
+/private_head/
+/assets/
+/runs/
+
+# Local tools and Python caches
+/.tools/
+/.venv/
+/models/
+/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Local settings and credentials
+/.aws/
+/.codex/
+/.agents/
+.env
+.env.*
+!.env.example

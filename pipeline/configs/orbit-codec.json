@@ -1,0 +1,11 @@
+{
+    "profiles":[
+      {"name":"standard","offset":0,"tune":"","dark":false},
+      {"name":"fine","offset":-3,"tune":"grain","dark":true},
+      {"name":"film","offset":-7,"tune":"film","dark":true,"filter":"spline","chroma":-3},
+      {"name":"grain","offset":-8,"tune":"grain","dark":true,"filter":"spline","chroma":-3}
+    ],
+    "minimum_psnr":30.0,"maximum_delta_e":4.0,"minimum_gain":0.72,
+    "tie":0.00035,"sigma":1.16,"crop_width":0.96,
+    "weights":{"mean_rgb":0.004,"delta_e":0.002,"edge_error":0.076,"gain_error":0.052}
+}

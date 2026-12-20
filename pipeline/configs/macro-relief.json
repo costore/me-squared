@@ -1,0 +1,8 @@
+{
+ "width":4096,"regions":[[1916,1188,2476,1552],[1498,1442,1994,1790],[2301,1709,2797,2057]],
+ "shifts":[0,17012],"weights":[0.31,0.38,0.26,0.05],
+ "normal_budget":[0.73,1.18],"closeness":0.83,"max_loss":1.035,
+ "low_delta":0.0065,"preserve_detail":0.973,"minimum_fidelity":0.75,
+ "native_samples":170,"native_seed":107591,"gate":{"max_loss":1.009,"photo":1.019,
+    "dino":1.015,"colour":0.095,"identity":0.006,"slope":0.148}
+}

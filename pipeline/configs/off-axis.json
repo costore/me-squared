@@ -1,0 +1,6 @@
+{
+ "samples":66,"seed":174124,"percent":100,"size":1536,
+ "padding":0.091,"threshold":0.006,"recombine_tolerance":0.0015,
+ "contrast_quantile":0.955,"edge":0.077,"surround":0.086,
+ "targets":["right45","left45"]
+}

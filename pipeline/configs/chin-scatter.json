@@ -1,0 +1,10 @@
+{
+ "detector":{"sigma_px":0.66,"padding_px":2,"groups":12,"per_group":24,
+             "min_strength":0.0018,"min_mass":0.07,"threshold":0.008,
+             "regularization":0.0032,"probe":0.86,"excess":0.005},
+ "profiles":[0,0.45,0.76,1.0,1.19,1.40,1.72,2.14],
+ "probe":{"samples":103,"seed":1748571},
+ "screen":{"samples":132,"seed":1749031},
+ "verification":{"samples":221,"seed":1749385},
+ "large":{"samples":118,"edge":4096,"seed":1750385}
+}

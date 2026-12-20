@@ -1,0 +1,9 @@
+{
+ "clip":0.992,
+ "guard":{"skin":0.036,"nose":0.084,"eyes":0.146,"forehead":0.078,"periocular":0.09,
+          "clip_forehead":0.0058,"clip_skin":0.0032,"clip_nose":0.00015,
+          "identity":0.008,"mp":0.25,"fit":0.0012,"held":0.0011,"loss":0.00145},
+ "weight":{"skin":0.32,"nose":0.11,"forehead":0.09,"eyes":0.056,"periocular":0.097,
+           "clip_nose":5.2,"clip_skin":4.4,"clip_forehead":1.39,"fit":1.86,"held":2.74},
+ "required":0.004
+}

@@ -1,0 +1,11 @@
+{
+  "reference_versions":["round_08","clear_06","p28_transition","p62_furrows","p75_spatial","p94_stroma","p105_material","p111_nape","p122_labial",
+    "p126_roots","p136_guard","p144_plica","p150_malar","p156_temporal","p157_sheath","p158_vermilion",
+    "p160_rim","p165_setback","p168_field","p173_temple","p174_inset","p175_seams","p176_roots",
+    "p178_bundle","p179_penumbra","p182_standoff","p184_arc","p185_relay","p186_relamp",
+    "p188_limit","p189_separation","p190_phase","p191_glabella","p192_response","p196_swept",
+    "p200_fold","p202_glimmer","p203_coherence","p204_taper","p205_cheek","p206_axes","p207_gradient","p208_partition","p209_balance","p210_mold","p211_spacing","p212_band","p213_brush","p214_grain","p215_alloy","p216_curve",
+    "p217_chin","p218_detail","p219_sheen","p220_vestibule","p221_nested","p222_taper","p223_grade","p224_blend","p234_canthus"],
+  "surface_support":{"edge":1080, "high":0.65, "low":0.10, "views":["reference","front","left45","right45","left90","right90","back"]},
+  "review_gates":{"max_identity_drop":0.025,"max_increase_landmark_px":0.75,"max_increase_rgb_delta":0.65,"max_dino_ratio":1.08}
+}

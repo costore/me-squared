@@ -1,0 +1,13 @@
+{
+  "bounds": [1732, 1860, 2512, 2468],
+  "edge": {"a":[2133,2248],"b":[2120,2349],"reach":17.0,"width":4.0},
+  "inside":[1987,2245,2077,2317],
+  "outside":[2153,2245,2223,2317],
+  "glint":[2094,2021,2159,2094],
+  "iris":[1998,2026,2196,2097],
+  "lights":["Bounce","Eye • lower softbox","Eye • reflected strip","Eyelight • 00.001","Eyelight • 01.001","Kicker","Softbox","Strip"],
+  "meters":{"samples":52,"seed":79273},
+  "primary":{"samples":62,"seed":71483},
+  "check":{"samples":96,"seed":44317},
+  "guard":{"min_edge":0.18,"min_step":0.16,"max_other":1.25,"max_eye":2.4,"glint_ratio":[0.83,1.18]}
+}

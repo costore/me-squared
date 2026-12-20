@@ -1,0 +1,7 @@
+{
+ "centres":[39.5,52.0,64.0],"low":0.19,"max":1.09,"aim":0.865,"floor":0.006,
+ "weights":[0.28,0.29,0.32,0.11],"scale_mix":[0.59,0.32,0.09],"shoulder_mix":0.12,
+ "gains":[[0,0,0],[0.57,0.54,0.51],[0.72,0.68,0.64],[0.91,0.78,0.81],[1.09,0.895,0.96]],
+ "probe":{"size":2392,"samples":123,"seed":822655,"cameras":["right45","left45"]},
+ "confirm":{"size":3120,"samples":153,"seed":522397,"cameras":["right45","left45","right90","left90"]}
+}

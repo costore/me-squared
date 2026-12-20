@@ -1,0 +1,6 @@
+{
+  "milestones": ["frame_retest","skin_phase","response_field","swept_hair","fold_response","glimmer","lid_coherence","skin_gradient","scalp_partition","fold_balance","cheek_relief","temporal_spacing","fold_band","wire_finish","relief_guard","alloy_response",
+    "curved_trim","chin_variant","root_pigment","secondary_fibres","vestibule","nested_turn","temple_taper","temple_grade","temple_blend","canthal_transfer"],
+  "maximum": 6, "minimum_common": 11, "sensor_weight": 0.50,
+  "equivalence": 0.00073, "minimum_image_edge": 2048
+}

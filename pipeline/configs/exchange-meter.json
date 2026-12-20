@@ -1,0 +1,19 @@
+{
+  "regions": {
+    "skin": 2.4, "eye_R": 1.2, "eye_L": 1.2, "periocular": 1.2,
+    "lips": 0.6, "hair": 1.2, "brows": 0.9, "beard": 0.9, "glasses": 0.8
+  },
+  "shots": {"reference": 0.2, "front": 0.36, "eye": 0.44},
+  "combine": {"local": 0.52, "shots": 0.83, "photo": 0.15, "glint": 0.016},
+  "glint": {"roi": [0.415,0.467,0.573,0.553], "sigma": 0.0078, "fraction": 0.0023, "align": 0.026},
+  "feedback": {
+    "steps": 2, "decay": 0.62, "min_improvement": 0.00014, "min_correction": 0.014, "log_limit":0.24,
+    "terms": {
+        "hair": ["scalp • portable", 2.1], "brows": ["brows • portable", 4.6],
+        "beard": ["beard • portable", 5.2],
+        "eye_R": ["Sclera.R • glTF", 1.8], "eye_L": ["Sclera.L • glTF", 1.8]
+    }
+  },
+  "limits": {"identity_drop": 0.058, "landmark_increase": 2.4, "delta_e_increase": 2.8,
+              "mask_drop": 0.037, "mae": 0.045, "photo_increase": 0.042}
+}

@@ -1,0 +1,9 @@
+{
+ "range":{"low":[-19,-12,-8],"center_y":[-17,0,11,30],"center_z":[65,82,96],
+          "minimum_cosine":[-0.52,-0.32,-0.16,0.02,0.088]},
+ "bounds":[24,99,26],
+ "ratio":1.45, "relax_mm":0.76, "joint":0.00055, "steps":40,
+ "origin":90.0,"initial_scale":[21.0,-0.12,106.0],
+ "title":"Dermis • nasal","weight":"Dermis • weights","minimum":[0.68,0.76],
+ "target":[[10,18,-8,8],[0,10,-5,8]]
+}

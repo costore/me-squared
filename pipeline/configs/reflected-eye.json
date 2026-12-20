@@ -1,0 +1,6 @@
+{
+ "seed":133714, "samples":148,"resolution":4096, "margin":13,
+ "views":["full","anti_reflection","no_source","no_glasses","no_duct","no_lash","no_layer"],
+ "anchor":362, "region":[-24,-53,152,41],
+ "inspection_px":[30.5,-19.5], "radius_px":9.5
+}

@@ -1,0 +1,20 @@
+{
+  "modes":{
+    "classic":["spread",0.078,0.043,0.054,0.038,0.022],
+    "fine_margin":["spread",0.147,0.068,0.096,0.040,0.024],
+    "shear":["graduated",0.182,0.098,0.147,0.073,0.016],
+    "dense":["spread",0.109,0.130,0.166,0.082,0.018],
+    "line":["spread",0.193,0.027,0.166,0.118,0.007],
+    "taper":["graduated",0.140,0.046,0.129,0.107,0.012]
+  },
+  "subsamples":5,
+  "origin":[61.2,13.4],
+  "clip_delta":[-0.275,0.225],
+  "density_ratio":[0.86,1.11],
+  "opacity_linear":0.47,
+  "blur":0.72,
+  "steps":80,
+  "max_accept":3,
+  "explore":3,
+  "goal":0.915
+}

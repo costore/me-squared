@@ -1,0 +1,7 @@
+{
+ "optics":{"azimuth":[-37,0,37],"elevation":-11.0,"lens":88,"range_m":0.492,
+           "focus_mm":[0,-3,115],"size":[372,214],"f_stop":12.0,"width_mm":14.0,
+           "seed":752995,"samples":165},
+ "delivery":{"identity":0.012,"landmarks":0.33,"nose":0.018,"skin":0.02,"lips":0.043},
+ "proof":{"mean":4.2,"rim":1.35,"p99":24.0,"saturation":0.001,"response":0.0035}
+}

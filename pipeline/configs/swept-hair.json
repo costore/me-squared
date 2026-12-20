@@ -1,0 +1,8 @@
+{
+ "seed":336504,"samples":97,"confirm_samples":207,
+ "parameters":["profile compression","rearward expansion","width contribution","tone compensation"],
+ "options":[[0,0,0,0],[1,1,0,0],[1.21,1.29,0,0.28],[1.25,1.18,0.09,0.41],
+        [1.39,1.23,0.22,0.58],[1.5,1.48,0.18,0.79],[1.27,1.62,0.39,0.91],
+        [1.39,1.55,0.30,0.62],[1.61,1.86,0.12,0.67],[1.75,1.71,0.11,0.44]],
+ "step_mm":1.15
+}

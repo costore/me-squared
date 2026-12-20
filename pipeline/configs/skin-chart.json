@@ -1,0 +1,14 @@
+{
+  "version":"p234_canthus",
+  "relaxation":0.00084,
+  "iterations":62,
+  "fade_mm":5.6,
+  "stretch":[0.695,1.39],
+  "envelope":[-85,109,49,79],
+  "orientation_limit":0.02,
+  "orientation_center":[0,9,9],"curvature_mm":103.4,
+  "max_tip":0.46,
+  "min_support_mm2":10000,
+  "title":"Dermis • mm",
+  "gate":"Microrelief • Support"
+}

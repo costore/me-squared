@@ -1,0 +1,9 @@
+{
+ "guards":{"min_identity":0.61,"max_burn":0.008,"max_lens":0.034,"min_space":0.004},
+ "camera":{"margin_target":0.065,"far_blur_target_px":7.1,"max_aperture":8.7,"max_extra_distance":0.086},
+ "lamp":{"median":157,"key_step":0.53,"contrast":84,"shade_difference":35,
+          "hair_bright":152,"pupil_aim":47,"spark":61,"rim_max":0.94,"rim_min":0.22},
+ "max_passes":3,"tolerance":0.0018,
+ "scale":{"identity":0.4,"exposure":0.19,"contrast":0.086,"cheek":0.072,"glare":0.25,
+          "iris":0.091,"catchlight":0.128,"blur":0.056,"crowding":0.178,"clip":0.20}
+}

@@ -1,0 +1,8 @@
+{
+  "seed":927715,"calibration":634,"screen":205,"confirm":344,"large":192,"edge":4096,
+  "loss_scale":0.035,"block_px":4,"prior":[0.0000014,0.0000065,0.000025],
+  "bounds":[[0.52,1.32],[0.37,1.42],[0.31,2.12]],"max_iter":168,
+  "weight":{"pupil":0.295,"iris":0.265,"white":0.19,"surround":0.25},
+  "guard":{"pupil":0.97,"iris":1.024,"white":1.024,"surround":1.012,"tail":1.08,"profile":1.055,"loss":0.992},
+  "global":{"identity":0.008,"landmarks":0.30,"delta":0.022,"eyes":0.008,"dino":1.012}
+}

@@ -1,0 +1,9 @@
+{
+ "edge":4096, "f_stop":32.0, "max_angle":12, "stride":3,
+ "retention":0.971,"improve":0.84, "improve_85":0.915, "minimum_coverage":0.055,
+ "weight_deg":0.000086,"width":36.0,
+ "seed":459116,"samples":118,"check_size":1412,"check_samples":40,
+ "test_gain":0.936,"max_area_loss":1.27,"check_noise":1.28,
+ "regions":[[1392,782,1888,1120],[1564,1420,2060,1758],[2386,920,2882,1258],[2254,1884,2750,2222]],
+ "weights":[0.29,0.23,0.30,0.18]
+}

@@ -1,0 +1,20 @@
+{
+  "revision": "fd81b6308a6a73d4ce08859eb2f4b628a21e27a2",
+  "origin": "https://raw.githubusercontent.com/davisking/dlib-models/",
+  "models": [
+    {
+      "name": "dlib_face_recognition_resnet_model_v1.dat",
+      "size": 22466066,
+      "archive_size": 21428389,
+      "archive": "abb1f61041e434465855ce81c2bd546e830d28bcbed8d27ffbe5bb408b11553a",
+      "sha256": "55533b28a95800a551ba546ba62fe69625c7e95a7061c338adffead08719da30"
+    },
+    {
+      "name": "shape_predictor_5_face_landmarks.dat",
+      "size": 9150489,
+      "archive_size": 5706710,
+      "archive": "6e787bbebf5c9efdb793f6cd1f023230c4413306605f24f299f12869f95aa472",
+      "sha256": "c4b1e9804792707d3a405c2c16a80a20269e6675021f64a41d30fffafbc41888"
+    }
+  ]
+}

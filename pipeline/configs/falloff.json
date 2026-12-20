@@ -1,0 +1,13 @@
+{
+ "seed": 294075, "samples": 108,"confirm_samples": 192,
+ "sigma_mm": [3.9,2.95], "height_mm": [40,94], "distance_mm": [-56,12],
+ "blend_mm": [9,8], "image_px": 5.6, "log_gain": [-0.61,0.66],
+ "width_mm": [0.0076,0.0585],"max_shift_mm": 1.32,
+ "parameters":["reduce forward tuft","increase trough coverage","comb towards back","photo tone compensation"],
+ "options":[[0,0,0,0],[0.67,0.74,0.0,0.0],[0.9,0.95,0.89,0.14],[0.86,0.56,0.86,0.31],
+   [0.67,1.0,1.0,0.31],[0.58,0.88,0.89,0.61],[0.69,0.83,1.0,0.85],
+   [0.55,0.63,1.0,0.97],[0.52,0.79,0.52,0.73],[0.95,0.85,0.75,0.68]],
+ "guard":{"minimum":0.041, "improve":0.73, "fit":1.014, "held":1.014,"coverage":1.026,
+   "texture":1.031,"orientation":1.05,"max_loss":1.011,"hair":1.032,"dino":1.014,
+   "face":0.006,"delta":0.084}
+}

@@ -1,0 +1,40 @@
+{
+  "id": "response",
+  "groups": {
+    "replay208": [
+      "checkpoints/rehearsal/branch-review/replayed/checkpoints/feedback/p208_partition",
+      "checkpoints/rehearsal/branch-review/replayed/checkpoints/40_full_scale/p208_partition",
+      "checkpoints/rehearsal/branch-review/replayed/checkpoints/rehearsal/response/p208_partition"
+    ],
+    "p214_grain": [
+      "checkpoints/feedback/p214_grain",
+      "checkpoints/rehearsal/branch-review/previous/p214_grain",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p214_grain"
+    ],
+    "p216_curve": [
+      "checkpoints/feedback/p216_curve",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/40_full_scale/p216_curve",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p216_curve"
+    ],
+    "p217_chin": [
+      "checkpoints/feedback/p217_chin",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/40_full_scale/p217_chin",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p217_chin"
+    ],
+    "p218_detail": [
+      "checkpoints/feedback/p218_detail",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/40_full_scale/p218_detail",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p218_detail"
+    ],
+    "p219_sheen": [
+      "checkpoints/feedback/p219_sheen",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/40_full_scale/p219_sheen",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p219_sheen"
+    ],
+    "p220_vestibule": [
+      "checkpoints/feedback/p220_vestibule",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/40_full_scale/p220_vestibule",
+      "checkpoints/rehearsal/mentum/p216_curve/scored/checkpoints/rehearsal/response/p220_vestibule"
+    ]
+  }
+}

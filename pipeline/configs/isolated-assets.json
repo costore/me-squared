@@ -1,0 +1,11 @@
+{
+  "width":480,"height":640,"samples":12,"seed":116023,"threads":1,
+  "delivery":{"edit":"digital_human.blend","neutral":"neutral/digital_human_neutral.blend",
+              "sculpt":"digital_human_sculpt.blend","glb":"digital_human.glb"},
+  "trial":{"edit":"digital_human.blend","neutral":"digital_human_neutral.blend","glb":"calibrated.glb"},
+  "exchange":{
+    "target":[0.0,-0.021,0.020],"camera":[0,-0.728,0.047],"lens":85,
+    "lights":[[[-0.61,-0.66,0.69],18,0.76],[[0.44,-0.42,0.12],5.6,0.69],[[0.33,0.23,0.42],16,0.45]],
+    "world":[0.12,0.14,0.16,1.0]
+  }
+}

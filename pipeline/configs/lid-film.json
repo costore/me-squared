@@ -1,0 +1,13 @@
+{
+ "zones":["upper_left","upper_right"],
+ "seed":721423,"trial_seed":572633,"relight_seed":681329,
+ "samples":168,"calibration_samples":160,
+ "roughness_limit":0.052,"roughness_amplitude":0.049,"roughness_probe_cap":0.086,
+ "signal_floor":0.0022,"linearity":0.48,
+ "camera_gain":0.265,"damping":0.167,"cutoff":[0.058,0.14,0.428,0.518],
+ "limit":0.1,"guard_floor":0.54,"balance_radius":5.1,"retained_band":0.91,"band_radius":1.93,
+ "steps":[[0.0,0.0],[0.87,0.0],[1.25,0.0],[1.69,0.0],[2.08,0.0],[2.57,0.0],[3.08,0.0],
+          [1.25,0.62],[1.69,0.62],[2.08,0.62],[2.57,0.62]],
+ "relight":{"band":[0.76,1.45],"mean":0.006,"extreme":0.121},
+ "proof":{"samples":171,"seed":179503,"height":4096,"crops":[[242,47,-88,-21],[-90,43,250,-22]]}
+}

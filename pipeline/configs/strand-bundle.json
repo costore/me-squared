@@ -1,0 +1,10 @@
+{
+  "seed":320491,"samples":126,"pilot_samples":104,"independent_samples":207,
+  "probe":[1.0,0.06,0.65,1.32],"quadrature_px":0.46,
+  "sigma":3.18,"regularization":0.0014,"min_slope":0.065,
+  "limit_mm":0.465,"fraction":0.173,"min_mm":0.014,"min_sites":772,
+  "extent":1.32,"iterations":34,"hold_cell":3.2,"probes":[0.36,0.65,0.92,1.13,1.30],
+  "fit":{"scale":0.091,"restore":0.0095,"fidelity":0.68,"slope":0.48,"loss_limit":0.079},
+  "gate":{"fit":0.982,"held":0.994,"spectrum":1.038,"tone":1.063,"direction":1.027,"overall":1.027,
+           "dino":1.012,"local":1.018,"identity":0.007,"de":0.07}
+}

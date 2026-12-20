@@ -1,0 +1,13 @@
+{
+  "seed": 987026,
+  "samples": 119, "confirm_samples": 199, "smoothing_px": [4.91, 31.72],
+  "scale": 0.086, "radius": [0.0076,0.059], "spread_mm": 1.28, "tail":0.22,
+  "gain":0.735,"rolloff":0.51,"exposure": [0.39, 0.069],
+  "modes": ["profile adjustment","denser inner margin","thin outer edge","vary exposed length"],
+  "options": [[0,0,0,0],[0.99,0.0,0.0,0.0],[0.94,0.61,0.36,0.21],
+      [0.96,0.89,0.48,0.51],[0.89,0.57,0.82,0.57],[0.96,0.86,0.94,0.33],
+      [0.98,0.86,0.51,0.99],[0.93,1.0,0.96,0.91],[0.97,0.44,0.83,0.94]],
+  "guard": {"fit": 0.996,"held": 0.997,"coverage": 1.009,"texture": 1.031,
+            "orientation": 1.054,"left": 1.031,"right": 1.031,"identity": 0.008,
+            "colour": 0.069,"regional": 1.028,"dino": 1.015}
+}

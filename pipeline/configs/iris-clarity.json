@@ -1,0 +1,16 @@
+{
+  "seed": 781266,
+  "exponent": 15,
+  "bounds": {
+    "anchor":[0.44,1.52], "softbox":[0.34,1.51], "rim":[0.47,1.65],
+    "dome":[0.0,0.11], "power":[0.012,0.64], "bounce":[0.26,1.72],
+    "strip":[0.56,1.99], "lower":[0.0,0.14], "first":[0.32,1.97], "second":[0.15,1.97]
+  },
+  "fills":["Port","Flag","Wing","North","Beauty"],
+  "pixel_sample":{"iris":1260,"skin":372,"sclera":270,"ring":670,"pupil":420},
+  "chunk":96,"per_pair":30,"dense_batch":12,"trial":6,"recheck":3,
+  "calibrated":{"min_glint_peak":0.40,"min_shape":0.59,"max_glint_fraction":0.105,
+  "min_band":1.066,"min_ring_band":1.075,"min_median":0.038,"max_skin":0.049,
+  "min_contrast":0.013,"avoid_mist":0.18},
+  "crop":[854,694,3024,1998]
+}

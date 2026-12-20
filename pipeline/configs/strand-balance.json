@@ -1,0 +1,15 @@
+{
+  "seed": 717533, "samples": 134, "preview_samples": 142, "check_samples": 218,
+  "probes": [[1.0,0.0],[0.125,0.0],[0.6,0.0],[1.0,0.20],[1.20,0.0],[0.86,0.078]],
+  "quadrature_px": 0.454, "min_overlap": 0.09, "fit_minimum": 125, "pad": 17,
+  "max_width_mm": 0.077, "tip_floor": 0.075, "limit_tone": 0.267,
+  "sigma": 3.1, "regularize": [0.000096,0.000041],
+  "fit": {"scale":0.063,"slope":0.89,"fidelity":0.62,"steps":46,
+          "penalty":[0.0028,0.0028,0.012,0.143],"hold":6.05},
+  "doses":[[0,0,0],[0.53,0.0,0.0],[0.0,0.7,0.62],[0.53,0.52,0.5],
+           [0.78,0.72,0.82],[0.94,1.0,0.96],[1.12,0.89,0.57],[1.03,0.73,1.05]],
+  "beard": {"span_mm":0.256,"fraction":0.195,"rate":0.41,"width":[0.58,1.55],"signal":0.031,"coverage":0.21},
+  "brows": {"span_mm":0.345,"fraction":0.145,"rate":0.48,"width":[0.58,1.72],"signal":0.034,"coverage":0.24},
+  "gates":{"fit":0.983,"held":0.999,"tone":1.029,"structure":1.056,"excess":1.098,"detail":1.024,
+           "dino":1.013,"local":1.026,"aligned":0.0071,"delta":0.071}
+}

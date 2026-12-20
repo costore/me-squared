@@ -1,0 +1,9 @@
+{
+  "proposals":[[4,1.0,0.0,0.0],[6,1.0,0.0,0.72]],
+  "samples":634,"seed":911769,"confirm_samples":237,"screen_samples":142,
+  "flux":[-0.45,0.84],"chroma":0.135,"loss_scale":0.026,"hue_prior":2.8,
+  "regularization":[0.00000038,0.00000175,0.0000082],
+  "steps":[0.77,1.0],"max_iterations":136,
+  "required_sum_tolerance":0.004,"filter_px":0.54,
+  "max_energy_factor":2.18,"min_energy_factor":0.29
+}

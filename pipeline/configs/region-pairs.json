@@ -1,0 +1,8 @@
+{
+  "max_channel_bias":0.85,
+  "mae":1.7,
+  "lab_mean":1.4,
+  "lab_p95":4.8,
+  "lab_smoothed_p95":2.9,
+  "blur_pixels":5
+}
